@@ -5,8 +5,19 @@ import { getCombatProfile } from "../src/data/combatProfiles.js";
 import { wildBoarEncounter } from "../src/data/travelEncounters.js";
 import { normalizeCharacter } from "../src/utils/storage.js";
 import {
-  createSession, deriveSession, changeCharacteristic, changeEquipment, playerAction,
-  enemyTick, regenerateHealth, finishBattle, rest, travel, startEncounter, flee, openChest,
+  createSession,
+  deriveSession,
+  changeCharacteristic,
+  changeEquipment,
+  playerAction,
+  enemyTick,
+  regenerateHealth,
+  finishBattle,
+  rest,
+  travel,
+  startEncounter,
+  flee,
+  openChest,
 } from "../src/game/sessionState.js";
 
 function hero() {
@@ -95,7 +106,11 @@ test("chest and regeneration transitions preserve existing rules", () => {
 
 test("existing encounter resumes with saved health and location", () => {
   const state = fight({ ...hero(), ...travel(hero(), "forest") });
-  const saved = { ...state, activeEncounter: { ...state.activeEncounter, currentHealth: 8 }, currentHealth: 50 };
+  const saved = {
+    ...state,
+    activeEncounter: { ...state.activeEncounter, currentHealth: 8 },
+    currentHealth: 50,
+  };
   const resumed = createSession(normalizeCharacter(saved), 10000);
   assert.equal(resumed.activeEncounter.currentHealth, 8);
   assert.equal(resumed.currentHealth, 50);

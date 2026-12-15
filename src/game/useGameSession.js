@@ -1,8 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { saveCharacter } from "../utils/storage.js";
 import {
-  createSession, deriveSession, changeCharacteristic, changeEquipment, playerAction,
-  enemyTick, regenerateHealth, finishBattle, rest, travel, startEncounter, flee, openChest,
+  createSession,
+  deriveSession,
+  changeCharacteristic,
+  changeEquipment,
+  playerAction,
+  enemyTick,
+  regenerateHealth,
+  finishBattle,
+  rest,
+  travel,
+  startEncounter,
+  flee,
+  openChest,
 } from "./sessionState.js";
 
 export function useGameSession(character, onBack) {
@@ -115,11 +126,26 @@ export function useGameSession(character, onBack) {
   }
 
   return {
-    ...session, ...derived,
-    activeTab, trainingMode, characterSection, setCharacterSection,
-    handleEquipItem, handleUnequipItem, handleStatChange, handleBasicAction,
-    handleSkillActivate, handleFinishBattle, handleRest, handleTabChange,
-    handleTravel, handleEncounter, handleStartTraining, handleEndTraining,
-    handleFleeBattle, handleHome, handleOpenChest,
+    ...session,
+    ...derived,
+    activeTab,
+    trainingMode,
+    characterSection,
+    setCharacterSection,
+    handleEquipItem,
+    handleUnequipItem,
+    handleStatChange,
+    handleBasicAction,
+    handleSkillActivate,
+    handleFinishBattle,
+    handleRest,
+    handleTabChange,
+    handleTravel,
+    handleEncounter,
+    handleStartTraining,
+    handleEndTraining,
+    handleFleeBattle,
+    handleHome,
+    handleOpenChest,
   };
 }

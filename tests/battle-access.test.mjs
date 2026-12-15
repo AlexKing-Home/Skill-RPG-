@@ -7,7 +7,10 @@ const characterScreenSource = await readFile(
   "utf8",
 );
 
-const controllerSource = await readFile(new URL("../src/game/useGameSession.js", import.meta.url), "utf8");
+const controllerSource = await readFile(
+  new URL("../src/game/useGameSession.js", import.meta.url),
+  "utf8",
+);
 
 test("battle tab always renders battle controls while encounters only add flee behavior", () => {
   assert.match(characterScreenSource, /else if \(activeTab === "battle"\) \{[\s\S]*?<BattleView/);
@@ -21,10 +24,7 @@ test("battle tab always renders battle controls while encounters only add flee b
 });
 
 test("training mode uses battle controls without progression rewards", () => {
-  assert.match(
-    controllerSource,
-    /const \[trainingMode, setTrainingMode\] = useState\(false\)/,
-  );
+  assert.match(controllerSource, /const \[trainingMode, setTrainingMode\] = useState\(false\)/);
   assert.match(controllerSource, /function handleStartTraining\(\)/);
   assert.match(controllerSource, /setTrainingMode\(true\)/);
   assert.match(

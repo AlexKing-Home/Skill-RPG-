@@ -153,7 +153,10 @@ test("character combat state applies damage stamina and weapon mastery together"
   assert.match(controllerSource, /persist\(result\.changes\)/);
   assert.match(sessionSource, /increaseWeaponMastery\(current\.skillMastery, masteryKey\)/);
   assert.match(sessionSource, /skillMastery: nextSkillMastery/);
-  assert.match(characterScreenSource, /onSkillActivate=\{trainingMode \? \(\) => \(\{ activated: true \}\) : handleSkillActivate\}/);
+  assert.match(
+    characterScreenSource,
+    /onSkillActivate=\{trainingMode \? \(\) => \(\{ activated: true \}\) : handleSkillActivate\}/,
+  );
 });
 test("world map rest button restores stamina to the current maximum and persists it", () => {
   assert.match(worldMapSource, />\s*Отдохнуть\s*</);
@@ -163,7 +166,10 @@ test("world map rest button restores stamina to the current maximum and persists
 });
 
 test("active encounters lock navigation and expose an explicit flee action", () => {
-  assert.match(controllerSource, /if \(snapshotRef\.current\.activeEncounter && nextTab !== "battle"\) return/);
+  assert.match(
+    controllerSource,
+    /if \(snapshotRef\.current\.activeEncounter && nextTab !== "battle"\) return/,
+  );
   assert.match(sessionSource, /if \(state\.activeEncounter\) return null/);
   assert.match(characterScreenSource, /const battleLocked = Boolean\(activeEncounter\)/);
   assert.match(characterScreenSource, /locked=\{battleLocked\}/);
@@ -187,7 +193,10 @@ test("battle combo timer starts once on the first input and does not restart", (
 
 test("regeneration timer depends on regeneration parameters rather than stamina or travel state", () => {
   assert.match(controllerSource, /snapshotRef/);
-  assert.match(controllerSource, /\}, \[maxHealth, willBonuses\.regenerationIntervalMs, willBonuses\.regenerationPerTick\]\);/);
+  assert.match(
+    controllerSource,
+    /\}, \[maxHealth, willBonuses\.regenerationIntervalMs, willBonuses\.regenerationPerTick\]\);/,
+  );
   assert.doesNotMatch(controllerSource, /\}, \[[^\]]*currentStamina[^\]]*\]\);/);
 });
 
