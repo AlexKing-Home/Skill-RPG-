@@ -1,3 +1,6 @@
+import { canMeetEquipmentRequirements } from "./equipmentCatalog.js";
+import { getLevelFromSkillMastery } from "./progression.js";
+
 export const EQUIPMENT_SLOTS = [
   { id: "helmet", label: "Шлем" },
   { id: "chest", label: "Нагрудник" },
@@ -22,13 +25,16 @@ export function isEquippableItem(item) {
   );
 }
 
-export function equipInventoryItem(equipment = {}, inventory = [], itemId) {
+export function equipInventoryItem(equipment = {}, inventory = [], itemId, skillMastery = {}) {
   const itemIndex = inventory.findIndex((item) => item?.id === itemId && isEquippableItem(item));
   if (itemIndex < 0) {
     return { equipment, inventory, changed: false };
   }
 
   const item = inventory[itemIndex];
+  if (!canMeetEquipmentRequirements(item, getLevelFromSkillMastery(skillMastery), skillMastery)) {
+    return { equipment, inventory, changed: false };
+  }
   const nextEquipment = { ...createEmptyEquipment(), ...equipment };
   const nextInventory = inventory.filter((_, index) => index !== itemIndex);
   const replacedItem = nextEquipment[item.slot];

@@ -62,6 +62,7 @@ export function getCombatProfileForWeapon(weaponType) {
 }
 
 export function getCombatProfile(classId, equipment = {}) {
+  if (Object.hasOwn(equipment ?? {}, "weapon1") && !equipment.weapon1) return genericProfile;
   const weaponType = getEquippedWeaponType(equipment) ?? classWeaponTypes[classId];
   return getCombatProfileForWeapon(weaponType);
 }

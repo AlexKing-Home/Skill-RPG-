@@ -258,7 +258,10 @@ test("equipped starter items contribute attack and defense without mutating base
 
 test("equipment moves between slots and inventory through explicit controls", () => {
   assert.match(characterScreenSource, /function handleEquipItem\(itemId\)/);
-  assert.match(characterScreenSource, /equipInventoryItem\(equipment, inventory, itemId\)/);
+  assert.match(
+    characterScreenSource,
+    /equipInventoryItem\(equipment, inventory, itemId, skillMastery\)/,
+  );
   assert.match(characterScreenSource, /function handleUnequipItem\(slotId\)/);
   assert.match(characterScreenSource, /unequipItem\(equipment, inventory, slotId\)/);
   assert.match(characterScreenSource, /equipment: result\.equipment/);
