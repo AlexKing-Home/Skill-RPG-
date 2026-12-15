@@ -42,7 +42,7 @@ npm run check
 - `scripts/` — repository, CSS architecture, and asset preparation utilities.
 - `tests/` — Node-based regression tests for game rules, navigation, locations, interface behavior, and progression.
 
-See `docs/css-architecture.md` before moving or adding styles.
+See `docs/css-architecture.md` before moving or adding styles. Save recovery and portable JSON files are documented in `docs/save-reliability.md`.
 
 ## Artwork preparation
 

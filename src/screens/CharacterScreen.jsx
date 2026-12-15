@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import SaveTransfer from "../components/SaveTransfer.jsx";
 import BattleView from "../components/BattleView.jsx";
 import BottomNav from "../components/BottomNav.jsx";
 import CharacterDetailsView from "../components/CharacterDetailsView.jsx";
@@ -32,6 +33,9 @@ function LocationFallback() {
 
 export default function CharacterScreen({ character, onBack }) {
   const {
+    saveError,
+    retrySave,
+    saveSnapshot,
     activeTab,
     activeEncounter,
     trainingMode,
@@ -174,6 +178,12 @@ export default function CharacterScreen({ character, onBack }) {
           progression={progression}
           mode={profileMode ? "character" : "default"}
         />
+
+        {saveError ? <div className="save-transfer" role="alert">
+          <p>Прогресс не записан. Повтори сохранение или экспортируй текущие данные перед выходом.</p>
+          <button type="button" onClick={retrySave}>Повторить сохранение</button>
+          <SaveTransfer character={saveSnapshot} />
+        </div> : null}
 
         <GameTabs activeTab={topTab} onChange={handleTabChange} locked={battleLocked} />
 

@@ -18,6 +18,7 @@ import {
 
 export function useGameSession(character, onBack) {
   const [session, setSession] = useState(() => createSession(character));
+  const [saveError, setSaveError] = useState(false);
   const snapshotRef = useRef(session);
   const [activeTab, setActiveTab] = useState(character.activeEncounter ? "battle" : "map");
   const [trainingMode, setTrainingMode] = useState(false);
@@ -31,7 +32,7 @@ export function useGameSession(character, onBack) {
     const nextSnapshot = { ...snapshotRef.current, ...changes };
     snapshotRef.current = nextSnapshot;
     setSession(nextSnapshot);
-    saveCharacter(nextSnapshot);
+    setSaveError(!saveCharacter(nextSnapshot).ok);
     return true;
   }
 
@@ -116,9 +117,15 @@ export function useGameSession(character, onBack) {
     if (persist(flee(snapshotRef.current))) setActiveTab("map");
   }
 
+  function retrySave() {
+    const result = saveCharacter(snapshotRef.current);
+    setSaveError(!result.ok);
+    return result.ok;
+  }
+
   function handleHome() {
     if (snapshotRef.current.activeEncounter) return;
-    onBack();
+    if (retrySave()) onBack();
   }
 
   function handleOpenChest(chestId) {
@@ -128,6 +135,9 @@ export function useGameSession(character, onBack) {
   return {
     ...session,
     ...derived,
+    saveError,
+    retrySave,
+    saveSnapshot: session,
     activeTab,
     trainingMode,
     characterSection,
