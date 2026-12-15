@@ -8,6 +8,7 @@ import { getAvailableCharacteristicPoints, getLevelFromSkillMastery } from "../d
 import { normalizeSkillMastery } from "../data/skills.js";
 import { getDefaultStatsForClass } from "../data/skins.js";
 import { getMaxStamina, normalizeCurrentStamina } from "../data/stamina.js";
+import { createStarterKit } from "../data/starterKit.js";
 
 const SAVE_KEY = "skill-rpg.save.v1";
 const CURRENT_CHARACTER_VERSION = 7;
@@ -40,10 +41,16 @@ export function normalizeCharacter(character) {
     : STARTING_CHARACTERISTIC_POINTS;
   const maxStamina = getMaxStamina(stats);
   const currentStamina = normalizeCurrentStamina(rest.currentStamina, maxStamina);
-  const equipment = { ...createEmptyEquipment(), ...(rest.equipment ?? {}) };
-  const inventory = Array.isArray(rest.inventory) ? rest.inventory : [];
+  const legacyKit =
+    !Object.hasOwn(rest, "inventory") &&
+    !Object.hasOwn(rest, "coins") &&
+    !Object.values(rest.equipment ?? {}).some(Boolean)
+      ? createStarterKit(rest.classId)
+      : null;
+  const equipment = legacyKit?.equipment ?? { ...createEmptyEquipment(), ...(rest.equipment ?? {}) };
+  const inventory = legacyKit?.inventory ?? (Array.isArray(rest.inventory) ? rest.inventory : []);
   const rawCoins = Number(rest.coins);
-  const coins = Number.isFinite(rawCoins) ? Math.max(0, Math.floor(rawCoins)) : 0;
+  const coins = legacyKit?.coins ?? (Number.isFinite(rawCoins) ? Math.max(0, Math.floor(rawCoins)) : 0);
 
   return {
     ...rest,

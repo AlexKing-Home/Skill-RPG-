@@ -10,6 +10,8 @@ export default function InventoryView({ character, onEquip }) {
     if (!onEquip) return;
     if (onEquip(item.id)) {
       setMessage(`«${item.name}» экипирован.`);
+    } else {
+      setMessage("Не выполнены требования к экипировке.");
     }
   }
 

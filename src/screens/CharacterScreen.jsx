@@ -166,7 +166,7 @@ export default function CharacterScreen({ character, onBack }) {
   }
 
   function handleEquipItem(itemId) {
-    const result = equipInventoryItem(equipment, inventory, itemId);
+    const result = equipInventoryItem(equipment, inventory, itemId, skillMastery);
     if (!result.changed) return false;
 
     setEquipment(result.equipment);
@@ -340,6 +340,7 @@ export default function CharacterScreen({ character, onBack }) {
 
   function handleTabChange(nextTab) {
     if (activeEncounter && nextTab !== "battle") return;
+    if (nextTab !== "battle") setTrainingMode(false);
     setActiveTab(nextTab);
     if (nextTab === "character") setCharacterSection("character");
   }

@@ -1,3 +1,6 @@
+import { getCombatProfile } from "./combatProfiles.js";
+import { getVisibleWeaponMasteryTypes, normalizeSkillMastery } from "./skills.js";
+
 export const ENEMY_ATTACK_INTERVAL_MS = 4500;
 export const ENEMY_WARNING_MS = 2000;
 export const PARRY_WINDOW_MS = 1200;
@@ -56,7 +59,18 @@ export function resolvePlayerAction(snapshot, action, now = Date.now()) {
   if (enemy?.status !== "active" || snapshot.currentHealth <= 0) {
     return { accepted: false, message: "Нет активного боя." };
   }
-  const skill = action?.skill;
+  let skill = null;
+  if (action?.skill) {
+    const profile = getCombatProfile(snapshot.classId, snapshot.equipment);
+    const mastery = normalizeSkillMastery(snapshot.skillMastery);
+    const weaponUnlocked = getVisibleWeaponMasteryTypes(mastery).some(
+      ({ key }) => key === profile.masteryKey,
+    );
+    skill = profile.skills.find(({ id }) => id === action.skill.id);
+    if (!skill || !weaponUnlocked || mastery[profile.masteryKey] < (skill.masteryRequired ?? 0)) {
+      return { accepted: false, message: "Приём недоступен." };
+    }
+  }
   const direction = action?.direction;
   if (!skill && !["left", "right", "up", "down"].includes(direction)) {
     return { accepted: false, message: "Неизвестное действие." };

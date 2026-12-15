@@ -15,6 +15,8 @@ import { createCharacter, skins } from "../src/data/skins.js";
 
 function fixture() {
   return {
+    classId: "swordsman",
+    skillMastery: { oneHanded: 1000 },
     stats: { attack: 14, defense: 12 },
     currentHealth: 120,
     currentStamina: 10,

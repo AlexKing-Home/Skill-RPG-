@@ -327,7 +327,9 @@ export function canMeetEquipmentRequirements(item, heroLevel, skillMastery = {})
   if (!item?.requirements) return false;
 
   const masteryRequirement = item.requirements.mastery;
-  const currentMastery = skillMastery[masteryRequirement.key] ?? 0;
+  if (!(heroLevel >= item.requirements.heroLevel)) return false;
+  if (item.weaponType === "dualWield" && (skillMastery.oneHanded ?? 0) < 1000) return false;
+  if (!masteryRequirement) return true;
 
-  return heroLevel >= item.requirements.heroLevel && currentMastery >= masteryRequirement.value;
+  return (skillMastery[masteryRequirement.key] ?? 0) >= masteryRequirement.value;
 }
