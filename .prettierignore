@@ -2,3 +2,5 @@ node_modules
 dist
 coverage
 src/data/**/*Chunks*/**
+test-results
+playwright-report

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { exportProgress, MAX_SAVE_LENGTH } from "../utils/storage.js";
 
-export default function SaveTransfer({ character, onImport, onRestore }) {
+export default function SaveTransfer({ character, onImport, onRestore, busy = false }) {
   const [text, setText] = useState("");
   const [message, setMessage] = useState("");
   const bridge = typeof window !== "undefined" ? window.skillRpgFiles : null;
@@ -95,17 +95,17 @@ export default function SaveTransfer({ character, onImport, onRestore }) {
             )}
             <button
               type="button"
-              onClick={() => {
-                if (onImport(text)) setText("");
+              onClick={async () => {
+                if (await onImport(text)) setText("");
               }}
-              disabled={!text.trim()}
+              disabled={busy || !text.trim()}
             >
               Импортировать
             </button>
           </>
         ) : null}
         {onRestore ? (
-          <button type="button" onClick={onRestore}>
+          <button type="button" disabled={busy} onClick={onRestore}>
             Восстановить резервную копию
           </button>
         ) : null}

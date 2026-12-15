@@ -195,7 +195,7 @@ test("regeneration timer depends on regeneration parameters rather than stamina 
   assert.match(controllerSource, /snapshotRef/);
   assert.match(
     controllerSource,
-    /\}, \[maxHealth, willBonuses\.regenerationIntervalMs, willBonuses\.regenerationPerTick\]\);/,
+    /\}, \[\s*maxHealth,\s*willBonuses\.regenerationIntervalMs,\s*willBonuses\.regenerationPerTick,\s*saveError,?\s*\]\);/,
   );
   assert.doesNotMatch(controllerSource, /\}, \[[^\]]*currentStamina[^\]]*\]\);/);
 });
@@ -248,7 +248,7 @@ test("starter inventory is rendered as a real game view", () => {
 test("equipped starter items contribute attack and defense without mutating base stats", () => {
   assert.match(sessionSource, /getEquipmentCombatBonuses\(equipment\)/);
   assert.match(sessionSource, /stats: combatStats/);
-  assert.match(controllerSource, /saveCharacter\(nextSnapshot\)/);
+  assert.match(controllerSource, /saveCharacter\(nextSnapshot, revisionRef\.current\)/);
   assert.match(sessionSource, /resolvePlayerAction\(current, action, now\)/);
 });
 
@@ -270,7 +270,7 @@ test("wild boar victory grants persistent loot", () => {
   assert.match(sessionSource, /mergeInventoryItems\(current\.inventory, loot\.items\)/);
   assert.match(sessionSource, /coins: nextCoins/);
   assert.match(sessionSource, /lastLoot: lootRecord/);
-  assert.match(controllerSource, /saveCharacter\(nextSnapshot\)/);
+  assert.match(controllerSource, /saveCharacter\(nextSnapshot, revisionRef\.current\)/);
   assert.match(inventorySource, /Последняя добыча:/);
 });
 

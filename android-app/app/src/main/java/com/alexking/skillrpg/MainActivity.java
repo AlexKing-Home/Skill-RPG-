@@ -1,6 +1,7 @@
 package com.alexking.skillrpg;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -32,6 +33,7 @@ public class MainActivity extends Activity {
     private static final int MAX_SAVE_BYTES = 4_000_000;
     private JavaScriptReplyProxy pendingReply;
     private String pendingExport;
+    private boolean checkingBack;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -164,11 +166,34 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
+        if (checkingBack) return;
+        if (webView == null) {
             super.onBackPressed();
+            return;
         }
+        checkingBack = true;
+        webView.evaluateJavascript(
+                "typeof window.skillRpgCanExit === 'function' ? window.skillRpgCanExit() : true",
+                result -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if ("true".equals(result)) {
+                        checkingBack = false;
+                        navigateBack();
+                        return;
+                    }
+                    new AlertDialog.Builder(this)
+                            .setTitle("Прогресс может быть не сохранён")
+                            .setMessage("Вернись в игру, чтобы повторить сохранение или экспортировать прогресс.")
+                            .setNegativeButton("Остаться", (dialog, which) -> {})
+                            .setPositiveButton("Выйти всё равно", (dialog, which) -> navigateBack())
+                            .setOnDismissListener(dialog -> checkingBack = false)
+                            .show();
+                });
+    }
+
+    private void navigateBack() {
+        if (webView != null && webView.canGoBack()) webView.goBack();
+        else super.onBackPressed();
     }
 
     @Override

@@ -140,17 +140,46 @@ test("battle survives save/load with enemy HP and hero resources intact", () => 
   };
   try {
     const hero = createCharacter("Тест", skins[0]);
-    const state = act({ ...hero, ...fixture() }, { skill: ONE_HANDED_SWORD_SKILLS[0] });
+    const state = act(
+      {
+        ...hero,
+        ...fixture(),
+        stats: hero.stats,
+        skillMastery: { ...hero.skillMastery, oneHanded: 1000 },
+      },
+      { skill: ONE_HANDED_SWORD_SKILLS[0] },
+    );
     saveCharacter(state);
     const loaded = loadCharacter();
     assert.equal(loaded.activeEncounter.currentHealth, state.activeEncounter.currentHealth);
     assert.equal(loaded.currentStamina, 9);
     const resumed = resumeBattle(loaded.activeEncounter, loaded.currentHealth, 100000);
     assert.equal(resumed.currentHealth, state.activeEncounter.currentHealth);
-    assert.equal(resumed.nextAttackAt, 100000 + ENEMY_ATTACK_INTERVAL_MS);
+    assert.equal(resumed.nextAttackAt, state.activeEncounter.nextAttackAt);
     assert.equal(resumeBattle(resumed, 0).status, "defeat");
     assert.equal(resumeBattle({ ...resumed, currentHealth: 0 }, 120).status, "victory");
   } finally {
     globalThis.localStorage = previous;
   }
+});
+
+test("reopening a fight retains the pending attack and block; overdue ticks never cascade", () => {
+  const before = act(fixture(), { direction: "up" }, 1000);
+  const resumed = resumeBattle(before.activeEncounter, before.currentHealth, 3500);
+  assert.equal(resumed.nextAttackAt, ENEMY_ATTACK_INTERVAL_MS);
+  assert.deepEqual(resumed.guard, { type: "block" });
+  const overdue = resumeBattle(resumed, before.currentHealth, 20000);
+  const hit = resolveEnemyAttack({ ...before, activeEncounter: overdue }, 20000);
+  assert.equal(hit.currentHealth, 117);
+  assert.equal(hit.activeEncounter.nextAttackAt, 24500);
+  assert.equal(resolveEnemyAttack({ ...before, ...hit }, 20001), null);
+});
+
+test("parry expiration is not reset on reopening", () => {
+  const before = act(fixture(), { direction: "down" }, 4000);
+  assert.deepEqual(
+    resumeBattle(before.activeEncounter, 120, 4200).guard,
+    before.activeEncounter.guard,
+  );
+  assert.equal(resumeBattle(before.activeEncounter, 120, 5300).guard, null);
 });

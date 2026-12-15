@@ -31,10 +31,11 @@ function LocationFallback() {
   );
 }
 
-export default function CharacterScreen({ character, onBack }) {
+export default function CharacterScreen({ character, onBack, revision }) {
   const {
     saveError,
     retrySave,
+    reloadSaved,
     saveSnapshot,
     activeTab,
     activeEncounter,
@@ -67,7 +68,7 @@ export default function CharacterScreen({ character, onBack }) {
     handleFleeBattle,
     handleHome,
     handleOpenChest,
-  } = useGameSession(character, onBack);
+  } = useGameSession(character, onBack, revision);
 
   let content;
   if (activeTab === "character") {
@@ -182,11 +183,19 @@ export default function CharacterScreen({ character, onBack }) {
         {saveError ? (
           <div className="save-transfer" role="alert">
             <p>
-              Прогресс не записан. Повтори сохранение или экспортируй текущие данные перед выходом.
+              {saveError === "conflict"
+                ? "Сохранение изменилось в другой вкладке. Игра приостановлена, чтобы не затереть прогресс. Экспортируй данные этой вкладки или вернись к актуальному сохранению."
+                : "Прогресс не записан. Повтори сохранение или экспортируй текущие данные перед выходом."}
             </p>
-            <button type="button" onClick={retrySave}>
-              Повторить сохранение
-            </button>
+            {saveError === "conflict" ? (
+              <button type="button" onClick={reloadSaved}>
+                Вернуться к актуальному сохранению
+              </button>
+            ) : (
+              <button type="button" onClick={retrySave}>
+                Повторить сохранение
+              </button>
+            )}
             <SaveTransfer character={saveSnapshot} />
           </div>
         ) : null}

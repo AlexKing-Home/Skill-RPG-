@@ -30,7 +30,7 @@ jobs:
           node-version: 22
 
       - name: Install repository dependencies
-        run: npm install
+        run: npm ci
 
       - name: Format files changed by this push
         shell: bash
