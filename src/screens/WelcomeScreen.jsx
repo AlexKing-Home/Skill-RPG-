@@ -1,6 +1,15 @@
 import SaveTransfer from "../components/SaveTransfer.jsx";
 
-export default function WelcomeScreen({ hasSave, character, hasBackup, message, onContinue, onCreate, onImport, onRestore }) {
+export default function WelcomeScreen({
+  hasSave,
+  character,
+  hasBackup,
+  message,
+  onContinue,
+  onCreate,
+  onImport,
+  onRestore,
+}) {
   return (
     <main className="screen screen--welcome">
       <section className="welcome-panel fantasy-panel ornate-panel">
@@ -46,8 +55,16 @@ export default function WelcomeScreen({ hasSave, character, hasBackup, message, 
           <span aria-hidden="true">{hasSave ? "◆" : "◇"}</span>
           {hasSave ? "Сохранение найдено" : "Сохранение пока не создано"}
         </div>
-        <SaveTransfer character={character} onImport={onImport} onRestore={hasBackup ? onRestore : undefined} />
-        {message ? <p className="status-message" role="status">{message}</p> : null}
+        <SaveTransfer
+          character={character}
+          onImport={onImport}
+          onRestore={hasBackup ? onRestore : undefined}
+        />
+        {message ? (
+          <p className="status-message" role="status">
+            {message}
+          </p>
+        ) : null}
       </section>
     </main>
   );

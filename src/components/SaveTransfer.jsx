@@ -68,17 +68,56 @@ export default function SaveTransfer({ character, onImport, onRestore }) {
     <details className="save-transfer">
       <summary>Сохранения и перенос прогресса</summary>
       <div className="save-transfer__actions">
-        {character ? <>
-          <button type="button" onClick={prepareExport}>Экспорт текста</button>
-          <button type="button" onClick={download}>Сохранить JSON-файл</button>
-        </> : null}
-        {onImport ? <>
-          {bridge ? <button type="button" onClick={() => bridge.postMessage(JSON.stringify({ action: "import" }))}>Открыть JSON-файл</button> : <label className="save-transfer__file">Открыть JSON-файл<input type="file" accept=".json,application/json,text/plain" onChange={readFile} /></label>}
-          <button type="button" onClick={() => { if (onImport(text)) setText(""); }} disabled={!text.trim()}>Импортировать</button>
-        </> : null}
-        {onRestore ? <button type="button" onClick={onRestore}>Восстановить резервную копию</button> : null}
+        {character ? (
+          <>
+            <button type="button" onClick={prepareExport}>
+              Экспорт текста
+            </button>
+            <button type="button" onClick={download}>
+              Сохранить JSON-файл
+            </button>
+          </>
+        ) : null}
+        {onImport ? (
+          <>
+            {bridge ? (
+              <button
+                type="button"
+                onClick={() => bridge.postMessage(JSON.stringify({ action: "import" }))}
+              >
+                Открыть JSON-файл
+              </button>
+            ) : (
+              <label className="save-transfer__file">
+                Открыть JSON-файл
+                <input type="file" accept=".json,application/json,text/plain" onChange={readFile} />
+              </label>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                if (onImport(text)) setText("");
+              }}
+              disabled={!text.trim()}
+            >
+              Импортировать
+            </button>
+          </>
+        ) : null}
+        {onRestore ? (
+          <button type="button" onClick={onRestore}>
+            Восстановить резервную копию
+          </button>
+        ) : null}
       </div>
-      <textarea aria-label="Данные сохранения" rows={4} value={text} onChange={(event) => setText(event.target.value)} placeholder="Вставь или скопируй текст сохранения" maxLength={MAX_SAVE_LENGTH} />
+      <textarea
+        aria-label="Данные сохранения"
+        rows={4}
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+        placeholder="Вставь или скопируй текст сохранения"
+        maxLength={MAX_SAVE_LENGTH}
+      />
       {message ? <p role="status">{message}</p> : null}
     </details>
   );

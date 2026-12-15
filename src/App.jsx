@@ -4,12 +4,19 @@ import { fantasyBackground } from "./data/assets.js";
 import CharacterCreationScreen from "./screens/CharacterCreationScreen.jsx";
 import CharacterScreen from "./screens/CharacterScreen.jsx";
 import WelcomeScreen from "./screens/WelcomeScreen.jsx";
-import { loadSave, saveCharacter, importProgress, parseProgress, restoreBackup } from "./utils/storage.js";
+import {
+  loadSave,
+  saveCharacter,
+  importProgress,
+  parseProgress,
+  restoreBackup,
+} from "./utils/storage.js";
 
 function saveMessage(result) {
-  if (result.status === "recovered") return result.repairFailed
-    ? "Резервная копия загружена, но запись недоступна. Экспортируй прогресс."
-    : "Основное сохранение повреждено или отсутствует. Восстановлена резервная копия.";
+  if (result.status === "recovered")
+    return result.repairFailed
+      ? "Резервная копия загружена, но запись недоступна. Экспортируй прогресс."
+      : "Основное сохранение повреждено или отсутствует. Восстановлена резервная копия.";
   if (result.status === "corrupt") return "Сохранение повреждено. Импортируй исправную копию.";
   if (result.status === "unsupported") return "Сохранение создано в более новой версии игры.";
   if (result.status === "unavailable") return "Хранилище недоступно. Проверь настройки приложения.";
@@ -55,10 +62,18 @@ export default function App() {
   function handleImport(text) {
     const parsed = parseProgress(text);
     if (parsed.status !== "ok") {
-      setMessage(parsed.status === "unsupported" ? "Версия файла не поддерживается." : "Файл сохранения повреждён или неверного формата.");
+      setMessage(
+        parsed.status === "unsupported"
+          ? "Версия файла не поддерживается."
+          : "Файл сохранения повреждён или неверного формата.",
+      );
       return false;
     }
-    if (saveStatus.status !== "missing" && !window.confirm("Заменить текущий прогресс персонажем «" + parsed.character.nickname + "»?")) return false;
+    if (
+      saveStatus.status !== "missing" &&
+      !window.confirm("Заменить текущий прогресс персонажем «" + parsed.character.nickname + "»?")
+    )
+      return false;
     const result = importProgress(text);
     if (!result.ok) {
       setMessage("Импорт не записан. Проверь хранилище и версию сохранения.");
@@ -70,7 +85,10 @@ export default function App() {
   }
 
   function handleRestore() {
-    if (!window.confirm("Восстановить предыдущую резервную копию? Текущий прогресс может отличаться.")) return;
+    if (
+      !window.confirm("Восстановить предыдущую резервную копию? Текущий прогресс может отличаться.")
+    )
+      return;
     const result = restoreBackup();
     if (!result.ok) {
       setMessage("Не удалось восстановить резервную копию.");
@@ -82,13 +100,20 @@ export default function App() {
 
   let content;
   if (screen === "create") {
-    content = <CharacterCreationScreen onBack={() => setScreen("welcome")} onCreate={handleCreate} />;
+    content = (
+      <CharacterCreationScreen onBack={() => setScreen("welcome")} onCreate={handleCreate} />
+    );
   } else if (screen === "character" && character) {
-    content = <CharacterScreen character={character} onBack={() => {
-      const result = refreshSave();
-      setMessage(saveMessage(result));
-      setScreen("welcome");
-    }} />;
+    content = (
+      <CharacterScreen
+        character={character}
+        onBack={() => {
+          const result = refreshSave();
+          setMessage(saveMessage(result));
+          setScreen("welcome");
+        }}
+      />
+    );
   } else {
     content = (
       <WelcomeScreen
@@ -100,7 +125,13 @@ export default function App() {
         onImport={handleImport}
         onRestore={handleRestore}
         onCreate={() => {
-          if (saveStatus.status !== "missing" && !window.confirm("Начать новую историю? Текущее сохранение будет заменено при создании героя.")) return;
+          if (
+            saveStatus.status !== "missing" &&
+            !window.confirm(
+              "Начать новую историю? Текущее сохранение будет заменено при создании героя.",
+            )
+          )
+            return;
           setMessage("");
           setScreen("create");
         }}

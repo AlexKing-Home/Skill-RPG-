@@ -7,7 +7,11 @@ import {
   STARTING_CHARACTERISTIC_POINTS,
 } from "../data/characteristics.js";
 import { createEmptyEquipment, EQUIPMENT_SLOTS } from "../data/equipment.js";
-import { getAvailableCharacteristicPoints, getCharacteristicPointBudget, getLevelFromSkillMastery } from "../data/progression.js";
+import {
+  getAvailableCharacteristicPoints,
+  getCharacteristicPointBudget,
+  getLevelFromSkillMastery,
+} from "../data/progression.js";
 import { normalizeSkillMastery } from "../data/skills.js";
 import { getDefaultStatsForClass, skins } from "../data/skins.js";
 import { getMaxStamina, normalizeCurrentStamina } from "../data/stamina.js";
@@ -71,14 +75,19 @@ export function normalizeCharacter(character) {
 
   return {
     ...rest,
-    ...(skin ? { classId: skin.classId, gender: skin.gender, skinName: skin.name, skinImage: skin.image } : {}),
+    ...(skin
+      ? { classId: skin.classId, gender: skin.gender, skinName: skin.name, skinImage: skin.image }
+      : {}),
     version,
     experience,
     skillMastery,
     characteristicPoints,
     maxStamina,
     currentStamina,
-    currentHealth: Math.min(getMaxHealth(stats), Math.max(0, rest.currentHealth ?? getMaxHealth(stats))),
+    currentHealth: Math.min(
+      getMaxHealth(stats),
+      Math.max(0, rest.currentHealth ?? getMaxHealth(stats)),
+    ),
     equipment,
     inventory,
     coins,
@@ -91,7 +100,12 @@ function isRecord(value) {
 }
 
 function nonnegative(value) {
-  return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER;
+  return (
+    typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= 0 &&
+    value <= Number.MAX_SAFE_INTEGER
+  );
 }
 
 function optionalNumber(value) {
@@ -99,30 +113,53 @@ function optionalNumber(value) {
 }
 
 function validItem(item) {
-  return isRecord(item) && typeof item.id === "string" && item.id.length > 0 &&
-    typeof item.name === "string" && item.name.length > 0 &&
+  return (
+    isRecord(item) &&
+    typeof item.id === "string" &&
+    item.id.length > 0 &&
+    typeof item.name === "string" &&
+    item.name.length > 0 &&
     ["weapon", "armor", "material", "consumable"].includes(item.category) &&
-    optionalNumber(item.quantity) && (item.quantity === undefined || Number.isSafeInteger(item.quantity) && item.quantity > 0) &&
-    (item.baseStats === undefined || isRecord(item.baseStats) && Object.values(item.baseStats).every(nonnegative)) &&
-    (item.requirements === undefined || isRecord(item.requirements) && optionalNumber(item.requirements.heroLevel) &&
-      (item.requirements.mastery === undefined || isRecord(item.requirements.mastery) &&
-        typeof item.requirements.mastery.key === "string" && nonnegative(item.requirements.mastery.value)));
+    optionalNumber(item.quantity) &&
+    (item.quantity === undefined || (Number.isSafeInteger(item.quantity) && item.quantity > 0)) &&
+    (item.baseStats === undefined ||
+      (isRecord(item.baseStats) && Object.values(item.baseStats).every(nonnegative))) &&
+    (item.requirements === undefined ||
+      (isRecord(item.requirements) &&
+        optionalNumber(item.requirements.heroLevel) &&
+        (item.requirements.mastery === undefined ||
+          (isRecord(item.requirements.mastery) &&
+            typeof item.requirements.mastery.key === "string" &&
+            nonnegative(item.requirements.mastery.value)))))
+  );
 }
 
 function validReward(reward) {
-  return isRecord(reward) && nonnegative(reward.coins) && Array.isArray(reward.items) && reward.items.every(validItem);
+  return (
+    isRecord(reward) &&
+    nonnegative(reward.coins) &&
+    Array.isArray(reward.items) &&
+    reward.items.every(validItem)
+  );
 }
 
 function validEncounter(encounter) {
   if (encounter == null) return true;
-  return isRecord(encounter) && encounter.id === wildBoarEncounter.id &&
-    optionalNumber(encounter.currentHealth) && optionalNumber(encounter.maxHealth) &&
+  return (
+    isRecord(encounter) &&
+    encounter.id === wildBoarEncounter.id &&
+    optionalNumber(encounter.currentHealth) &&
+    optionalNumber(encounter.maxHealth) &&
     (encounter.maxHealth === undefined || encounter.maxHealth > 0) &&
-    (encounter.status === undefined || ["active", "victory", "defeat"].includes(encounter.status)) &&
-    optionalNumber(encounter.attack) && optionalNumber(encounter.defense) &&
+    (encounter.status === undefined ||
+      ["active", "victory", "defeat"].includes(encounter.status)) &&
+    optionalNumber(encounter.attack) &&
+    optionalNumber(encounter.defense) &&
     (encounter.rewardGranted === undefined || typeof encounter.rewardGranted === "boolean") &&
     (encounter.reward == null || validReward(encounter.reward)) &&
-    (encounter.log === undefined || Array.isArray(encounter.log) && encounter.log.every((line) => typeof line === "string"));
+    (encounter.log === undefined ||
+      (Array.isArray(encounter.log) && encounter.log.every((line) => typeof line === "string")))
+  );
 }
 
 // Missing legacy fields can be migrated, but malformed present fields must not
@@ -130,27 +167,79 @@ function validEncounter(encounter) {
 export function validateCharacter(character) {
   if (!isRecord(character)) return { status: "corrupt" };
   const version = character.version ?? 1;
-  if (Number.isSafeInteger(version) && version > CURRENT_CHARACTER_VERSION) return { status: "unsupported" };
-  if (!Number.isSafeInteger(version) || version < 1 ||
-      typeof character.nickname !== "string" || character.nickname.trim().length < 2 || character.nickname.length > 20 ||
-      !skins.some((skin) => skin.id === character.skinId && (character.classId === undefined || character.classId === skin.classId)) ||
-      !isRecord(character.stats)) return { status: "corrupt" };
+  if (Number.isSafeInteger(version) && version > CURRENT_CHARACTER_VERSION)
+    return { status: "unsupported" };
+  if (
+    !Number.isSafeInteger(version) ||
+    version < 1 ||
+    typeof character.nickname !== "string" ||
+    character.nickname.trim().length < 2 ||
+    character.nickname.length > 20 ||
+    !skins.some(
+      (skin) =>
+        skin.id === character.skinId &&
+        (character.classId === undefined || character.classId === skin.classId),
+    ) ||
+    !isRecord(character.stats)
+  )
+    return { status: "corrupt" };
 
-  const { stats, skillMastery, inventory, equipment, worldState, location, activeEncounter, lastLoot } = character;
-  if (![...CHARACTERISTIC_KEYS, "health", "attack", "defense"].every((key) => optionalNumber(stats[key])) ||
-      stats.health === 0 ||
-      (skillMastery !== undefined && (!isRecord(skillMastery) || !Object.values(skillMastery).every((value) => Number.isSafeInteger(value) && value >= 0 && value <= 1000))) ||
-      (version >= 7 && getSpentCharacteristicPoints(stats) > getCharacteristicPointBudget(getLevelFromSkillMastery(skillMastery))) ||
-      !["experience", "coins", "currentHealth", "currentStamina", "maxStamina", "characteristicPoints"].every((key) => optionalNumber(character[key])) ||
-      (inventory !== undefined && (!Array.isArray(inventory) || !inventory.every(validItem))) ||
-      (equipment !== undefined && (!isRecord(equipment) || !Object.entries(equipment).every(([slot, item]) =>
-        EQUIPMENT_SLOTS.some(({ id }) => id === slot) &&
-        (item === null || validItem(item) && ["weapon", "armor"].includes(item.category) && item.slot === slot)))) ||
-      (worldState !== undefined && (!isRecord(worldState) ||
-        (worldState.openedChests !== undefined && (!Array.isArray(worldState.openedChests) || !worldState.openedChests.every((id) => typeof id === "string"))))) ||
-      (location !== undefined && (!isRecord(location) ||
-        (worldState?.floorMapVersion === FLOOR_MAP_VERSION && location.nodeId !== undefined && !getTravelNode(location.nodeId)))) ||
-      !validEncounter(activeEncounter) || (lastLoot != null && !validReward(lastLoot))) return { status: "corrupt" };
+  const {
+    stats,
+    skillMastery,
+    inventory,
+    equipment,
+    worldState,
+    location,
+    activeEncounter,
+    lastLoot,
+  } = character;
+  if (
+    ![...CHARACTERISTIC_KEYS, "health", "attack", "defense"].every((key) =>
+      optionalNumber(stats[key]),
+    ) ||
+    stats.health === 0 ||
+    (skillMastery !== undefined &&
+      (!isRecord(skillMastery) ||
+        !Object.values(skillMastery).every(
+          (value) => Number.isSafeInteger(value) && value >= 0 && value <= 1000,
+        ))) ||
+    (version >= 7 &&
+      getSpentCharacteristicPoints(stats) >
+        getCharacteristicPointBudget(getLevelFromSkillMastery(skillMastery))) ||
+    ![
+      "experience",
+      "coins",
+      "currentHealth",
+      "currentStamina",
+      "maxStamina",
+      "characteristicPoints",
+    ].every((key) => optionalNumber(character[key])) ||
+    (inventory !== undefined && (!Array.isArray(inventory) || !inventory.every(validItem))) ||
+    (equipment !== undefined &&
+      (!isRecord(equipment) ||
+        !Object.entries(equipment).every(
+          ([slot, item]) =>
+            EQUIPMENT_SLOTS.some(({ id }) => id === slot) &&
+            (item === null ||
+              (validItem(item) &&
+                ["weapon", "armor"].includes(item.category) &&
+                item.slot === slot)),
+        ))) ||
+    (worldState !== undefined &&
+      (!isRecord(worldState) ||
+        (worldState.openedChests !== undefined &&
+          (!Array.isArray(worldState.openedChests) ||
+            !worldState.openedChests.every((id) => typeof id === "string"))))) ||
+    (location !== undefined &&
+      (!isRecord(location) ||
+        (worldState?.floorMapVersion === FLOOR_MAP_VERSION &&
+          location.nodeId !== undefined &&
+          !getTravelNode(location.nodeId)))) ||
+    !validEncounter(activeEncounter) ||
+    (lastLoot != null && !validReward(lastLoot))
+  )
+    return { status: "corrupt" };
 
   const normalized = normalizeCharacter(character);
   if (normalized.activeEncounter) {
@@ -191,7 +280,10 @@ export function loadSave() {
       }
       return { status: "recovered", character: backup.character, hasBackup, repairFailed };
     }
-    return { status: primary.status === "missing" && backup.status === "missing" ? "missing" : "corrupt", hasBackup };
+    return {
+      status: primary.status === "missing" && backup.status === "missing" ? "missing" : "corrupt",
+      hasBackup,
+    };
   } catch {
     return { status: "unavailable", hasBackup: false };
   }
@@ -255,7 +347,8 @@ export function parseProgress(text) {
   try {
     const data = JSON.parse(text);
     if (isRecord(data) && Object.hasOwn(data, "format")) {
-      if (data.format !== EXPORT_FORMAT || data.exportVersion !== 1) return { status: "unsupported" };
+      if (data.format !== EXPORT_FORMAT || data.exportVersion !== 1)
+        return { status: "unsupported" };
       return validateCharacter(data.character);
     }
     return validateCharacter(data);
@@ -266,5 +359,7 @@ export function parseProgress(text) {
 
 export function importProgress(text) {
   const result = parseProgress(text);
-  return result.status === "ok" ? saveCharacter(result.character) : { ok: false, reason: result.status };
+  return result.status === "ok"
+    ? saveCharacter(result.character)
+    : { ok: false, reason: result.status };
 }
