@@ -268,9 +268,17 @@ export function loadSave() {
     const backupRaw = storage.getItem(BACKUP_KEY);
     const backup = decode(backupRaw);
     const hasBackup = backup.status === "ok";
-    if (primary.status === "ok") return { ...primary, hasBackup };
+    if (primary.status === "ok") {
+      if (hasBackup || backup.status === "unsupported") return { ...primary, hasBackup };
+      try {
+        storage.setItem(BACKUP_KEY, JSON.stringify(primary.character));
+        return { ...primary, hasBackup: true };
+      } catch {
+        return { ...primary, hasBackup: false, backupFailed: true };
+      }
+    }
     // Never downgrade a save produced by a newer game.
-    if (primary.status === "unsupported") return { ...primary, hasBackup };
+    if (primary.status === "unsupported" || backup.status === "unsupported") return { status: "unsupported", hasBackup };
     if (hasBackup) {
       let repairFailed = false;
       try {

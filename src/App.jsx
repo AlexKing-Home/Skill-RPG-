@@ -19,6 +19,7 @@ function saveMessage(result) {
       : "Основное сохранение повреждено или отсутствует. Восстановлена резервная копия.";
   if (result.status === "corrupt") return "Сохранение повреждено. Импортируй исправную копию.";
   if (result.status === "unsupported") return "Сохранение создано в более новой версии игры.";
+  if (result.backupFailed) return "Основное сохранение доступно, но резервная копия не записана. Экспортируй прогресс.";
   if (result.status === "unavailable") return "Хранилище недоступно. Проверь настройки приложения.";
   return "";
 }
@@ -98,22 +99,19 @@ export default function App() {
     setMessage("Резервная копия восстановлена.");
   }
 
+  function handleBack() {
+    const result = refreshSave();
+    setMessage(saveMessage(result));
+    setScreen("welcome");
+  }
+
   let content;
   if (screen === "create") {
     content = (
       <CharacterCreationScreen onBack={() => setScreen("welcome")} onCreate={handleCreate} />
     );
   } else if (screen === "character" && character) {
-    content = (
-      <CharacterScreen
-        character={character}
-        onBack={() => {
-          const result = refreshSave();
-          setMessage(saveMessage(result));
-          setScreen("welcome");
-        }}
-      />
-    );
+    content = <CharacterScreen character={character} onBack={handleBack} />;
   } else {
     content = (
       <WelcomeScreen

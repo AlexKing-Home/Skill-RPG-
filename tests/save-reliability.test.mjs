@@ -196,3 +196,14 @@ test("invalid imports and unsupported wrappers leave both stored copies intact",
       assert.deepEqual(data, before);
     }
   }));
+
+test("opening an old valid primary initializes its backup", () =>
+  withStorage((data) => {
+    const raw = JSON.stringify(hero());
+    data.set(SAVE_KEY, raw);
+    const result = loadSave();
+    assert.equal(result.status, "ok");
+    assert.equal(result.hasBackup, true);
+    assert.equal(JSON.parse(data.get(BACKUP_KEY)).nickname, "Test");
+    assert.equal(data.get(SAVE_KEY), raw);
+  }));
