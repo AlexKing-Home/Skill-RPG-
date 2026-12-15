@@ -7,7 +7,8 @@ async function read(relativePath) {
 }
 
 const locationSource = await read("../src/components/LocationMapView.jsx");
-const characterSource = await read("../src/screens/CharacterScreen.jsx");
+const controllerSource = await read("../src/game/useGameSession.js");
+const sessionSource = await read("../src/game/sessionState.js");
 
 test("field contains an NPC and a chest with click interaction", () => {
   assert.match(locationSource, /field-npc-wanderer/);
@@ -26,7 +27,7 @@ test("selected NPC can be spoken to", () => {
 test("field chest opens once and persists in save state", () => {
   assert.match(locationSource, /onOpenChest\?\.\(selectedObject\.id\)/);
   assert.match(locationSource, /openedChests\.includes/);
-  assert.match(characterSource, /function handleOpenChest\(chestId\)/);
-  assert.match(characterSource, /openedChests: \[\.\.\.openedChests, chestId\]/);
-  assert.match(characterSource, /worldState: nextWorldState/);
+  assert.match(controllerSource, /function handleOpenChest\(chestId\)/);
+  assert.match(sessionSource, /openedChests: \[\.\.\.openedChests, chestId\]/);
+  assert.match(controllerSource, /persist\(openChest\(snapshotRef\.current, chestId\)\)/);
 });

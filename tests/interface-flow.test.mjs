@@ -10,6 +10,8 @@ const appSource = await read("../src/App.jsx");
 const welcomeSource = await read("../src/screens/WelcomeScreen.jsx");
 const creationSource = await read("../src/screens/CharacterCreationScreen.jsx");
 const characterScreenSource = await read("../src/screens/CharacterScreen.jsx");
+const controllerSource = await read("../src/game/useGameSession.js");
+const sessionSource = await read("../src/game/sessionState.js");
 const skinCardSource = await read("../src/components/SkinCard.jsx");
 const tabsSource = await read("../src/components/GameTabs.jsx");
 const detailsSource = await read("../src/components/CharacterDetailsView.jsx");
@@ -68,7 +70,7 @@ test("character bottom navigation exposes profile subsections", () => {
 });
 
 test("character subsections stay inside the character tab", () => {
-  assert.match(characterScreenSource, /\[characterSection, setCharacterSection\]/);
+  assert.match(controllerSource, /\[characterSection, setCharacterSection\]/);
   assert.match(characterScreenSource, /characterSection === "character"/);
   assert.match(characterScreenSource, /<PlaceholderView type=\{characterSection\}/);
   assert.match(characterScreenSource, /active=\{profileMode \? characterSection : activeTab\}/);
@@ -88,9 +90,9 @@ test("characteristic rows include accuracy mobility and plus-minus controls", ()
   assert.match(statsSource, /onStatChange\(stat\.key, -1\)/);
   assert.match(statsSource, /onStatChange\(stat\.key, 1\)/);
   assert.match(statsSource, /disabled=\{value <= 0\}/);
-  assert.match(characterScreenSource, /function handleStatChange\(key, delta\)/);
-  assert.match(characterScreenSource, /stats: nextStats/);
-  assert.match(characterScreenSource, /function persist\(overrides = \{\}\)/);
+  assert.match(controllerSource, /function handleStatChange\(key, delta\)/);
+  assert.match(sessionSource, /stats: nextStats/);
+  assert.match(controllerSource, /function persist\(changes\)/);
 });
 
 test("character HUD includes stamina and skill mastery progression", () => {
@@ -141,40 +143,31 @@ test("battle resolves skills through the active weapon profile instead of hardco
     /showAction\(`НАВЫК: \$\{skill\.name\}! −\$\{skill\.staminaCost\} ВЫН\.`\)/,
   );
   assert.match(battleViewSource, /НЕДОСТАТОЧНО ВЫНОСЛИВОСТИ!/);
-  assert.match(characterScreenSource, /getCombatProfile\(character\.classId, equipment\)/);
+  assert.match(sessionSource, /getCombatProfile\(state\.classId, equipment\)/);
   assert.match(characterScreenSource, /findSkill=\{combatProfile\.findSkill\}/);
 });
 
 test("character combat state applies damage stamina and weapon mastery together", () => {
-  assert.match(characterScreenSource, /\[currentStamina, setCurrentStamina\]/);
-  assert.match(characterScreenSource, /\[skillMastery, setSkillMastery\]/);
-  assert.match(characterScreenSource, /function handleSkillActivate\(skill\)/);
-  assert.match(characterScreenSource, /resolvePlayerAction\(current, \{ skill \}\)/);
-  assert.match(characterScreenSource, /if \(!result.accepted\) return false/);
-  assert.match(characterScreenSource, /increaseWeaponMastery\(current.skillMastery, masteryKey\)/);
-  assert.match(characterScreenSource, /setSkillMastery\(nextSkillMastery\)/);
-  assert.match(characterScreenSource, /applyCombatChanges\(\{/);
-  assert.match(characterScreenSource, /skillMastery: nextSkillMastery/);
-  assert.match(
-    characterScreenSource,
-    /onSkillActivate=\{trainingMode \? \(\) => \(\{ activated: true \}\) : handleSkillActivate\}/,
-  );
+  assert.match(controllerSource, /function handleSkillActivate\(skill\)/);
+  assert.match(controllerSource, /playerAction\(snapshotRef\.current, \{ skill \}\)/);
+  assert.match(controllerSource, /persist\(result\.changes\)/);
+  assert.match(sessionSource, /increaseWeaponMastery\(current\.skillMastery, masteryKey\)/);
+  assert.match(sessionSource, /skillMastery: nextSkillMastery/);
+  assert.match(characterScreenSource, /onSkillActivate=\{trainingMode \? \(\) => \(\{ activated: true \}\) : handleSkillActivate\}/);
 });
 test("world map rest button restores stamina to the current maximum and persists it", () => {
   assert.match(worldMapSource, />\s*Отдохнуть\s*</);
   assert.match(worldMapSource, /onClick=\{onRest\}/);
-  assert.match(characterScreenSource, /function handleRest\(\)/);
-  assert.match(characterScreenSource, /setCurrentStamina\(maxStamina\)/);
-  assert.match(characterScreenSource, /persist\(\{ currentStamina: maxStamina \}\)/);
+  assert.match(controllerSource, /persist\(rest\(snapshotRef\.current\)\)/);
   assert.match(characterScreenSource, /onRest=\{handleRest\}/);
 });
 
 test("active encounters lock navigation and expose an explicit flee action", () => {
-  assert.match(characterScreenSource, /if \(activeEncounter && nextTab !== "battle"\) return/);
-  assert.match(characterScreenSource, /if \(activeEncounter\) return;[\s\S]*const nextLocation/);
+  assert.match(controllerSource, /if \(snapshotRef\.current\.activeEncounter && nextTab !== "battle"\) return/);
+  assert.match(sessionSource, /if \(state\.activeEncounter\) return null/);
   assert.match(characterScreenSource, /const battleLocked = Boolean\(activeEncounter\)/);
   assert.match(characterScreenSource, /locked=\{battleLocked\}/);
-  assert.match(characterScreenSource, /function handleFleeBattle\(\)/);
+  assert.match(controllerSource, /function handleFleeBattle\(\)/);
   assert.match(characterScreenSource, /onFlee=\{activeEncounter \? handleFleeBattle : undefined\}/);
   assert.match(battleViewSource, /className="battle-flee"/);
   assert.match(battleViewSource, />\s*Бегство\s*</);
@@ -193,12 +186,9 @@ test("battle combo timer starts once on the first input and does not restart", (
 });
 
 test("regeneration timer depends on regeneration parameters rather than stamina or travel state", () => {
-  assert.match(characterScreenSource, /snapshotRef/);
-  assert.match(
-    characterScreenSource,
-    /\}, \[maxHealth, willBonuses\.regenerationIntervalMs, willBonuses\.regenerationPerTick\]\);/,
-  );
-  assert.doesNotMatch(characterScreenSource, /\}, \[[^\]]*currentStamina[^\]]*\]\);/);
+  assert.match(controllerSource, /snapshotRef/);
+  assert.match(controllerSource, /\}, \[maxHealth, willBonuses\.regenerationIntervalMs, willBonuses\.regenerationPerTick\]\);/);
+  assert.doesNotMatch(controllerSource, /\}, \[[^\]]*currentStamina[^\]]*\]\);/);
 });
 
 test("character summary stats use vector icons instead of text glyphs", () => {
@@ -224,13 +214,13 @@ test("mastery unlock progression is visible and enforced in combat", () => {
   assert.match(battleViewSource, /ПРИЁМ ЗАКРЫТ:/);
   assert.match(battleViewSource, /НОВЫЙ ПРИЁМ:/);
   assert.match(characterScreenSource, /currentMastery=/);
-  assert.match(characterScreenSource, /unlockedSkill/);
+  assert.match(sessionSource, /unlockedSkill/);
 });
 
 test("combat profile follows the weapon currently stored in the primary equipment slot", () => {
-  assert.match(characterScreenSource, /getCombatProfile\(character\.classId, equipment\)/);
+  assert.match(sessionSource, /getCombatProfile\(state\.classId, equipment\)/);
   assert.match(characterScreenSource, /combatProfile\.masteryKey/);
-  assert.match(characterScreenSource, /combatProfile\.skills/);
+  assert.match(sessionSource, /combatProfile\.skills/);
 });
 
 test("character creation hides the archer class", async () => {
@@ -247,25 +237,19 @@ test("starter inventory is rendered as a real game view", () => {
 });
 
 test("equipped starter items contribute attack and defense without mutating base stats", () => {
-  assert.match(characterScreenSource, /getEquipmentCombatBonuses\(equipment\)/);
-  assert.match(characterScreenSource, /stats: combatStats/);
-  assert.match(characterScreenSource, /snapshotRef\.current = \{[\s\S]*stats,/);
-  assert.match(
-    characterScreenSource,
-    /resolvePlayerAction\(\s*\{ \.\.\.snapshotRef\.current, stats: combatStats \},\s*\{ direction \},?\s*\)/,
-  );
+  assert.match(sessionSource, /getEquipmentCombatBonuses\(equipment\)/);
+  assert.match(sessionSource, /stats: combatStats/);
+  assert.match(controllerSource, /saveCharacter\(nextSnapshot\)/);
+  assert.match(sessionSource, /resolvePlayerAction\(current, action, now\)/);
 });
 
 test("equipment moves between slots and inventory through explicit controls", () => {
-  assert.match(characterScreenSource, /function handleEquipItem\(itemId\)/);
-  assert.match(
-    characterScreenSource,
-    /equipInventoryItem\(equipment, inventory, itemId, skillMastery\)/,
-  );
-  assert.match(characterScreenSource, /function handleUnequipItem\(slotId\)/);
-  assert.match(characterScreenSource, /unequipItem\(equipment, inventory, slotId\)/);
-  assert.match(characterScreenSource, /equipment: result\.equipment/);
-  assert.match(characterScreenSource, /inventory: result\.inventory/);
+  assert.match(controllerSource, /function handleEquipItem\(itemId\)/);
+  assert.match(sessionSource, /equipInventoryItem\(equipment, inventory, itemId, skillMastery\)/);
+  assert.match(controllerSource, /function handleUnequipItem\(slotId\)/);
+  assert.match(sessionSource, /unequipItem\(equipment, inventory, itemId\)/);
+  assert.match(sessionSource, /equipment: result\.equipment/);
+  assert.match(sessionSource, /inventory: result\.inventory/);
   assert.match(detailsSource, /onUnequip\(selectedSlot\.id\)/);
   assert.match(detailsSource, />\s*Снять\s*</);
   assert.match(inventorySource, /onEquip\(item\.id\)/);
@@ -273,18 +257,18 @@ test("equipment moves between slots and inventory through explicit controls", ()
 });
 
 test("wild boar victory grants persistent loot", () => {
-  assert.match(characterScreenSource, /rollWildBoarLoot\(\)/);
-  assert.match(characterScreenSource, /mergeInventoryItems\(current\.inventory, loot\.items\)/);
-  assert.match(characterScreenSource, /nextCoins/);
-  assert.match(characterScreenSource, /setCoins\(nextCoins\)/);
-  assert.match(characterScreenSource, /lastLoot: lootRecord/);
+  assert.match(sessionSource, /rollWildBoarLoot\(random\)/);
+  assert.match(sessionSource, /mergeInventoryItems\(current\.inventory, loot\.items\)/);
+  assert.match(sessionSource, /coins: nextCoins/);
+  assert.match(sessionSource, /lastLoot: lootRecord/);
+  assert.match(controllerSource, /saveCharacter\(nextSnapshot\)/);
   assert.match(inventorySource, /Последняя добыча:/);
 });
 
 test("battle result notification shows victory defeat and granted loot", () => {
-  assert.match(characterScreenSource, /nextEncounter\?\.status === "victory"/);
-  assert.match(characterScreenSource, /!nextEncounter\.rewardGranted/);
-  assert.match(characterScreenSource, /reward: lootRecord/);
+  assert.match(sessionSource, /nextEncounter\?\.status !== "victory"/);
+  assert.match(sessionSource, /nextEncounter\.rewardGranted/);
+  assert.match(sessionSource, /reward: lootRecord/);
   assert.match(battleStatusSource, /Результат боя/);
   assert.match(battleStatusSource, /Добыча/);
   assert.match(battleStatusSource, /\+\{reward\.coins\}/);

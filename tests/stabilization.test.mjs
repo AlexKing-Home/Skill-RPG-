@@ -70,7 +70,7 @@ test("pre-inventory saves receive starter equipment once without resetting newer
 
 test("leaving the training tab clears training mode", async () => {
   const source = await readFile(
-    new URL("../src/screens/CharacterScreen.jsx", import.meta.url),
+    new URL("../src/game/useGameSession.js", import.meta.url),
     "utf8",
   );
   assert.match(source, /if \(nextTab !== "battle"\) setTrainingMode\(false\)/);
