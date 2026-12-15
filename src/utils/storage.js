@@ -278,7 +278,8 @@ export function loadSave() {
       }
     }
     // Never downgrade a save produced by a newer game.
-    if (primary.status === "unsupported" || backup.status === "unsupported") return { status: "unsupported", hasBackup };
+    if (primary.status === "unsupported" || backup.status === "unsupported")
+      return { status: "unsupported", hasBackup };
     if (hasBackup) {
       let repairFailed = false;
       try {
