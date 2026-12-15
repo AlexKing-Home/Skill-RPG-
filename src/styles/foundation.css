@@ -690,3 +690,55 @@ input:focus-visible {
     background-attachment: scroll;
   }
 }
+
+/* Portable save controls: shared by the welcome menu and save-error notice. */
+.save-transfer {
+  width: 100%;
+  max-width: 500px;
+  margin: 12px auto;
+  padding: 10px;
+  border: 1px solid rgba(193, 151, 85, 0.68);
+  border-radius: 10px;
+  background: #101821;
+  color: #f2e6d0;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.save-transfer summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+.save-transfer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.save-transfer button,
+.save-transfer__file {
+  padding: 8px;
+  border: 1px solid var(--gold-deep);
+  border-radius: 6px;
+  background: #182531;
+  color: inherit;
+  cursor: pointer;
+}
+.save-transfer button:disabled {
+  opacity: 0.5;
+}
+.save-transfer__file input {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin-top: 4px;
+}
+.save-transfer textarea {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  background: #05090e;
+  color: inherit;
+  border: 1px solid var(--gold-deep);
+  border-radius: 6px;
+  font: 0.8rem monospace;
+}

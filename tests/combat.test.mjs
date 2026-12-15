@@ -133,12 +133,10 @@ test("no encounter means no attacks or free skill activations", () => {
 
 test("battle survives save/load with enemy HP and hero resources intact", () => {
   const previous = globalThis.localStorage;
-  let saved;
+  const saved = new Map();
   globalThis.localStorage = {
-    setItem: (_, value) => {
-      saved = value;
-    },
-    getItem: () => saved,
+    setItem: (key, value) => saved.set(key, value),
+    getItem: (key) => saved.get(key) ?? null,
   };
   try {
     const hero = createCharacter("Тест", skins[0]);

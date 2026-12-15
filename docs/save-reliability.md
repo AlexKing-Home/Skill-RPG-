@@ -1,0 +1,7 @@
+# Save reliability
+
+The primary key remains `skill-rpg.save.v1` and character version remains 7. The backup key is `skill-rpg.save.backup.v1`. A first save creates both; subsequent changes copy the last valid primary to backup before writing the new primary. A failed write never replaces a good backup with damaged data. Loading falls back to the backup when the primary is absent or invalid; if repair fails, the playable copy can still be exported. Newer schema versions are not overwritten. LocalStorage remains device/origin-specific; clearing app data or browser storage can remove both copies.
+
+The welcome menu provides manual backup recovery, export to JSON or text, and import from a JSON file or pasted text. Import validates the entire payload before writing and requires confirmation when replacing progress. The previous valid primary becomes the backup. The export wrapper is version 1; raw legacy character JSON is also supported. Art is reconstructed from game assets, not trusted from the imported file. Android uses the system document picker via an origin-restricted main-frame WebView message listener when supported; text transfer remains available without it. Save failures during play show a warning, retry, and export of in-memory progress; returning to the menu requires a successful save.
+
+The backup is a previous snapshot, not a cloud sync or multiple-save system. Structural validation cannot detect all plausible but incorrect data or intentional editing. No game formulas are changed.
