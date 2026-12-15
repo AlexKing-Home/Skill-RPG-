@@ -40,12 +40,24 @@ export function resumeBattle(encounter, health, now = Date.now()) {
     encounter.maxHealth,
     Math.max(0, Number(encounter.currentHealth) || 0),
   );
+  const status = health <= 0 ? "defeat" : currentHealth <= 0 ? "victory" : "active";
+  // Keep a pending attack and guard across reloads. No offline attack loop:
+  // one overdue hit is resolved by the first tick after opening the game.
+  const nextAttackAt = Number.isFinite(encounter.nextAttackAt)
+    ? Math.min(encounter.nextAttackAt, now + ENEMY_ATTACK_INTERVAL_MS)
+    : now + ENEMY_ATTACK_INTERVAL_MS;
+  const guard =
+    status === "active" &&
+    (encounter.guard?.type === "block" ||
+      (encounter.guard?.type === "parry" && encounter.guard.expiresAt >= now))
+      ? encounter.guard
+      : null;
   return {
     ...encounter,
     currentHealth,
-    status: health <= 0 ? "defeat" : currentHealth <= 0 ? "victory" : "active",
-    nextAttackAt: now + ENEMY_ATTACK_INTERVAL_MS,
-    guard: null,
+    status,
+    nextAttackAt,
+    guard,
     log: Array.isArray(encounter.log) ? encounter.log.slice(-4) : [],
   };
 }

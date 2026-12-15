@@ -207,3 +207,130 @@ test("opening an old valid primary initializes its backup", () =>
     assert.equal(JSON.parse(data.get(BACKUP_KEY)).nickname, "Test");
     assert.equal(data.get(SAVE_KEY), raw);
   }));
+
+test("failed manual restore cannot overwrite the source backup", () =>
+  withStorage((data, storage) => {
+    saveCharacter(hero());
+    saveCharacter({ ...hero(), coins: 42 });
+    const before = new Map(data);
+    const write = storage.setItem;
+    storage.setItem = (key, value) => {
+      if (key === SAVE_KEY) throw new Error("quota");
+      write(key, value);
+    };
+    assert.equal(restoreBackup().ok, false);
+    assert.deepEqual(data, before);
+    storage.setItem = write;
+    assert.equal(restoreBackup().ok, true);
+    assert.equal(loadSave().character.coins, 100);
+  }));
+
+test("manual restore rolls back primary when the backup swap fails", () =>
+  withStorage((data, storage) => {
+    saveCharacter(hero());
+    saveCharacter({ ...hero(), coins: 42 });
+    const before = new Map(data);
+    const write = storage.setItem;
+    storage.setItem = (key, value) => {
+      if (key === BACKUP_KEY) throw new Error("quota");
+      write(key, value);
+    };
+    assert.equal(restoreBackup().ok, false);
+    assert.deepEqual(data, before);
+  }));
+
+test("stale session, import and restore cannot replace either fresh copy", () =>
+  withStorage((data) => {
+    saveCharacter(hero());
+    const old = loadSave();
+    const next = saveCharacter({ ...old.character, coins: 55 }, old.revision);
+    assert.equal(next.ok, true);
+    const before = new Map(data);
+    assert.deepEqual(saveCharacter({ ...old.character, coins: 10 }, old.revision), {
+      ok: false,
+      reason: "conflict",
+    });
+    assert.equal(importProgress(exportProgress(old.character), old.revision).reason, "conflict");
+    assert.equal(restoreBackup(old.revision).reason, "conflict");
+    assert.deepEqual(data, before);
+    assert.equal(saveCharacter({ ...next.character, coins: 66 }, next.revision).ok, true);
+    assert.equal(loadSave().character.coins, 66);
+  }));
+
+test("retry after a partial failed write uses the new backup revision", () =>
+  withStorage((data, storage) => {
+    saveCharacter(hero());
+    saveCharacter({ ...hero(), coins: 55 });
+    const loaded = loadSave();
+    const write = storage.setItem;
+    storage.setItem = (key, value) => {
+      if (key === SAVE_KEY) throw new Error("quota");
+      write(key, value);
+    };
+    const next = { ...loaded.character, coins: 77 };
+    const result = saveCharacter(next, loaded.revision);
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "unavailable");
+    assert.equal(result.revision.backup, data.get(BACKUP_KEY));
+    storage.setItem = write;
+    assert.equal(saveCharacter(next, result.revision).ok, true);
+    assert.equal(loadSave().character.coins, 77);
+  }));
+
+test("missing v7 properties and malformed rendered nested fields are rejected", () =>
+  withStorage((data) => {
+    const good = hero();
+    saveCharacter(good);
+    const before = new Map(data);
+    const variants = [
+      ...[
+        "coins",
+        "inventory",
+        "equipment",
+        "skillMastery",
+        "currentHealth",
+        "currentStamina",
+        "stats",
+      ].map((key) => {
+        const damaged = structuredClone(good);
+        delete damaged[key];
+        return damaged;
+      }),
+      { ...good, equipment: {} },
+      { ...good, skillMastery: { oneHanded: 9 } },
+      { ...good, stats: { health: 120, attack: 14, defense: 12 } },
+      { ...good, inventory: [{ ...good.inventory[0], rarityLabel: {} }] },
+      { ...good, inventory: [{ ...good.inventory[0], effect: { type: "heal", amount: {} } }] },
+      { ...good, lastLoot: { enemyId: "wild-boar", enemyName: {}, coins: 1, items: [] } },
+      { ...good, location: { areaName: {} } },
+      {
+        ...good,
+        activeEncounter: {
+          ...startEncounter(createSession(good), wildBoarEncounter).activeEncounter,
+          name: {},
+        },
+      },
+    ];
+    for (const damaged of variants) {
+      assert.equal(importProgress(JSON.stringify(damaged)).ok, false);
+      assert.deepEqual(data, before);
+    }
+    const partial = { ...good };
+    delete partial.coins;
+    data.set(SAVE_KEY, JSON.stringify(partial));
+    assert.equal(loadSave().status, "recovered");
+    assert.equal(loadSave().character.coins, 100);
+  }));
+
+test("images are derived from game data and do not inflate either stored copy", () =>
+  withStorage((data) => {
+    const state = createSession(hero(), 0);
+    const battle = { ...state, ...startEncounter(state, wildBoarEncounter, 0) };
+    assert.equal(saveCharacter(battle).ok, true);
+    for (const key of [SAVE_KEY, BACKUP_KEY]) {
+      const stored = JSON.parse(data.get(key));
+      assert.equal(stored.skinImage, undefined);
+      assert.equal(stored.activeEncounter.image, undefined);
+    }
+    assert.equal(loadSave().character.activeEncounter.image, wildBoarEncounter.image);
+  }));

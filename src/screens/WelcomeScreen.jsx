@@ -5,6 +5,7 @@ export default function WelcomeScreen({
   character,
   hasBackup,
   message,
+  busy,
   onContinue,
   onCreate,
   onImport,
@@ -25,7 +26,12 @@ export default function WelcomeScreen({
         <p className="welcome-subtitle">Твоя история начинается сейчас.</p>
 
         <div className="welcome-actions">
-          <button className="menu-button menu-button--continue" type="button" onClick={onContinue}>
+          <button
+            className="menu-button menu-button--continue"
+            type="button"
+            disabled={busy}
+            onClick={onContinue}
+          >
             <span className="menu-button__icon" aria-hidden="true">
               ↻
             </span>
@@ -37,7 +43,12 @@ export default function WelcomeScreen({
               ›
             </span>
           </button>
-          <button className="menu-button menu-button--create" type="button" onClick={onCreate}>
+          <button
+            className="menu-button menu-button--create"
+            type="button"
+            disabled={busy}
+            onClick={onCreate}
+          >
             <span className="menu-button__icon" aria-hidden="true">
               ✦
             </span>
@@ -58,6 +69,7 @@ export default function WelcomeScreen({
         <SaveTransfer
           character={character}
           onImport={onImport}
+          busy={busy}
           onRestore={hasBackup ? onRestore : undefined}
         />
         {message ? (

@@ -115,5 +115,5 @@ test("existing encounter resumes with saved health and location", () => {
   assert.equal(resumed.activeEncounter.currentHealth, 8);
   assert.equal(resumed.currentHealth, 50);
   assert.equal(resumed.location.nodeId, "forest");
-  assert.equal(resumed.activeEncounter.nextAttackAt, 14500);
+  assert.equal(resumed.activeEncounter.nextAttackAt, saved.activeEncounter.nextAttackAt);
 });

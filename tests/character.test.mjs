@@ -11,7 +11,7 @@ import {
   WILL_REGEN_INTERVAL_MS,
   WILL_REGEN_PER_POINT,
 } from "../src/data/characteristics.js";
-import { createEmptyEquipment, EQUIPMENT_SLOTS } from "../src/data/equipment.js";
+import { EQUIPMENT_SLOTS } from "../src/data/equipment.js";
 import {
   getExperienceProgress,
   getLevelFromExperience,
