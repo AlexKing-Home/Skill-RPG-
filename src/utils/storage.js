@@ -47,10 +47,14 @@ export function normalizeCharacter(character) {
     !Object.values(rest.equipment ?? {}).some(Boolean)
       ? createStarterKit(rest.classId)
       : null;
-  const equipment = legacyKit?.equipment ?? { ...createEmptyEquipment(), ...(rest.equipment ?? {}) };
+  const equipment = legacyKit?.equipment ?? {
+    ...createEmptyEquipment(),
+    ...(rest.equipment ?? {}),
+  };
   const inventory = legacyKit?.inventory ?? (Array.isArray(rest.inventory) ? rest.inventory : []);
   const rawCoins = Number(rest.coins);
-  const coins = legacyKit?.coins ?? (Number.isFinite(rawCoins) ? Math.max(0, Math.floor(rawCoins)) : 0);
+  const coins =
+    legacyKit?.coins ?? (Number.isFinite(rawCoins) ? Math.max(0, Math.floor(rawCoins)) : 0);
 
   return {
     ...rest,
