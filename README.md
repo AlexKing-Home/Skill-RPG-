@@ -34,6 +34,7 @@ npm run check
 - `src/App.jsx` — top-level application flow between welcome, character creation, and the game screen.
 - `src/screens/` — full application screens.
 - `src/components/` — reusable game and interface views.
+- `src/game/` — single game-session state, domain transitions, and the React session controller. See `docs/game-architecture.md`.
 - `src/data/` — game configuration, progression data, navigation data, skill data, and embedded artwork sources.
 - `src/utils/` — persistence and other shared utilities.
 - `src/styles/` — consolidated domain styles for theme, foundation, compatibility, navigation, world, character, and dedicated location scenes.

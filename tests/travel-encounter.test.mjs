@@ -15,6 +15,8 @@ async function read(path) {
 
 const worldMapView = await read("../src/components/WorldMapView.jsx");
 const characterScreen = await read("../src/screens/CharacterScreen.jsx");
+const controller = await read("../src/game/useGameSession.js");
+const session = await read("../src/game/sessionState.js");
 
 test("wild boar encounter chance is exactly 50 percent", () => {
   assert.equal(WILD_BOAR_ENCOUNTER_CHANCE, 0.5);
@@ -42,13 +44,10 @@ test("world travel is twice as slow and encounter interrupts the route", () => {
 });
 
 test("wild boar attack automatically opens and locks the battle tab", () => {
-  assert.match(characterScreen, /function handleEncounter\(encounter\)/);
-  assert.match(
-    characterScreen,
-    /const nextEncounter = createBattle\(resolveTravelEncounter\(encounter\)\)/,
-  );
-  assert.match(characterScreen, /setActiveEncounter\(nextEncounter\)/);
-  assert.match(characterScreen, /setActiveTab\("battle"\)/);
+  assert.match(controller, /function handleEncounter\(encounter\)/);
+  assert.match(session, /createBattle\(resolveTravelEncounter\(encounter\), now\)/);
+  assert.match(controller, /persist\(startEncounter\(snapshotRef\.current, encounter\)\)/);
+  assert.match(controller, /setActiveTab\("battle"\)/);
   assert.match(characterScreen, /<BattleView[\s\S]*encounter=\{activeEncounter\}/);
   assert.match(characterScreen, /currentStamina=\{currentStamina\}/);
   assert.match(characterScreen, /maxStamina=\{maxStamina\}/);
@@ -62,19 +61,16 @@ test("wild boar attack automatically opens and locks the battle tab", () => {
 });
 
 test("active battle prevents travel until the explicit flee action clears the encounter", () => {
-  assert.match(
-    characterScreen,
-    /function handleTravel\(nodeId\) \{\s*if \(activeEncounter\) return;/,
-  );
-  assert.match(characterScreen, /function handleFleeBattle\(\)/);
-  assert.match(characterScreen, /persist\(\{ activeEncounter: null \}\)/);
-  assert.match(characterScreen, /setActiveTab\("map"\)/);
+  assert.match(controller, /persist\(travel\(snapshotRef\.current, nodeId\)\)/);
+  assert.match(controller, /function handleFleeBattle\(\)/);
+  assert.match(controller, /persist\(flee\(snapshotRef\.current\)\)/);
+  assert.match(controller, /setActiveTab\("map"\)/);
   assert.match(characterScreen, /onFlee=\{activeEncounter \? handleFleeBattle : undefined\}/);
 });
 
 test("legacy saved wild boar encounters are upgraded before battle resumes", () => {
   assert.match(
-    characterScreen,
+    session,
     /character\.activeEncounter\s*\?\s*resumeBattle\(\s*resolveTravelEncounter\(character\.activeEncounter\)/,
   );
 });
