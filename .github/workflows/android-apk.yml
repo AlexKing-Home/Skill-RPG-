@@ -64,15 +64,30 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build debug APK
-        run: gradle -p android-app assembleDebug --stacktrace
+      # Never distribute ephemeral CI debug certificates to testers. The
+      # private preview signing key is held outside the repository and CI.
+      - name: Build unsigned preview APK
+        run: gradle -p android-app assemblePreview --stacktrace
 
-      - name: Prepare APK
-        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk Skill-RPG-main-debug.apk
+      - name: Verify package and prepare signing input
+        run: |
+          set -euo pipefail
+          SDK_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          APK=android-app/app/build/outputs/apk/preview/app-preview-unsigned.apk
+          "$SDK_TOOLS/aapt" dump badging "$APK" | tee /tmp/badging.txt
+          grep -q "name='com.alexking.skillrpg.preview'" /tmp/badging.txt
+          if grep -q "^application-debuggable" /tmp/badging.txt; then
+            echo "Preview must not be debuggable" >&2
+            exit 1
+          fi
+          mkdir -p signing-input
+          "$SDK_TOOLS/zipalign" -P 16 -f 4 "$APK" signing-input/Skill-RPG-preview-unsigned.apk
+          "$SDK_TOOLS/zipalign" -c -P 16 4 signing-input/Skill-RPG-preview-unsigned.apk
+          cp "$SDK_TOOLS/lib/apksigner.jar" signing-input/apksigner.jar
 
-      - name: Upload APK
+      - name: Upload unsigned signing input (not installable until signed)
         uses: actions/upload-artifact@v4
         with:
-          name: skill-rpg-main-apk
-          path: Skill-RPG-main-debug.apk
+          name: skill-rpg-preview-signing-input
+          path: signing-input/
           if-no-files-found: error

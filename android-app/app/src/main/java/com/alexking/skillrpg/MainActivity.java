@@ -116,7 +116,7 @@ public class MainActivity extends Activity {
 
         setContentView(webView);
         webView.clearCache(true); // Resource cache only; saved progress in DOM storage is retained.
-        webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html?v=visual-test-4");
+        webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html?v=visual-test-5");
         enterImmersiveMode();
     }
 
