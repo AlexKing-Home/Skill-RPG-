@@ -48,8 +48,8 @@ test("only active tab receives the same gold highlight and diamonds", () => {
   assert.match(navCss, /transform:\s*translateX\(-50%\) rotate\(45deg\)/);
 });
 
-test("all screens share the approved five-button art atlas with live labels", () => {
-  assert.match(bottomNavSource, /ui\/refresh\/navigation\.webp/);
+test("all screens share the approved five-button icon artwork with live labels", () => {
+  assert.match(bottomNavSource, /ui\/refresh\/nav-\$\{item\.id\}\.webp/);
   assert.match(bottomNavSource, /mainItems\.map/);
   for (const id of ["home", "tasks", "map", "inventory", "character"]) {
     assert.match(bottomNavSource, new RegExp(`id: "${id}"`));

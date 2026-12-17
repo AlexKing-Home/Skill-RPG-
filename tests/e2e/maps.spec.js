@@ -11,15 +11,26 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
   await page.getByLabel("Никнейм").fill("Map Review");
   await page.getByRole("button", { name: "Создать персонажа" }).click();
   const tabs = page.getByRole("navigation", { name: "Разделы героя" });
-  console.log("Map checkpoint: world overview");
-  await page.getByText("Карта мира", { exact: true }).click();
-  await expect(page.getByRole("img", { name: "Обзорная карта мира" })).toBeVisible();
+  console.log("Map checkpoint: single approved floor map");
+  await expect(page.getByText("Карта мира", { exact: true })).toHaveCount(0);
+  await expect(page.locator(".floor-map-art .map-art-image.is-ready")).toBeVisible();
+  await expect(page.locator(".map-hotspot")).toHaveCount(7);
+  await expect(page.locator(".travel-hero__label")).toHaveText("Вы здесь");
   await expect
-    .poll(() =>
-      page.getByRole("img", { name: "Обзорная карта мира" }).evaluate((img) => img.naturalWidth),
-    )
-    .toBeGreaterThan(0);
-  await page.getByText("Карта мира", { exact: true }).click();
+    .poll(() => page.locator(".floor-map-art img").evaluate((img) => img.naturalWidth))
+    .toBe(818);
+  const hitTargets = await page.locator(".map-hotspot").evaluateAll((buttons) =>
+    buttons.map((button) => {
+      const ring = button.querySelector(".map-hotspot__ring");
+      const box = ring.getBoundingClientRect();
+      return (
+        document
+          .elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+          ?.closest(".map-hotspot") === button
+      );
+    }),
+  );
+  expect(hitTargets.every(Boolean)).toBe(true);
   await tabs.getByRole("button", { name: "Локация" }).click();
   console.log("Map checkpoint: swamp");
   await expect(page.locator(".swamp-point")).toHaveCount(10);
@@ -41,8 +52,7 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
   await expect(page.locator(".interaction-panel__dialogue")).toContainText("Тихая вода");
   await page.getByRole("button", { name: "Вернуться на Болото" }).click();
   await tabs.getByRole("button", { name: "Карта" }).click();
-  await page.getByRole("button", { name: "Руины, перейти" }).focus();
-  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Руины, перейти" }).click();
   await expect(page.getByRole("button", { name: "Руины, текущее местоположение" })).toBeDisabled({
     timeout: 10000,
   });

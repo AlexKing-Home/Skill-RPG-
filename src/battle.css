@@ -794,3 +794,54 @@
   border-radius: 5px;
   min-height: 35px;
 }
+
+/* Original approved arrow artwork, placed on the actual combat controls. */
+.game-shell--rpg2 .battle-pad {
+  isolation: isolate;
+}
+.game-shell--rpg2 .battle-pad::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -5px max(-90px, -20vw);
+  background:
+    url("/ui/refresh/battle-scene-left.webp") left center / 28% 100% no-repeat,
+    url("/ui/refresh/battle-scene-right.webp") right center / 28% 100% no-repeat,
+    radial-gradient(ellipse at center, #131c22, #080b0f);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.game-shell--rpg2 .battle-pad__button {
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  border: 1px solid #d7a65a !important;
+  box-shadow: 0 0 7px #a76e2a88 !important;
+  border-radius: 7px;
+}
+.game-shell--rpg2 .battle-pad__button--up {
+  background-image: url("/ui/refresh/battle-up.webp") !important;
+}
+.game-shell--rpg2 .battle-pad__button--left {
+  background-image: url("/ui/refresh/battle-left.webp") !important;
+}
+.game-shell--rpg2 .battle-pad__button--right {
+  background-image: url("/ui/refresh/battle-right.webp") !important;
+}
+.game-shell--rpg2 .battle-pad__button--down {
+  background-image: url("/ui/refresh/battle-down.webp") !important;
+}
+.game-shell--rpg2 .battle-pad__button span {
+  visibility: hidden;
+}
+.game-shell--rpg2 .battle-pad__button:active:not(:disabled) {
+  filter: brightness(1.35);
+  box-shadow: 0 0 12px #ffd17a !important;
+}
+.game-shell--rpg2 .battle-stamina__track {
+  height: 11px;
+  border-color: #f1bd61;
+}
+.game-shell--rpg2 .battle-stamina__fill {
+  background: linear-gradient(#ffeb9c, #e99e24 40%, #a35710);
+}

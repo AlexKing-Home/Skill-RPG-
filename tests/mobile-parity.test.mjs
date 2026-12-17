@@ -25,7 +25,7 @@ test("compatibility styles stay between foundation and navigation layers", () =>
 test("creation uses the clean crest and approved assets use the original-art cache identity", () => {
   assert.match(assetsSource, /export const creationCrest = uiCrest/);
   assert.match(assetsSource, /original-art-v2/);
-  assert.match(assetsSource, /refresh\/world\.webp/);
+  assert.doesNotMatch(assetsSource, /worldMapArt/);
   assert.match(assetsSource, /location-map-reference-v2\.webp/);
 });
 

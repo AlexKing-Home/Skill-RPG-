@@ -6,13 +6,8 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const outputDir = resolve(root, "public/ui");
 
 const artworkSources = [
-  {
-    label: "Floor map",
-    directory: "mapChunks",
-    prefix: "floor1",
-    count: 8,
-    outputFile: "floor-one-map.webp",
-  },
+  // The new first-floor map is a checked-in approved illustration.
+  // Never regenerate it from the obsolete embedded map chunks.
   {
     label: "Swamp",
     directory: "swampLocationChunks",

@@ -413,7 +413,7 @@
   position: relative;
   width: 100%;
   min-height: 0;
-  aspect-ratio: 520 / 500;
+  aspect-ratio: 818 / 738;
   overflow: hidden;
   background: #071017;
   -webkit-user-select: none;
@@ -829,24 +829,6 @@ img,
   }
 }
 
-.world-overview {
-  margin-top: 12px;
-  color: #e9d2a3;
-}
-.world-overview summary {
-  cursor: pointer;
-  padding: 10px;
-  border: 1px solid #8d7041;
-  border-radius: 8px;
-}
-.world-overview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 8px;
-  border-radius: 8px;
-}
-
 /* Anchor the centre of the pin (not the combined pin + caption) to the artwork. */
 .travel-hero--floor {
   transform: translate(-50%, -50%);
@@ -869,7 +851,7 @@ img,
 .game-shell--rpg2 .floor-map-art {
   min-height: 0 !important;
   height: auto !important;
-  aspect-ratio: 520 / 500 !important;
+  aspect-ratio: 818 / 738 !important;
 }
 
 .game-shell--rpg2 .floor-map-art .map-art-image {
@@ -889,7 +871,7 @@ img,
   display: none !important;
 }
 .game-shell--rpg2 .floor-map-art .map-art-image {
-  filter: saturate(1.28) brightness(1.12) contrast(1.05);
+  filter: none;
 }
 .game-shell--rpg2 .game-view__eyebrow {
   color: #e1bb79;
@@ -901,8 +883,7 @@ img,
   color: #efd2a0;
 }
 .game-shell--rpg2 .travel-panel,
-.game-shell--rpg2 .interaction-panel,
-.game-shell--rpg2 .world-overview {
+.game-shell--rpg2 .interaction-panel {
   border: 1px solid #9d743d !important;
   border-radius: 5px !important;
   background: linear-gradient(135deg, #121718, #06090b) !important;
@@ -915,6 +896,93 @@ img,
   color: #ffe1a5 !important;
   border-radius: 5px !important;
 }
-.game-shell--rpg2 .world-overview summary {
-  color: #f2d29b;
+
+/* The map is a direct crop of the approved first-floor illustration. */
+.game-shell--rpg2 .floor-map-view .map-frame {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.floor-map__dungeon-entrance {
+  position: absolute;
+  z-index: 6;
+  left: 51.2%;
+  top: 85.4%;
+  transform: translate(-50%, -50%);
+  width: 7.3%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.floor-map__entrance-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #f4cd7d;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff4bf 0 23%, #c78935 27% 37%, #190f09 43% 60%, #422619 80%);
+  box-shadow: 0 0 5px #291b0a;
+}
+.floor-map__entrance-label {
+  position: absolute;
+  left: 50%;
+  top: 94%;
+  transform: translateX(-50%);
+  width: 235%;
+  height: 72%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(0.65rem, 2.7vw, 1rem);
+  line-height: 1;
+  background: #100b05;
+  color: #f6db9d;
+  border: 1px solid #b88d48;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.floor-map__dungeon-entrance[data-current="true"] .floor-map__entrance-label {
+  color: transparent;
+}
+.game-shell--rpg2 .travel-hero--floor {
+  width: 7.3%;
+  aspect-ratio: 1;
+}
+.game-shell--rpg2 .travel-hero--floor .travel-hero__marker {
+  width: 100% !important;
+  height: 100% !important;
+  border: 2px solid #f3cb76;
+  color: #ffdd8d;
+  background: radial-gradient(circle, #347aaa, #10243b 70%);
+  box-shadow: 0 0 8px #259feaaa;
+  font-size: clamp(0.8rem, 4vw, 1.5rem);
+}
+.game-shell--rpg2 .travel-hero--floor .travel-hero__label {
+  min-width: max-content;
+  margin-top: 1px;
+  padding: 3px 6px;
+  color: #ffe5b1;
+  border-color: #c39042;
+  background: #100b05f5;
+}
+.game-shell--rpg2 .floor-map-view .travel-panel {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #d6aa59 !important;
+  box-shadow: inset 0 0 0 2px #4e320f;
+  border-radius: 7px !important;
+}
+.game-shell--rpg2 .floor-map-view .travel-panel__hint {
+  color: #f0dfc2;
+  font-size: clamp(0.85rem, 3.5vw, 1.06rem);
+}
+.game-shell--rpg2 .floor-map-view .travel-panel__button {
+  background:
+    linear-gradient(90deg, #090e14 0%, #271b0e 50%, #18110d33 80%),
+    url("/ui/refresh/rest-camp.webp") right center / auto 100% no-repeat !important;
+  border: 2px solid #d3a15a !important;
+  box-shadow:
+    inset 0 0 0 1px #60411e,
+    0 0 6px #b2772933;
+  min-height: 48px;
+  font-size: 1.1rem;
 }

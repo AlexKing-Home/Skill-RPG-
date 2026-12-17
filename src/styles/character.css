@@ -1408,3 +1408,119 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Matching the gold/black treatment on the remaining functional profile tabs. */
+.game-shell--rpg2 .character-skills-view,
+.game-shell--rpg2 .character-stats-view {
+  background: radial-gradient(ellipse at 50% 0, #40281130, #070809 62%);
+}
+.game-shell--rpg2 .character-skills-view h1,
+.game-shell--rpg2 .character-stats-view h1 {
+  margin: 3px 0 10px !important;
+  color: #f8dca6;
+  font-size: clamp(1.4rem, 6vw, 2.3rem) !important;
+  line-height: 1.1;
+}
+.game-shell--rpg2 .mastery-card,
+.game-shell--rpg2 .character-stat-row,
+.game-shell--rpg2 .character-points-bank {
+  background: linear-gradient(145deg, #251c10, #070809 80%) !important;
+  border: 1px solid #b58a48 !important;
+  border-radius: 5px !important;
+  box-shadow: inset 0 0 0 2px #3e2914 !important;
+}
+.game-shell--rpg2 .mastery-card__value,
+.game-shell--rpg2 .character-points-bank strong,
+.game-shell--rpg2 .mastery-technique__combo,
+.game-shell--rpg2 .mastery-technique.is-unlocked .mastery-technique__status {
+  color: #ffd58a !important;
+  text-shadow: none;
+}
+.game-shell--rpg2 .mastery-card__caption,
+.game-shell--rpg2 .mastery-technique__status {
+  color: #ccb794;
+}
+.game-shell--rpg2 .mastery-bar {
+  height: 10px;
+  border-color: #c39045;
+}
+.game-shell--rpg2 .mastery-bar__fill {
+  background: linear-gradient(#ffe49e, #c88826 46%, #70400d);
+  box-shadow: 0 0 8px #e9aa4d;
+}
+.game-shell--rpg2 .mastery-technique {
+  border: 1px solid #78572c;
+  background: #0c0a08;
+  border-radius: 4px;
+  gap: 6px;
+  min-height: 43px;
+  padding: 6px 8px;
+}
+.game-shell--rpg2 .mastery-technique.is-unlocked {
+  border-color: #e2ae61;
+  box-shadow: inset 3px 0 #d9a24a;
+}
+.game-shell--rpg2 .mastery-technique.is-locked {
+  opacity: 0.72;
+}
+.game-shell--rpg2 .character-stat-row {
+  min-height: 46px;
+  padding: 6px 9px;
+  gap: 6px;
+  grid-template-columns: 30px minmax(0, 1fr) auto auto;
+}
+.game-shell--rpg2 .character-stat-row__icon {
+  width: 28px;
+  height: 28px;
+  color: #ffd28b;
+  border: 1px solid #ab7838;
+  border-radius: 4px;
+  background: radial-gradient(ellipse, #583211, #110b06 80%);
+}
+.game-shell--rpg2 .character-stat-row__label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: clamp(0.8rem, 3.2vw, 1rem);
+  color: #f0d7b3;
+}
+.game-shell--rpg2 .character-stat-row__value {
+  color: #ffe2aa;
+  font-size: 1.08rem;
+  min-width: 22px;
+}
+.game-shell--rpg2 .character-stat-row__controls {
+  grid-template-columns: repeat(2, 34px);
+  gap: 4px;
+}
+.game-shell--rpg2 .character-stat-button {
+  background: radial-gradient(ellipse, #644015, #1a1008);
+  color: #ffe0a4;
+  border-color: #c89851;
+  width: 34px;
+  height: 34px;
+  text-shadow: none;
+}
+.game-shell--rpg2 .character-stat-row__effect {
+  color: #d1bc99;
+  font-size: 0.72rem;
+}
+.game-shell--rpg2 .profile-equipment .equipment-slot--empty .equipment-slot__icon {
+  color: #c49a58 !important;
+  text-shadow: 0 0 7px #a06d3244;
+}
+.game-shell--rpg2 .profile-equipment .equipment-slot--empty {
+  border-color: #987042 !important;
+  background: radial-gradient(ellipse at 50% 20%, #332411, #080808 79%) !important;
+  box-shadow: inset 0 0 0 2px #332310 !important;
+}
+.game-shell--rpg2 .reference-info-panel,
+.game-shell--rpg2 .inventory-item__panel {
+  border-color: #c29a55;
+  box-shadow: inset 0 0 0 1px #5b3b19;
+}
+.game-shell--rpg2 .inventory-view--reference .inventory-tile--empty {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 10%, #221a0e, #080808 75%);
+  border-color: #70502d !important;
+  box-shadow: inset 0 0 0 1px #392612;
+}

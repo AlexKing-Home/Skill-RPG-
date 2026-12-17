@@ -1,4 +1,4 @@
-import { uiCrest } from "../data/assets.js";
+import { asset } from "../data/assets.js";
 
 export default function PlayerHud({
   nickname,
@@ -27,7 +27,10 @@ export default function PlayerHud({
       }`}
     >
       <div className="player-hud__crest" aria-hidden="true">
-        <img src={portraitMode && portrait ? portrait : uiCrest} alt="" />
+        <img
+          src={portraitMode && portrait ? portrait : asset("ui/refresh/reference-crest.webp")}
+          alt=""
+        />
       </div>
       <div className="player-hud__identity">
         <strong className="player-hud__nickname">{nickname}</strong>

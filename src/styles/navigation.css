@@ -1146,3 +1146,102 @@
     padding: 8px 7px 10px !important;
   }
 }
+
+/* Nine-slice ornamentation from the approved map-screen frame. */
+.game-shell--rpg2 > .player-hud {
+  border: 7px solid #b58a48 !important;
+  border-image: url("/ui/refresh/reference-hud-frame.webp") 22 stretch !important;
+  padding: 3px 7px !important;
+  background: radial-gradient(ellipse at 30% 0, #12293b, #070a0f 67%, #040609) !important;
+}
+.game-shell--rpg2 .hud-resource__track {
+  height: 9px !important;
+  border-color: #cd9c52 !important;
+  box-shadow: inset 0 1px 3px #000;
+  border-radius: 6px !important;
+}
+.game-shell--rpg2 .hud-resource__fill--hp {
+  background: linear-gradient(#ffd3aa 0%, #f23e23 30%, #a30609 75%, #4f0808 100%) !important;
+}
+.game-shell--rpg2 .player-hud--portrait .player-hud__crest img {
+  transform: scale(1.55);
+  transform-origin: 50% 15%;
+}
+.game-shell--rpg2 .game-tabs {
+  gap: 0 !important;
+  background: #080c10 !important;
+  border: 1px solid #cc9d52 !important;
+  box-shadow: inset 0 0 0 1px #452a10;
+}
+.game-shell--rpg2 .game-tabs .game-tab {
+  position: relative;
+  color: #e6cb99 !important;
+  border-right: 1px solid #976a37 !important;
+  text-transform: uppercase;
+  background: linear-gradient(#15130e, #040608) !important;
+}
+.game-shell--rpg2 .game-tabs .game-tab:last-child {
+  border-right: 0 !important;
+}
+.game-shell--rpg2 .game-tabs .game-tab.is-active {
+  background: radial-gradient(ellipse at center, #87551d, #271508 72%) !important;
+  text-shadow: 0 0 7px #ffcf65;
+}
+.game-shell--rpg2 .game-tabs .game-tab.is-active::before,
+.game-shell--rpg2 .game-tabs .game-tab.is-active::after {
+  content: "◆" !important;
+  position: absolute !important;
+  width: 100% !important;
+  height: auto !important;
+  left: 0 !important;
+  text-align: center;
+  color: #f6c971 !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  pointer-events: none;
+  background: transparent !important;
+}
+.game-shell--rpg2 .game-tabs .game-tab.is-active::before {
+  top: -4px !important;
+}
+.game-shell--rpg2 .game-tabs .game-tab.is-active::after {
+  top: auto !important;
+  bottom: -4px !important;
+}
+.game-shell--rpg2 .bottom-nav--main {
+  border: 7px solid #d6a757 !important;
+  border-image: url("/ui/refresh/reference-nav-frame.webp") 22 stretch !important;
+  background: #05080b !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item {
+  border-right: 1px solid #6d4a20 !important;
+  padding: 3px 0 !important;
+  color: #ead4a6 !important;
+}
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item:last-child {
+  border-right: 0 !important;
+}
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item .bottom-nav__reference-icon {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  mix-blend-mode: screen;
+}
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item.is-active .bottom-nav__reference-icon {
+  filter: saturate(1.1) brightness(1.2) drop-shadow(0 0 3px #e2a04b);
+}
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item.is-active {
+  background: radial-gradient(ellipse at center, #75431170, #080604 85%) !important;
+  border: 1px solid #e8b65e !important;
+  border-image: url("/ui/refresh/reference-hud-frame.webp") 22 stretch !important;
+  box-shadow: 0 0 10px #df932c77 !important;
+}
+.game-shell--rpg2 .reference-section-title {
+  text-shadow:
+    0 1px 2px #000,
+    0 0 10px #e1aa4540;
+  border-bottom: 1px solid #9a6e2d;
+}

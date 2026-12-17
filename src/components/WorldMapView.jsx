@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { worldMapArt } from "../data/assets.js";
 import { floorOneMapArt } from "../data/floorOneMapArt.js";
 import { rollTravelEncounter } from "../data/travelEncounters.js";
 import {
@@ -166,7 +165,7 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
   }
 
   return (
-    <section className="game-view" aria-labelledby="world-map-title">
+    <section className="game-view floor-map-view" aria-labelledby="world-map-title">
       <div className="game-view__heading">
         <div>
           <span className="game-view__eyebrow">Местоположение героя</span>
@@ -227,6 +226,18 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
                 })}
               </svg>
 
+              {/* The approved art contains a painted example of the hero at the dungeon.
+                  Cover that sample with a real, neutral entrance marker. The live hero
+                  marker below is always positioned from session state. */}
+              <div
+                className="floor-map__dungeon-entrance"
+                data-current={heroNode.id === "dungeon"}
+                aria-hidden="true"
+              >
+                <span className="floor-map__entrance-dot" />
+                <span className="floor-map__entrance-label">Вход</span>
+              </div>
+
               {floorOneNavigation.nodes.map((node) => {
                 const hitbox = node.hitbox ?? {
                   x: node.x,
@@ -272,7 +283,7 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
 
               <div
                 className={`travel-hero travel-hero--floor ${isTraveling ? "is-traveling" : ""}`}
-                data-edge={heroNode.y > 85 ? "bottom" : undefined}
+                data-edge={heroNode.y > 90 ? "bottom" : undefined}
                 style={{ left: `${heroNode.x}%`, top: `${heroNode.y}%` }}
                 aria-live="polite"
               >
@@ -287,12 +298,6 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
           )}
         </div>
       </div>
-
-      <details className="world-overview">
-        <summary>Карта мира</summary>
-        <p>Обзор мира. Для путешествия выберите локацию на карте первого этажа.</p>
-        <img src={worldMapArt} alt="Обзорная карта мира" loading="lazy" />
-      </details>
 
       <div className="travel-panel" aria-live="polite">
         {!isMapReady ? (
@@ -314,8 +319,7 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
           </div>
         ) : (
           <p className="travel-panel__hint">
-            Тапните по значку, точке или названию нужной локации — вся область вокруг подписи
-            кликабельна.
+            Нажмите на значок, точку или название нужной локации для перемещения.
           </p>
         )}
 
@@ -325,7 +329,7 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
           onClick={onRest}
           disabled={isTraveling}
         >
-          Отдохнуть
+          <span aria-hidden="true">♨</span> Отдохнуть
         </button>
       </div>
     </section>

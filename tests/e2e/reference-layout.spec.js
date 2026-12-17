@@ -19,7 +19,8 @@ test("reference overview and inventory preserve live equipment and navigation", 
   await page.getByRole("button", { name: "Создать персонажа", exact: true }).click();
   const nav = page.getByRole("navigation", { name: "Основная навигация" });
   await expect(nav.getByRole("button")).toHaveCount(5);
-  await expect(page.locator(".floor-map-art .map-art-image")).toBeVisible();
+  await expect(page.locator(".floor-map-art .map-art-image.is-ready")).toBeVisible();
+  await expect(page.getByText("Карта мира", { exact: true })).toHaveCount(0);
   await page.screenshot({ path: `${screenshots}/03-map.png` });
   await nav.getByRole("button", { name: "Персонаж" }).click();
   await expect(page.locator(".character-summary__portrait")).toBeInViewport();
@@ -53,6 +54,14 @@ test("reference overview and inventory preserve live equipment and navigation", 
     .getByRole("button", { name: "Мастерство" })
     .click();
   await expect(page.getByRole("heading", { name: "Мастерство", exact: true })).toBeVisible();
+  await page.screenshot({ path: `${screenshots}/07-mastery.png` });
+  const profileTabs = page.getByRole("navigation", { name: "Разделы персонажа" });
+  await profileTabs.getByRole("button", { name: "Навыки" }).click();
+  await expect(page.locator(".mastery-technique").first()).toBeVisible();
+  await page.screenshot({ path: `${screenshots}/08-skills.png` });
+  await profileTabs.getByRole("button", { name: "Характеристики" }).click();
+  await expect(page.locator(".character-stat-row")).toHaveCount(9);
+  await page.screenshot({ path: `${screenshots}/09-stats.png` });
 });
 test("active battle matches side portrait layout and all four directions fit", async ({ page }) => {
   await mkdir(screenshots, { recursive: true });
