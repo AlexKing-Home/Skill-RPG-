@@ -9,7 +9,7 @@
 - On the trusted signing machine, set `SKILL_RPG_PREVIEW_KEYSTORE` and
   `SKILL_RPG_PREVIEW_PASSWORD_FILE` to local restricted files. Sign and verify
   with `bash scripts/sign-preview-apk.sh apksigner.jar
-  Skill-RPG-preview-unsigned.apk Skill-RPG-preview.apk`.
+Skill-RPG-preview-unsigned.apk Skill-RPG-preview.apk`.
 - The script pins the public certificate fingerprint and rejects a different
   key. Preserve the private key and password securely outside Git and CI;
   losing them prevents ordinary in-place updates. Back them up securely with
