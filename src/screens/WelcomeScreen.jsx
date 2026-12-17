@@ -26,6 +26,7 @@ export default function WelcomeScreen({
         </h1>
         <p className="welcome-title">Добро пожаловать в мир Skill RPG!</p>
         <p className="welcome-subtitle">Твоя история начинается сейчас.</p>
+        <small className="visual-test-version">RPG 2.0 · Тестовая сборка</small>
 
         <div className="welcome-actions">
           <button

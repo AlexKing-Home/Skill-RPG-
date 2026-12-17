@@ -800,3 +800,9 @@ input:focus-visible {
 .welcome-save-settings {
   width: 100%;
 }
+
+.visual-test-version {
+  color: #dbc293;
+  font-size: 0.75rem;
+  margin-top: 8px;
+}

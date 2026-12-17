@@ -852,3 +852,21 @@
   color: #d5ab70;
   font-size: 1rem;
 }
+
+@media (max-width: 600px) {
+  .character-stats-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .character-stats-view .character-stats-heading h1 {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .character-points-bank {
+    min-width: 0;
+    align-self: flex-end;
+  }
+}

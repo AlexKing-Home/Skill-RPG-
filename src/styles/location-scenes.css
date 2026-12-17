@@ -224,6 +224,10 @@
 /* Source section: src/dungeon-location.css */
 .location-map--dungeon {
   position: relative;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
   aspect-ratio: 4 / 5 !important;
   overflow: hidden;
   isolation: isolate;
@@ -258,9 +262,14 @@
   -webkit-user-drag: none;
 }
 
-.dungeon-hotspot {
-  position: absolute;
-  z-index: 8;
+.location-map--dungeon > .dungeon-hotspot {
+  position: absolute !important;
+  z-index: 20 !important;
+  display: block !important;
+  pointer-events: auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
   width: clamp(64px, 15%, 104px);
   aspect-ratio: 1;
   padding: 0;
@@ -302,6 +311,10 @@
 /* Source section: src/ruins-location.css */
 .location-map--ruins {
   position: relative;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
   aspect-ratio: 4 / 5 !important;
   overflow: hidden;
   isolation: isolate;
@@ -336,9 +349,14 @@
   -webkit-user-drag: none;
 }
 
-.ruins-hotspot {
-  position: absolute;
-  z-index: 8;
+.location-map--ruins > .ruins-hotspot {
+  position: absolute !important;
+  z-index: 20 !important;
+  display: block !important;
+  pointer-events: auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
   width: clamp(64px, 15%, 104px);
   aspect-ratio: 1;
   padding: 0;
