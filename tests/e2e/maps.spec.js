@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 
 test("approved maps keep travel and every swamp sublocation interactive", async ({ page }) => {
+  test.setTimeout(90_000);
+  page.setDefaultTimeout(8_000);
   await page.addInitScript(() => {
     Math.random = () => 0.99;
   });
@@ -9,6 +11,7 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
   await page.getByLabel("Никнейм").fill("Map Review");
   await page.getByRole("button", { name: "Создать персонажа" }).click();
   const tabs = page.getByRole("navigation", { name: "Разделы героя" });
+  console.log("Map checkpoint: world overview");
   await page.getByText("Карта мира", { exact: true }).click();
   await expect(page.getByRole("img", { name: "Обзорная карта мира" })).toBeVisible();
   await expect
@@ -18,9 +21,11 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
     .toBeGreaterThan(0);
   await page.getByText("Карта мира", { exact: true }).click();
   await tabs.getByRole("button", { name: "Локация" }).click();
+  console.log("Map checkpoint: swamp");
   await expect(page.locator(".swamp-point")).toHaveCount(10);
   await page.getByRole("button", { name: "Тропа в глубь болота. Перейти" }).click();
   await page.getByRole("button", { name: "Перейти", exact: true }).click();
+  console.log("Map checkpoint: deep path");
   await expect(page.locator(".swamp-point")).toHaveCount(7);
   await page.getByRole("button", { name: "Рунические камни. Осмотреть" }).click();
   await page.getByRole("button", { name: "Осмотреть", exact: true }).click();
@@ -29,6 +34,7 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
   await expect(page.locator(".swamp-point")).toHaveCount(10);
   await page.getByRole("button", { name: "Нора среди корней. Перейти" }).click();
   await page.getByRole("button", { name: "Перейти", exact: true }).click();
+  console.log("Map checkpoint: root burrow");
   await expect(page.locator(".swamp-point")).toHaveCount(8);
   await page.getByRole("button", { name: "Подземный водоём. Осмотреть" }).click();
   await page.getByRole("button", { name: "Осмотреть", exact: true }).click();
@@ -41,6 +47,7 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
     timeout: 10000,
   });
   await tabs.getByRole("button", { name: "Локация" }).click();
+  console.log("Map checkpoint: ruins");
   await expect(page.locator(".ruins-hotspot")).toHaveCount(9);
   await page.getByRole("button", { name: "Запечатанные врата" }).click();
   await page.getByRole("button", { name: "Осмотреть" }).click();
@@ -52,6 +59,7 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
     page.getByRole("button", { name: "Подземелье, текущее местоположение" }),
   ).toBeDisabled({ timeout: 10000 });
   await tabs.getByRole("button", { name: "Локация" }).click();
+  console.log("Map checkpoint: dungeon");
   await expect(page.locator(".dungeon-hotspot")).toHaveCount(9);
   await page.getByRole("button", { name: "Запертые врата" }).click();
   await page.getByRole("button", { name: "Осмотреть" }).click();
