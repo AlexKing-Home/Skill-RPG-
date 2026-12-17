@@ -1248,3 +1248,14 @@
     0 0 10px #e1aa4540;
   border-bottom: 1px solid #9a6e2d;
 }
+
+.game-shell--rpg2 > .player-hud::before,
+.game-shell--rpg2 > .player-hud::after {
+  display: none !important;
+}
+.game-shell--rpg2 .player-hud__identity,
+.game-shell--rpg2 .player-hud__resources,
+.game-shell--rpg2 .hud-resource,
+.game-shell--rpg2 .hud-resource__label {
+  background: transparent !important;
+}

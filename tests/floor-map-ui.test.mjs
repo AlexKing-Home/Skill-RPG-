@@ -34,8 +34,9 @@ test("approved map contains swamp as the real central location", () => {
 test("all map locations use large direct tappable hotspots", () => {
   assert.match(mapSource, /map-hotspot/);
   assert.match(mapSource, /node\.hitbox/);
-  assert.match(mapSource, /onPointerDown=\{\(event\) => handlePointerDown\(event, node\.id\)\}/);
-  assert.match(mapSource, /onPointerUp=\{\(event\) => handlePointerUp\(event, node\.id\)\}/);
+  assert.match(mapSource, /onPointerDown=\{handlePointerDown\}/);
+  assert.match(mapSource, /nodeAtPointer/);
+  assert.match(mapSource, /onPointerUp=\{handlePointerUp\}/);
   assert.match(mapSource, /handleKeyboardClick/);
   assert.match(mapSource, /TAP_MOVE_TOLERANCE/);
   assert.match(cssSource, /\.map-hotspot/);

@@ -130,8 +130,32 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
     moveStep(0);
   }
 
-  function handlePointerDown(event, nodeId) {
-    if (!isMapReady || isTraveling || nodeId === currentNode.id) return;
+  // Handle taps at the map surface, not only inside the transparent button.
+  // Some WebViews and browser hit testing return the parent for a transparent
+  // hotspot. The artwork and target rectangles still share the same coordinates.
+  function nodeAtPointer(event) {
+    const directId = event.target.closest?.("[data-node-id]")?.dataset.nodeId;
+    if (directId) return getTravelNode(directId);
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    return (
+      floorOneNavigation.nodes
+        .filter(
+          ({ hitbox }) =>
+            hitbox &&
+            Math.abs(x - hitbox.x) <= hitbox.width / 2 &&
+            Math.abs(y - hitbox.y) <= hitbox.height / 2,
+        )
+        .sort((a, b) => Math.hypot(x - a.x, y - a.y) - Math.hypot(x - b.x, y - b.y))[0] ?? null
+    );
+  }
+
+  function handlePointerDown(event) {
+    const nodeId = nodeAtPointer(event)?.id;
+    if (!isMapReady || isTraveling || !nodeId || nodeId === currentNode.id) return;
+    if (event.button !== 0 || !event.isPrimary) return;
 
     pointerStartRef.current = {
       pointerId: event.pointerId,
@@ -147,17 +171,17 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
     }
   }
 
-  function handlePointerUp(event, nodeId) {
+  function handlePointerUp(event) {
     const start = pointerStartRef.current;
     pointerStartRef.current = null;
 
-    if (!start || start.pointerId !== event.pointerId || start.nodeId !== nodeId) return;
+    if (!start || start.pointerId !== event.pointerId) return;
 
     const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
     if (moved > TAP_MOVE_TOLERANCE) return;
 
     event.preventDefault();
-    travelTo(nodeId);
+    travelTo(start.nodeId);
   }
 
   function handleKeyboardClick(event, nodeId) {
@@ -183,6 +207,11 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
             isMapReady ? "is-map-ready" : "is-map-loading"
           }`}
           aria-label="Карта первого этажа. Нажмите на название или метку локации для перемещения."
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            pointerStartRef.current = null;
+          }}
         >
           <img
             ref={mapImageRef}
@@ -259,11 +288,7 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
                       width: `${hitbox.width}%`,
                       height: `${hitbox.height}%`,
                     }}
-                    onPointerDown={(event) => handlePointerDown(event, node.id)}
-                    onPointerUp={(event) => handlePointerUp(event, node.id)}
-                    onPointerCancel={() => {
-                      pointerStartRef.current = null;
-                    }}
+                    data-node-id={node.id}
                     onClick={(event) => handleKeyboardClick(event, node.id)}
                     aria-label={`${node.name}${node.id === currentNode.id ? ", текущее местоположение" : ", перейти"}`}
                     disabled={isTraveling || node.id === currentNode.id}

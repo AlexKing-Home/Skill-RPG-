@@ -52,7 +52,14 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
   await expect(page.locator(".interaction-panel__dialogue")).toContainText("Тихая вода");
   await page.getByRole("button", { name: "Вернуться на Болото" }).click();
   await tabs.getByRole("button", { name: "Карта" }).click();
-  await page.getByRole("button", { name: "Руины, перейти" }).click();
+  const ruins = page.getByRole("button", { name: "Руины, перейти" });
+  await expect(ruins).toBeVisible();
+  await ruins.scrollIntoViewIfNeeded();
+  const ruinsMarker = await ruins.locator(".map-hotspot__ring").boundingBox();
+  await page.mouse.click(
+    ruinsMarker.x + ruinsMarker.width / 2,
+    ruinsMarker.y + ruinsMarker.height / 2,
+  );
   await expect(page.getByRole("button", { name: "Руины, текущее местоположение" })).toBeDisabled({
     timeout: 10000,
   });
@@ -63,8 +70,14 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
   await page.getByRole("button", { name: "Осмотреть" }).click();
   await expect(page.locator(".interaction-panel__dialogue")).toContainText("каменный диск");
   await tabs.getByRole("button", { name: "Карта" }).click();
-  await page.getByRole("button", { name: "Подземелье, перейти" }).focus();
-  await page.keyboard.press("Enter");
+  const dungeon = page.getByRole("button", { name: "Подземелье, перейти" });
+  await expect(dungeon).toBeVisible();
+  await dungeon.scrollIntoViewIfNeeded();
+  const dungeonMarker = await dungeon.locator(".map-hotspot__ring").boundingBox();
+  await page.mouse.click(
+    dungeonMarker.x + dungeonMarker.width / 2,
+    dungeonMarker.y + dungeonMarker.height / 2,
+  );
   await expect(
     page.getByRole("button", { name: "Подземелье, текущее местоположение" }),
   ).toBeDisabled({ timeout: 10000 });

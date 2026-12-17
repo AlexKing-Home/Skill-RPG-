@@ -20,6 +20,7 @@ test("reference overview and inventory preserve live equipment and navigation", 
   const nav = page.getByRole("navigation", { name: "Основная навигация" });
   await expect(nav.getByRole("button")).toHaveCount(5);
   await expect(page.locator(".floor-map-art .map-art-image.is-ready")).toBeVisible();
+  await expect(page.locator(".floor-map-art .map-art-image")).toHaveCSS("opacity", "1");
   await expect(page.getByText("Карта мира", { exact: true })).toHaveCount(0);
   await page.screenshot({ path: `${screenshots}/03-map.png` });
   await nav.getByRole("button", { name: "Персонаж" }).click();
