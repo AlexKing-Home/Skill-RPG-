@@ -1,5 +1,10 @@
 const baseUrl = import.meta.env?.BASE_URL ?? "/";
-const asset = (path) => `${baseUrl}${path.replace(/^\//, "")}?v=original-art-v2`;
+// Resolve against the document, not the bundled CSS directory. Android serves the
+// application inside /assets/www/ and the production preview can be nested too.
+export function asset(path) {
+  const relative = `${baseUrl}${path.replace(/^\//, "")}?v=original-art-v2`;
+  return typeof document === "undefined" ? relative : new URL(relative, document.baseURI).href;
+}
 
 export const fantasyBackground = asset("/ui/refresh/welcome.webp");
 

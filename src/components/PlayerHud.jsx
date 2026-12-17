@@ -35,7 +35,7 @@ export default function PlayerHud({
         <div className="hud-resource hud-resource--hp">
           <div className="hud-resource__label">
             <span>
-              <b aria-hidden="true">♥</b> {characterMode ? "ЖИЗНИ" : "HP"}
+              <b aria-hidden="true">♥</b> ЖИЗНИ
             </span>
             <strong>
               {currentHealth} / {maxHealth}
@@ -55,7 +55,7 @@ export default function PlayerHud({
         <div className="hud-resource hud-resource--exp">
           <div className="hud-resource__label">
             <span>
-              <b aria-hidden="true">✦</b> {characterMode ? "МАСТЕРСТВО" : "SKILL"}
+              <b aria-hidden="true">✦</b> МАСТЕРСТВО
             </span>
             <strong>{masteryLabel}</strong>
           </div>

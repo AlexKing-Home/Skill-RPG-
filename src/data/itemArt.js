@@ -11,7 +11,7 @@ const equipment = [
   "ring",
   "amulet",
 ];
-const base = import.meta.env?.BASE_URL ?? "/";
+import { asset } from "./assets.js";
 
 /** Visual-only lookup; never modifies saved item identities or stats. */
 export function getItemArt(item) {
@@ -33,7 +33,7 @@ export function getItemArt(item) {
   if (row < 0) return null;
   const column = Math.max(0, rarities.indexOf(item.rarity));
   return {
-    backgroundImage: `url("${base}ui/refresh/${atlas}.webp")`,
+    backgroundImage: `url("${asset(`ui/refresh/${atlas}.webp`)}")`,
     backgroundSize: `600% ${rows.length * 100}%`,
     backgroundPosition: `${(column / 5) * 100}% ${(row / (rows.length - 1)) * 100}%`,
   };

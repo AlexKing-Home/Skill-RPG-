@@ -837,3 +837,101 @@
     font-size: clamp(1rem, 4.6vw, 1.55rem) !important;
   }
 }
+
+/* Live navigation: every icon and title remains visible in every state. */
+.game-shell--rpg2 .bottom-nav--main {
+  aspect-ratio: auto !important;
+  background: linear-gradient(180deg, #19130d, #070a0e) !important;
+  border-top: 1px solid #b8894b !important;
+}
+
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item,
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item.is-active {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  height: auto !important;
+  min-height: 66px !important;
+  padding: 3px 1px 5px !important;
+  color: #d7bd87 !important;
+  border-right: 1px solid #5f4325 !important;
+  font-size: clamp(0.52rem, 1.8vw, 0.78rem) !important;
+  line-height: 1.15 !important;
+  background: transparent !important;
+}
+
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item > span {
+  width: auto !important;
+  height: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  flex: none !important;
+  font-size: inherit !important;
+  color: inherit !important;
+}
+
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item .bottom-nav__icon {
+  position: relative;
+  display: block !important;
+  overflow: hidden !important;
+  width: clamp(36px, 12vw, 66px) !important;
+  height: clamp(36px, 12vw, 66px) !important;
+  background: none !important;
+}
+
+.bottom-nav__sprite {
+  position: absolute;
+  width: 500% !important;
+  height: 300% !important;
+  max-width: none !important;
+  max-height: none !important;
+  display: block !important;
+  object-fit: fill !important;
+}
+
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item.is-active {
+  color: #ffdda0 !important;
+  background: radial-gradient(ellipse at center, #73501d70, #190f08) !important;
+  box-shadow:
+    inset 0 0 0 1px #b88a50,
+    inset 0 -2px #e6b461 !important;
+}
+
+/* Phone layout keeps the HUD and navigation visible; only the content scrolls. */
+@media (max-width: 760px) {
+  .screen--game .game-shell--rpg2 {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+  .game-shell--rpg2 > .player-hud,
+  .game-shell--rpg2 > .game-tabs,
+  .game-shell--rpg2 > .bottom-nav {
+    flex: 0 0 auto;
+  }
+  .game-shell--rpg2 > .game-content {
+    flex: 1 1 0;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+  }
+  .game-shell--rpg2 .game-view {
+    height: auto;
+    min-height: 0 !important;
+    padding: 12px 10px 16px !important;
+  }
+  .game-shell--rpg2 .game-view__heading {
+    gap: 5px !important;
+    margin-bottom: 12px !important;
+  }
+  .game-shell--rpg2 .game-view h1 {
+    font-size: clamp(1.35rem, 6vw, 1.9rem) !important;
+  }
+  .game-shell--rpg2 .bottom-nav--main .bottom-nav__item {
+    min-height: 62px !important;
+  }
+}

@@ -272,6 +272,7 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
 
               <div
                 className={`travel-hero travel-hero--floor ${isTraveling ? "is-traveling" : ""}`}
+                data-edge={heroNode.y > 85 ? "bottom" : undefined}
                 style={{ left: `${heroNode.x}%`, top: `${heroNode.y}%` }}
                 aria-live="polite"
               >

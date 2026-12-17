@@ -168,7 +168,9 @@ export default function CharacterScreen({ character, onBack, revision }) {
 
   return (
     <main className="screen screen--game">
-      <section className={`game-shell ${profileMode ? "game-shell--character-reference" : ""}`}>
+      <section
+        className={`game-shell game-shell--rpg2 ${profileMode ? "game-shell--character-reference" : ""}`}
+      >
         <PlayerHud
           nickname={character.nickname}
           level={level}
@@ -203,6 +205,7 @@ export default function CharacterScreen({ character, onBack, revision }) {
         <GameTabs activeTab={topTab} onChange={handleTabChange} locked={battleLocked} />
 
         <div
+          key={`${activeTab}:${profileMode ? characterSection : ""}`}
           className={`game-content fantasy-panel ${
             profileMode ? "game-content--character-reference" : ""
           }`}

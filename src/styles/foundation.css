@@ -806,3 +806,72 @@ input:focus-visible {
   font-size: 0.75rem;
   margin-top: 8px;
 }
+
+/* Use an actual image element instead of a CSS-relative asset URL in WebView. */
+.screen--welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #070b11 !important;
+  padding: 0;
+  min-height: 100dvh;
+}
+
+.welcome-landscape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.screen--welcome .welcome-panel {
+  width: min(100%, 480px);
+  min-height: 100dvh;
+  padding: clamp(24px, 7vh, 60px) 20px 20px;
+  background: linear-gradient(180deg, #03070926, #03070962 33%, #03070912 77%, #03070940);
+  backdrop-filter: none;
+  box-shadow: inset 0 0 24px #09060380;
+  border-radius: 0;
+  justify-content: center;
+}
+
+.welcome-panel .welcome-title,
+.welcome-panel .welcome-subtitle,
+.welcome-panel .visual-test-version {
+  text-shadow:
+    0 2px 4px #000,
+    0 0 9px #000;
+}
+
+.welcome-panel .welcome-actions {
+  margin-top: clamp(18px, 5vh, 44px);
+  gap: 10px;
+}
+
+.welcome-panel .menu-button {
+  min-height: 60px;
+}
+
+.welcome-panel .save-chip {
+  margin-top: 16px;
+}
+
+.welcome-panel .welcome-settings {
+  position: relative;
+  margin-top: 14px;
+}
+
+@media (max-width: 480px) {
+  .screen--welcome .welcome-panel {
+    justify-content: flex-start;
+  }
+  .welcome-panel .game-logo {
+    font-size: clamp(3.2rem, 14vw, 4.8rem);
+  }
+  .welcome-panel .game-logo span {
+    margin-top: 15px;
+  }
+}

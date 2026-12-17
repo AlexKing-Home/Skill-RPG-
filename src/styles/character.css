@@ -659,36 +659,6 @@
   justify-content: flex-end;
 }
 
-.bottom-nav--main .bottom-nav__item .bottom-nav__icon {
-  background-image: var(--nav-art) !important;
-  background-size: 500% 300% !important;
-  background-position: var(--nav-art-x) 0% !important;
-  filter: none !important;
-}
-
-.bottom-nav--main .bottom-nav__item:hover .bottom-nav__icon,
-.bottom-nav--main .bottom-nav__item:focus-visible .bottom-nav__icon {
-  background-position: var(--nav-art-x) 50% !important;
-}
-
-.bottom-nav--main .bottom-nav__item.is-active .bottom-nav__icon {
-  background-position: var(--nav-art-x) 100% !important;
-}
-
-.bottom-nav--main .bottom-nav__item.is-active {
-  background: linear-gradient(#251506, #090705) !important;
-  box-shadow: inset 0 0 0 1px #a86c31 !important;
-}
-
-.bottom-nav--main .bottom-nav__item.is-active::before {
-  background: none !important;
-}
-
-.bottom-nav--main .bottom-nav__item.is-active::after {
-  background: #e8a44e !important;
-  box-shadow: 0 -1px 7px #e69a37 !important;
-}
-
 .inventory-list {
   grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
   gap: 5px;
@@ -868,5 +838,55 @@
   .character-points-bank {
     min-width: 0;
     align-self: flex-end;
+  }
+}
+
+/* The portrait occupies the centre independently of equipment row sizes. */
+.character-details--reference .equipment-grid > .character-summary__portrait-frame {
+  position: relative !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+.character-details--reference .equipment-grid .character-summary__portrait {
+  position: absolute !important;
+  inset: 0;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  transform: none !important;
+  z-index: 1;
+}
+
+.profile-equipment .equipment-slot .equipment-slot__icon {
+  min-height: 32px;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex: 0 0 auto;
+  overflow: visible !important;
+}
+
+.profile-equipment .equipment-slot__icon > .item-art {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 30px;
+  width: 100%;
+  aspect-ratio: 12 / 7;
+}
+
+@media (max-width: 760px) {
+  .character-details--reference {
+    padding: 10px 8px 16px !important;
+  }
+  .character-details--reference .profile-equipment .equipment-slot {
+    min-height: 56px !important;
   }
 }

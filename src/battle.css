@@ -595,3 +595,73 @@
     border-color: #b48647;
   }
 }
+
+/* Full-width encounter panel, with the original approved enemy artwork. */
+.game-shell--rpg2 .battle-view .game-view__heading {
+  flex-direction: row !important;
+  align-items: center !important;
+  margin-bottom: 8px !important;
+}
+
+.game-shell--rpg2 .battle-card--scene {
+  position: relative;
+  padding: 8px;
+  min-height: 0;
+  gap: 5px;
+  text-align: left;
+}
+
+.game-shell--rpg2 .battle-card--scene:has(.battle-card__enemy-art) {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+}
+
+.game-shell--rpg2 .battle-card--scene .battle-card__enemy-art {
+  grid-area: auto;
+  width: 100%;
+  max-width: none;
+  height: clamp(116px, 20vh, 240px);
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+.game-shell--rpg2 .battle-card--scene .battle-card__enemy {
+  font-size: 1.2rem;
+}
+
+.game-shell--rpg2 .battle-controls[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .game-shell--rpg2 .battle-pad {
+    width: 162px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .game-shell--rpg2 .battle-pad__button {
+    width: 100%;
+    height: 48px;
+    min-height: 44px;
+  }
+  .game-shell--rpg2 .battle-controls {
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .game-shell--rpg2 .battle-action {
+    min-height: 34px;
+  }
+  .game-shell--rpg2 .battle-history summary {
+    padding-block: 4px;
+  }
+}
+
+@media (max-width: 760px) {
+  .game-shell--rpg2 .battle-card--scene .battle-card__enemy-art {
+    height: clamp(100px, 16dvh, 156px);
+  }
+  .game-shell--rpg2 .battle-view__badge {
+    display: none !important;
+  }
+}

@@ -31,6 +31,8 @@ jobs:
         run: npm test
 
       - name: Build React app
+        env:
+          STATIC_PREVIEW: "true"
         run: npm run build
 
       - name: Install Chromium for browser tests

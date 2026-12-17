@@ -846,3 +846,32 @@ img,
   margin-top: 8px;
   border-radius: 8px;
 }
+
+/* Anchor the centre of the pin (not the combined pin + caption) to the artwork. */
+.travel-hero--floor {
+  transform: translate(-50%, -50%);
+}
+
+.travel-hero--floor .travel-hero__label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 3px;
+}
+
+.travel-hero--floor[data-edge="bottom"] .travel-hero__label {
+  top: auto;
+  bottom: 100%;
+  margin: 0 0 3px;
+}
+
+.game-shell--rpg2 .floor-map-art {
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: 520 / 500 !important;
+}
+
+.game-shell--rpg2 .floor-map-art .map-art-image {
+  object-fit: fill !important;
+}

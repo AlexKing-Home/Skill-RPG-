@@ -477,3 +477,28 @@
   border-color: #ac9b7a;
   background: #0007;
 }
+
+/* Click areas use the same normalized frame as the approved art, without crop. */
+.game-shell--rpg2 .location-map--forest,
+.game-shell--rpg2 .location-map--meadow,
+.game-shell--rpg2 .location-map--start-city,
+.game-shell--rpg2 .location-map--settlement-art,
+.game-shell--rpg2 .location-map--ruins,
+.game-shell--rpg2 .location-map--dungeon {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+}
+
+.game-shell--rpg2 .location-map--interactive > img.map-art-image {
+  position: relative !important;
+  display: block !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  transform: none !important;
+}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { uiCrest } from "../data/assets.js";
+import { fantasyBackground, uiCrest } from "../data/assets.js";
 import SaveTransfer from "../components/SaveTransfer.jsx";
 
 export default function WelcomeScreen({
@@ -16,6 +16,7 @@ export default function WelcomeScreen({
   const [settingsOpen, setSettingsOpen] = useState(false);
   return (
     <main className="screen screen--welcome">
+      <img className="welcome-landscape" src={fantasyBackground} alt="" aria-hidden="true" />
       <section className="welcome-panel fantasy-panel ornate-panel">
         <div className="welcome-emblem" aria-hidden="true">
           <img src={uiCrest} alt="" />
@@ -78,11 +79,7 @@ export default function WelcomeScreen({
         >
           ⚙
         </button>
-        <div
-          className="welcome-save-settings"
-          data-settings-open={settingsOpen}
-          onOpenChange={setSettingsOpen}
-        >
+        <div className="welcome-save-settings" data-settings-open={settingsOpen}>
           <SaveTransfer
             open={settingsOpen}
             onOpenChange={setSettingsOpen}

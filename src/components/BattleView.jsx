@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { asset } from "../data/assets.js";
 import BattleStatus from "./BattleStatus.jsx";
 import "../battle.css";
 
@@ -54,7 +55,7 @@ export default function BattleView({
   const enemyImage = trainingMode
     ? null
     : encounter?.id === "wild-boar"
-      ? `${import.meta.env.BASE_URL}ui/refresh/wild-boar.webp`
+      ? asset("ui/refresh/wild-boar.webp")
       : (encounter?.image ?? null);
   const enemyMaxHealth = trainingMode
     ? 0
@@ -184,7 +185,11 @@ export default function BattleView({
         </span>
       </div>
 
-      <div className="battle-card battle-card--compact" role="status" aria-live="assertive">
+      <div
+        className="battle-card battle-card--compact battle-card--scene"
+        role="status"
+        aria-live="assertive"
+      >
         {enemyImage ? (
           <img
             className="battle-card__enemy-art"
@@ -202,7 +207,7 @@ export default function BattleView({
             aria-label={`Здоровье противника ${enemyCurrentHealth} из ${enemyMaxHealth}`}
           >
             <div className="battle-enemy-health__label">
-              <span>HP</span>
+              <span>Жизни</span>
               <strong>
                 {enemyCurrentHealth} / {enemyMaxHealth}
               </strong>
@@ -227,7 +232,7 @@ export default function BattleView({
 
       {!trainingMode ? <BattleStatus encounter={encounter} onFinish={onFinish} /> : null}
 
-      <div className="battle-controls" aria-label="Боевые элементы управления">
+      <div className="battle-controls" aria-label="Боевые элементы управления" hidden={!canAct}>
         <div className="battle-stamina">
           <div className="battle-stamina__label">
             <span>ВЫНОСЛИВОСТЬ</span>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ItemArt from "./ItemArt.jsx";
 import { uiCrest } from "../data/assets.js";
+import { skins } from "../data/skins.js";
 import { EQUIPMENT_SLOTS, createEmptyEquipment } from "../data/equipment.js";
 
 const slotIcons = {
@@ -80,6 +81,7 @@ export default function CharacterDetailsView({
 }) {
   const [slotMessage, setSlotMessage] = useState("");
   const [selectedSlotId, setSelectedSlotId] = useState(null);
+  const portrait = skins.find((skin) => skin.id === character.skinId)?.image;
   const equipment = { ...createEmptyEquipment(), ...(character.equipment ?? {}) };
 
   function handleSlotClick(slot, item) {
@@ -87,7 +89,7 @@ export default function CharacterDetailsView({
     setSlotMessage(
       item?.name
         ? `Выбран предмет «${item.name}» в слоте «${slot.label}».`
-        : `Слот «${slot.label}» пуст. Здесь будет открываться выбор предмета из инвентаря.`,
+        : `Слот «${slot.label}» пуст. Выберите подходящий предмет в инвентаре.`,
     );
   }
 
@@ -137,7 +139,7 @@ export default function CharacterDetailsView({
           <div className="character-summary__portrait-frame">
             <img
               className="character-summary__portrait"
-              src={character.skinImage}
+              src={portrait ?? character.skinImage}
               alt={character.skinName}
             />
             <span className="character-summary__gem" aria-hidden="true">

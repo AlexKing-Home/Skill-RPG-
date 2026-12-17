@@ -1,3 +1,4 @@
+import { asset } from "../data/assets.js";
 import characterNavPart1 from "../assets/character-nav-hq/part-01.b64?raw";
 import characterNavPart2 from "../assets/character-nav-hq/part-02.b64?raw";
 import characterNavPart3 from "../assets/character-nav-hq/part-03.b64?raw";
@@ -23,10 +24,6 @@ const characterItems = [
 
 export default function BottomNav({ active, onChange, onHome, variant = "main", locked = false }) {
   const items = variant === "character" ? characterItems : mainItems;
-  const style =
-    variant === "character"
-      ? { "--character-nav-sprite": `url("${characterNavSprite}")` }
-      : undefined;
 
   function handleItemClick(item) {
     if (locked) return;
@@ -37,7 +34,11 @@ export default function BottomNav({ active, onChange, onHome, variant = "main", 
   return (
     <nav
       className={`bottom-nav bottom-nav--${variant} bottom-nav--active-${active}`}
-      style={style}
+      style={
+        variant === "character"
+          ? { "--character-nav-sprite": `url("${characterNavSprite}")` }
+          : undefined
+      }
       aria-label="Основная навигация"
     >
       {items.map((item, index) => (
@@ -46,23 +47,25 @@ export default function BottomNav({ active, onChange, onHome, variant = "main", 
           type="button"
           className={`bottom-nav__item ${active === item.id ? "is-active" : ""}`}
           onClick={() => handleItemClick(item)}
+          aria-label={item.label}
           aria-pressed={active === item.id}
           aria-disabled={locked}
           disabled={locked}
         >
-          <span
-            className="bottom-nav__icon"
-            aria-hidden="true"
-            style={
-              variant === "main"
-                ? {
-                    "--nav-art-x": `${index * 25}%`,
-                    "--nav-art": `url("${import.meta.env.BASE_URL}ui/refresh/navigation.webp")`,
-                  }
-                : undefined
-            }
-          >
-            {item.icon}
+          <span className="bottom-nav__icon" aria-hidden="true">
+            {variant === "main" ? (
+              <img
+                className="bottom-nav__sprite"
+                src={asset("ui/refresh/navigation.webp")}
+                alt=""
+                style={{
+                  left: `${-index * 100}%`,
+                  top: active === item.id ? "-200%" : "-100%",
+                }}
+              />
+            ) : (
+              item.icon
+            )}
           </span>
           <span>{item.label}</span>
         </button>

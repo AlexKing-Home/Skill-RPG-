@@ -75,7 +75,7 @@ export default function InventoryView({ character, onEquip }) {
             <span className="inventory-item__rarity">{selectedItem.rarityLabel ?? "Обычный"}</span>
             <h2>{selectedItem.name}</h2>
             {selectedItem.effect?.type === "heal" && (
-              <p>Восстанавливает {selectedItem.effect.amount} HP.</p>
+              <p>Восстанавливает {selectedItem.effect.amount} ед. здоровья.</p>
             )}
             {selectedItem.baseStats?.attack ? <p>Атака: +{selectedItem.baseStats.attack}</p> : null}
             {selectedItem.baseStats?.defense ? (
