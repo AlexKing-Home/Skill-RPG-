@@ -149,9 +149,12 @@ export default function CharacterDetailsView({
                 aria-label={`${slot.label}: ${item?.name ?? "пусто"}`}
               >
                 <span className="equipment-slot__icon" aria-hidden="true">
-                  <ItemArt item={item} fallback={slotIcons[slot.id] ?? "◇"} />
+                  <ItemArt item={item} slotPreview={slot.id} fallback={slotIcons[slot.id] ?? "◇"} />
                 </span>
-                <span className="equipment-slot__label">{slot.label}</span>
+                <span className="equipment-slot__label">
+                  {slot.label}
+                  {!item ? " · пусто" : ""}
+                </span>
                 <strong className="equipment-slot__item">{item?.name ?? "Пусто"}</strong>
               </button>
             );

@@ -10,7 +10,17 @@ test("reference overview and inventory preserve live equipment and navigation", 
     Math.random = () => 0.99;
   });
   await page.goto("/");
-  await expect(page.locator(".welcome-title-art img")).toBeVisible();
+  const menuArt = page.locator(".welcome-title-art img");
+  await expect(menuArt).toBeVisible();
+  await expect(menuArt).toHaveCSS("filter", "none");
+  await expect(menuArt).toHaveCSS("opacity", "1");
+  await expect
+    .poll(() => menuArt.evaluate((img) => [img.naturalWidth, img.naturalHeight]))
+    .toEqual([850, 1850]);
+  await page.getByRole("button", { name: "Настройки и сохранения" }).click();
+  await expect(page.getByLabel("Данные сохранения")).toBeVisible();
+  await page.getByRole("button", { name: "Настройки и сохранения" }).click();
+  await expect(page.getByLabel("Данные сохранения")).not.toBeVisible();
   await page.screenshot({ path: `${screenshots}/01-welcome.png` });
   await page.getByRole("button", { name: /Создать персонажа/ }).click();
   await expect(page.locator(".skin-card")).toHaveCount(3);
@@ -19,13 +29,28 @@ test("reference overview and inventory preserve live equipment and navigation", 
   await page.getByRole("button", { name: "Создать персонажа", exact: true }).click();
   const nav = page.getByRole("navigation", { name: "Основная навигация" });
   await expect(nav.getByRole("button")).toHaveCount(5);
+  await expect(nav.locator(".bottom-nav__sprite")).toHaveCount(5);
+  await expect(page.locator(".hud-resource--hp")).toHaveCount(0);
+  await expect(page.locator(".hud-resource--stamina")).toBeVisible();
+  await expect(page.locator(".hud-resource--exp")).toBeVisible();
   await expect(page.locator(".floor-map-art .map-art-image.is-ready")).toBeVisible();
   await expect(page.locator(".floor-map-art .map-art-image")).toHaveCSS("opacity", "1");
   await expect(page.getByText("Карта мира", { exact: true })).toHaveCount(0);
+  const gameTabs = page.getByRole("navigation", { name: "Разделы героя" });
+  await gameTabs.getByRole("button", { name: "Бой" }).click();
+  await expect(page.locator(".hud-resource--hp")).toHaveCount(0);
+  await gameTabs.getByRole("button", { name: "Карта" }).click();
+  await expect(page.locator(".floor-map-art .map-art-image.is-ready")).toBeVisible();
   await page.screenshot({ path: `${screenshots}/03-map.png` });
   await nav.getByRole("button", { name: "Персонаж" }).click();
   await expect(page.locator(".character-summary__portrait")).toBeInViewport();
   await expect(page.locator(".equipment-slot")).toHaveCount(9);
+  await expect(page.locator(".hud-resource--hp")).toHaveCount(0);
+  await expect(page.locator(".player-hud__crest img")).toHaveAttribute(
+    "src",
+    /portrait-male-swordsman/,
+  );
+  await expect(page.locator(".equipment-slot--empty .item-art--placeholder")).toHaveCount(5);
   await expect(page.locator(".character-overview-panels")).toBeInViewport();
   await expect(nav.getByRole("button")).toHaveCount(5);
   await page.screenshot({ path: `${screenshots}/04-character.png` });
@@ -63,6 +88,10 @@ test("reference overview and inventory preserve live equipment and navigation", 
   await profileTabs.getByRole("button", { name: "Характеристики" }).click();
   await expect(page.locator(".character-stat-row")).toHaveCount(9);
   await page.screenshot({ path: `${screenshots}/09-stats.png` });
+  await nav.getByRole("button", { name: "Главная" }).click();
+  await expect(page.locator(".welcome-reference-save.has-save")).toBeVisible();
+  await expect(page.locator(".welcome-landscape")).toBeVisible();
+  await page.screenshot({ path: `${screenshots}/10-welcome-saved.png` });
 });
 test("active battle matches side portrait layout and all four directions fit", async ({ page }) => {
   await mkdir(screenshots, { recursive: true });
@@ -79,6 +108,8 @@ test("active battle matches side portrait layout and all four directions fit", a
     timeout: 10000,
   });
   await expect(page.locator(".battle-card__enemy-art")).toBeVisible();
+  await expect(page.locator(".hud-resource--hp")).toBeVisible();
+  await expect(page.locator(".hud-resource--stamina")).toBeVisible();
   const art = await page.locator(".battle-card__enemy-art").boundingBox();
   const details = await page.locator(".battle-card__details").boundingBox();
   expect(art.x + art.width).toBeLessThanOrEqual(details.x + 1);

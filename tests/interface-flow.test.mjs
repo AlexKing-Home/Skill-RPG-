@@ -102,6 +102,8 @@ test("character HUD includes stamina and skill mastery progression", () => {
   assert.match(playerHudSource, /МАСТЕРСТВО/);
   assert.match(playerHudSource, /progression\.percent/);
   assert.match(characterScreenSource, /progression=\{progression\}/);
+  assert.match(playerHudSource, /showHealth &&/);
+  assert.match(characterScreenSource, /showHealth=\{Boolean\(activeEncounter\)\}/);
 });
 
 test("wild boar encounter provides and displays enemy artwork in battle", () => {

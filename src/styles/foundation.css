@@ -1017,3 +1017,181 @@ input:focus-visible {
     font-size: 0.65rem !important;
   }
 }
+
+/* The approved portrait reference is used intact: no second background, tint,
+   crop, dark overlay or rearrangement. Controls are positioned in its coordinates. */
+.screen.screen--welcome-exact {
+  display: grid !important;
+  place-items: center !important;
+  width: 100% !important;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 0 !important;
+  background: #070a10 !important;
+  overflow: hidden;
+}
+.screen--welcome-exact .welcome-panel--exact {
+  position: relative;
+  display: block !important;
+  width: min(100%, 480px, 55dvh) !important;
+  height: 100dvh;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  isolation: isolate;
+  overflow: hidden;
+}
+.welcome-panel--exact .welcome-title-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+}
+.welcome-panel--exact .welcome-landscape {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: fill !important;
+  object-position: center !important;
+  filter: none !important;
+  opacity: 1 !important;
+  pointer-events: none;
+}
+.welcome-control-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.welcome-panel--exact .welcome-art-button {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: none;
+}
+.welcome-panel--exact .welcome-art-button--continue {
+  left: 6.35%;
+  top: 47.15%;
+  width: 87.6%;
+  height: 10.4%;
+}
+.welcome-panel--exact .welcome-art-button--create {
+  left: 6.35%;
+  top: 59.1%;
+  width: 87.6%;
+  height: 10.2%;
+}
+.welcome-panel--exact .welcome-art-button--settings {
+  left: 83.8%;
+  top: 90.75%;
+  width: 12.15%;
+  height: 5.2%;
+}
+.welcome-panel--exact .welcome-art-button:active:not(:disabled) {
+  background: #ffcf781a;
+  box-shadow: inset 0 0 15px #ffd87977;
+}
+.welcome-panel--exact .welcome-art-button:focus-visible,
+.welcome-panel--exact .save-transfer summary:focus-visible {
+  outline: 2px solid #ffe4a0;
+  outline-offset: -2px;
+}
+.welcome-reference-save {
+  position: absolute;
+  left: 26.4%;
+  top: 70.7%;
+  width: 47.4%;
+  height: 4.3%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(0.61rem, 3vw, 0.88rem);
+  line-height: 1.12;
+}
+.welcome-reference-save.no-save {
+  background: #07151af7;
+  border: 1px solid #b68b49;
+  border-radius: 999px;
+  color: #e8dfc7;
+  padding: 3px 4px;
+  text-shadow: 0 1px 3px #000;
+}
+.welcome-panel--exact .welcome-save-settings {
+  position: absolute;
+  z-index: 4;
+  left: 14.15%;
+  top: 76.15%;
+  width: 78.3%;
+  height: 4.35%;
+}
+.welcome-panel--exact .welcome-save-settings .save-transfer {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 7px;
+  color: #e9d8b7;
+}
+.welcome-panel--exact .welcome-save-settings:not([data-settings-open="true"]) .save-transfer {
+  height: 100%;
+}
+.welcome-panel--exact .welcome-save-settings:not([data-settings-open="true"]) summary {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: transparent;
+  background: transparent;
+  border: 0;
+  list-style: none;
+}
+.welcome-panel--exact .welcome-save-settings:not([data-settings-open="true"]) summary::marker {
+  content: "";
+}
+.welcome-panel--exact .welcome-save-settings[data-settings-open="true"] {
+  top: auto;
+  bottom: 19.5%;
+  height: auto;
+  max-height: 52%;
+  overflow-y: auto;
+  border: 2px solid #d5ab60;
+  background: #080f18;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #000c;
+}
+.welcome-panel--exact .welcome-save-settings[data-settings-open="true"] .save-transfer {
+  padding: 10px;
+}
+.welcome-reference-message {
+  position: absolute;
+  z-index: 5;
+  top: 81.5%;
+  left: 6%;
+  width: 88%;
+  padding: 10px;
+  margin: 0;
+  border: 1px solid #bc9254;
+  border-radius: 6px;
+  background: #080f1bee;
+  color: #f0dfc0;
+  font-size: clamp(0.76rem, 3vw, 1rem);
+  text-align: center;
+}

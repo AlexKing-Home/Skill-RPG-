@@ -196,6 +196,8 @@ export default function CharacterScreen({ character, onBack, revision }) {
           progression={progression}
           mode={activeTab}
           portrait={portrait}
+          skinId={activeCharacter.skinId}
+          showHealth={Boolean(activeEncounter)}
           coins={Math.max(0, Math.floor(Number(activeCharacter.coins) || 0))}
         />
 

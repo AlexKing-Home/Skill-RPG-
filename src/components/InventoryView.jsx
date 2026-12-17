@@ -56,7 +56,6 @@ export default function InventoryView({ character, onEquip }) {
       return (descending ? -1 : 1) * comparison;
     });
   const selectedItem = visibleItems.find((item) => item.id === selectedId) ?? visibleItems[0];
-  const coins = Math.max(0, Math.floor(Number(character.coins) || 0));
   const meetsRequirements =
     selectedItem &&
     canMeetEquipmentRequirements(
@@ -88,7 +87,6 @@ export default function InventoryView({ character, onEquip }) {
       </h1>
       <div className="inventory-meta">
         <span>Предметов: {inventory.length}</span>
-        <strong aria-label={`Монеты: ${coins}`}>● {coins.toLocaleString("ru-RU")}</strong>
       </div>
       <nav className="inventory-categories" aria-label="Категории инвентаря">
         {categories.map((tab) => (

@@ -20,7 +20,7 @@ export default function BottomNav({ active, onChange, onHome, locked = false }) 
       className={`bottom-nav bottom-nav--main bottom-nav--active-${active}`}
       aria-label="Основная навигация"
     >
-      {mainItems.map((item) => (
+      {mainItems.map((item, index) => (
         <button
           key={item.id}
           type="button"
@@ -33,9 +33,10 @@ export default function BottomNav({ active, onChange, onHome, locked = false }) 
         >
           <span className="bottom-nav__icon" aria-hidden="true">
             <img
-              className="bottom-nav__reference-icon"
-              src={asset(`ui/refresh/nav-${item.id}.webp`)}
+              className="bottom-nav__sprite"
+              src={asset("ui/refresh/navigation.webp")}
               alt=""
+              style={{ left: `${-index * 100}%`, top: active === item.id ? "-200%" : "-100%" }}
             />
           </span>
           <span>{item.label}</span>
