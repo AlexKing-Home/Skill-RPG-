@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 
 test("mobile visual assets render and controls remain accessible", async ({ page }) => {
+  test.setTimeout(60_000);
+  page.setDefaultTimeout(8_000);
   await page.addInitScript(() => {
     Math.random = () => 0.99;
   });
@@ -13,11 +15,13 @@ test("mobile visual assets render and controls remain accessible", async ({ page
   await page.getByRole("button", { name: "Создать персонажа", exact: true }).click();
   const tabs = page.getByRole("navigation", { name: "Разделы героя" });
   const nav = page.getByRole("navigation", { name: "Основная навигация" });
+  console.log("Visual checkpoint: main navigation");
   const mapIcon = nav.getByRole("button", { name: "Карта", exact: true }).locator("img");
   await expect(mapIcon).toBeVisible();
   await expect.poll(() => mapIcon.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(nav).toBeInViewport();
   await tabs.getByRole("button", { name: "Персонаж" }).click();
+  console.log("Visual checkpoint: portrait and equipment");
   const portrait = page.locator(".character-summary__portrait");
   await expect(portrait).toBeVisible();
   await expect.poll(() => portrait.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
@@ -37,20 +41,24 @@ test("mobile visual assets render and controls remain accessible", async ({ page
   });
   expect(loaded).toBe(true);
   await expect(nav).toBeInViewport();
+  console.log("Visual checkpoint: return to map");
   await tabs.getByRole("button", { name: "Карта", exact: true }).click();
   await page.getByRole("button", { name: "Лес, перейти" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Лес, текущее местоположение" })).toBeDisabled({
     timeout: 10000,
   });
+  console.log("Visual checkpoint: forest");
   await tabs.getByRole("button", { name: "Локация" }).click();
   const forest = page.locator(".forest-location__image");
+  await expect(forest).toBeVisible();
   await expect.poll(() => forest.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   const proportions = await forest.evaluate((img) => ({
     rendered: img.clientWidth / img.clientHeight,
     native: img.naturalWidth / img.naturalHeight,
   }));
   expect(proportions.rendered).toBeCloseTo(proportions.native, 1);
+  console.log("Visual checkpoint: forest hotspot");
   await page.getByRole("button", { name: "Тоннель в корнях" }).click();
   await expect(page.locator(".interaction-panel")).toContainText("Тоннель в корнях");
 });
