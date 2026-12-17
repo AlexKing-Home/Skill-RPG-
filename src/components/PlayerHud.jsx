@@ -9,6 +9,8 @@ export default function PlayerHud({
   maxStamina,
   progression,
   mode = "default",
+  portrait,
+  coins = 0,
 }) {
   const hpPercent =
     maxHealth > 0 ? Math.min(100, Math.max(0, (currentHealth / maxHealth) * 100)) : 0;
@@ -16,19 +18,23 @@ export default function PlayerHud({
     maxStamina > 0 ? Math.min(100, Math.max(0, (currentStamina / maxStamina) * 100)) : 0;
   const masteryLabel = `${progression.total} / ${progression.end}`;
   const characterMode = mode === "character";
+  const portraitMode = ["character", "inventory", "battle"].includes(mode);
 
   return (
     <header
       className={`player-hud fantasy-panel ornate-panel ${
-        characterMode ? "player-hud--character" : ""
+        portraitMode ? `player-hud--portrait player-hud--${mode}` : ""
       }`}
     >
       <div className="player-hud__crest" aria-hidden="true">
-        <img src={uiCrest} alt="" />
+        <img src={portraitMode && portrait ? portrait : uiCrest} alt="" />
       </div>
       <div className="player-hud__identity">
         <strong className="player-hud__nickname">{nickname}</strong>
         <span className="player-hud__level">Ур. {level}</span>
+        {portraitMode && (
+          <span className="player-hud__coins">● {coins.toLocaleString("ru-RU")}</span>
+        )}
       </div>
 
       <div className="player-hud__resources">

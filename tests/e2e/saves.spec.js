@@ -18,7 +18,7 @@ async function openStats(page) {
     .getByRole("button", { name: "Персонаж" })
     .click();
   await page
-    .getByRole("navigation", { name: "Основная навигация" })
+    .getByRole("navigation", { name: "Разделы персонажа" })
     .getByRole("button", { name: "Характеристики" })
     .click();
 }

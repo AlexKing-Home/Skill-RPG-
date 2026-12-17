@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fantasyBackground, uiCrest } from "../data/assets.js";
+import { asset, fantasyBackground } from "../data/assets.js";
 import SaveTransfer from "../components/SaveTransfer.jsx";
 
 export default function WelcomeScreen({
@@ -18,16 +18,11 @@ export default function WelcomeScreen({
     <main className="screen screen--welcome">
       <img className="welcome-landscape" src={fantasyBackground} alt="" aria-hidden="true" />
       <section className="welcome-panel fantasy-panel ornate-panel">
-        <div className="welcome-emblem" aria-hidden="true">
-          <img src={uiCrest} alt="" />
-        </div>
-        <h1 className="game-logo">
-          SKILL
-          <span>RPG</span>
+        <h1 className="welcome-title-art">
+          <img src={asset("ui/refresh/welcome-header.webp")} alt="Skill RPG" />
         </h1>
         <p className="welcome-title">Добро пожаловать в мир Skill RPG!</p>
         <p className="welcome-subtitle">Твоя история начинается сейчас.</p>
-        <small className="visual-test-version">RPG 2.0 · Тестовая сборка</small>
 
         <div className="welcome-actions">
           <button
@@ -70,15 +65,6 @@ export default function WelcomeScreen({
           <span aria-hidden="true">{hasSave ? "◆" : "◇"}</span>
           {hasSave ? "Сохранение найдено" : "Сохранение пока не создано"}
         </div>
-        <button
-          className="welcome-settings"
-          type="button"
-          aria-label="Настройки и сохранения"
-          aria-expanded={settingsOpen}
-          onClick={() => setSettingsOpen((value) => !value)}
-        >
-          ⚙
-        </button>
         <div className="welcome-save-settings" data-settings-open={settingsOpen}>
           <SaveTransfer
             open={settingsOpen}
@@ -89,6 +75,18 @@ export default function WelcomeScreen({
             onRestore={hasBackup ? onRestore : undefined}
           />
         </div>
+        <div className="welcome-footer" aria-hidden="true">
+          <img src={asset("ui/refresh/welcome-footer.webp")} alt="" />
+        </div>
+        <button
+          className="welcome-settings"
+          type="button"
+          aria-label="Настройки и сохранения"
+          aria-expanded={settingsOpen}
+          onClick={() => setSettingsOpen((value) => !value)}
+        >
+          ⚙
+        </button>
         {message ? (
           <p className="status-message" role="status">
             {message}

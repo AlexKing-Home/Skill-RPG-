@@ -875,3 +875,145 @@ input:focus-visible {
     margin-top: 15px;
   }
 }
+
+/* RPG 2.0 — approved main-menu artwork, real (not painted) controls. */
+.screen--welcome .welcome-panel {
+  min-height: 100dvh;
+  width: min(100%, 480px);
+  padding: 0 0 14px;
+  justify-content: flex-start;
+  background: linear-gradient(180deg, #061222 0%, #030b13 57%, #03070bb8 100%);
+  border: 1px solid #ba8c42;
+  box-shadow:
+    inset 0 0 0 2px #4b3115,
+    inset 0 0 24px #0008;
+}
+.welcome-title-art {
+  width: 100%;
+  margin: 0;
+  line-height: 0;
+}
+.welcome-title-art img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.welcome-panel .welcome-title {
+  font-size: clamp(0.85rem, 3.55vw, 1.15rem);
+  margin: 8px 14px 4px;
+  color: #f5d28e;
+}
+.welcome-panel .welcome-subtitle {
+  font-size: clamp(0.86rem, 3.2vw, 1.05rem);
+  margin: 0 12px;
+  color: #f0e4d0;
+}
+.welcome-panel .welcome-actions {
+  width: 88%;
+  margin-top: clamp(16px, 3.2dvh, 28px);
+  gap: 12px;
+}
+.welcome-panel .menu-button {
+  min-height: clamp(64px, 9.5dvh, 92px);
+  padding: 9px 12px;
+  gap: 10px;
+  grid-template-columns: 44px minmax(0, 1fr) 22px;
+  border-radius: 12px;
+  border: 2px solid #d9ad62;
+  box-shadow:
+    inset 0 0 0 2px #291b0d,
+    0 0 10px #ae6c353d;
+}
+.welcome-panel .menu-button--continue {
+  background: radial-gradient(ellipse at 80% 0, #1a5483, #061b2d 65%, #030e19);
+}
+.welcome-panel .menu-button--create {
+  background: radial-gradient(ellipse at 80% 0, #79521d, #39230b 65%, #1a1009);
+}
+.welcome-panel .menu-button__copy strong {
+  font-size: clamp(1rem, 4vw, 1.34rem);
+  text-shadow: 0 1px 3px #000;
+}
+.welcome-panel .menu-button__copy small {
+  color: #ebdfca;
+  font-size: clamp(0.76rem, 2.8vw, 0.92rem);
+}
+.welcome-panel .menu-button__icon {
+  width: 42px;
+  height: 42px;
+  color: #ffdf95;
+  border-color: #d5a65f;
+}
+.welcome-panel .save-chip {
+  margin: 13px 0 9px;
+  background: #061514;
+  border: 1px solid #a38143;
+  color: #dce9ce;
+}
+.welcome-save-settings {
+  width: 82%;
+  z-index: 2;
+}
+.welcome-save-settings .save-transfer {
+  background: #071322;
+  border: 1px solid #b88942;
+  color: #f0d3a0;
+}
+.welcome-footer {
+  width: 100%;
+  flex: 1 0 50px;
+  max-height: 180px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+.welcome-footer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.welcome-panel .welcome-settings {
+  margin: 0 17px 0 0;
+  align-self: flex-end;
+  z-index: 3;
+  background: #080b0e;
+  border: 2px solid #c79b53;
+  border-radius: 10px;
+}
+@media (max-width: 520px) and (max-height: 760px) {
+  .welcome-title-art img {
+    max-height: 39dvh;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+@media (max-width: 760px) {
+  .screen .skins-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  .screen .skin-card {
+    min-width: 0 !important;
+    padding: 3px !important;
+  }
+  .screen .skin-card__name {
+    font-size: clamp(0.64rem, 2.5vw, 0.9rem) !important;
+  }
+  .screen .skin-card__portrait-shell {
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 9/16 !important;
+  }
+  .screen .skin-card__image {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+  }
+  .screen .skin-card__footer {
+    min-height: 24px !important;
+    padding: 4px !important;
+    font-size: 0.65rem !important;
+  }
+}

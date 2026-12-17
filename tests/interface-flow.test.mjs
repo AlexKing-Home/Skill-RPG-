@@ -61,23 +61,22 @@ test("class cards tabs bottom navigation and equipment slots are clickable", () 
   assert.match(detailsSource, /onClick=\{\(\) => handleSlotClick\(slot, item\)\}/);
 });
 
-test("character bottom navigation exposes profile subsections", () => {
-  for (const label of ["Навыки", "Инвентарь", "Характеристики", "Персонаж"]) {
-    assert.match(bottomNavSource, new RegExp(label));
+test("character profile has its own live tabs and the same universal bottom navigation", () => {
+  for (const label of ["Обзор", "Навыки", "Мастерство", "Характеристики"]) {
+    assert.match(characterScreenSource, new RegExp(label));
   }
-  assert.match(bottomNavSource, /const characterItems/);
-  assert.match(bottomNavSource, /variant === "character"/);
+  assert.match(characterScreenSource, /aria-label="Разделы персонажа"/);
+  assert.match(bottomNavSource, /const mainItems/);
+  assert.doesNotMatch(bottomNavSource, /const characterItems/);
 });
 
 test("character subsections stay inside the character tab", () => {
   assert.match(controllerSource, /\[characterSection, setCharacterSection\]/);
   assert.match(characterScreenSource, /characterSection === "character"/);
-  assert.match(characterScreenSource, /<PlaceholderView type=\{characterSection\}/);
-  assert.match(characterScreenSource, /active=\{profileMode \? characterSection : activeTab\}/);
-  assert.match(
-    characterScreenSource,
-    /onChange=\{profileMode \? setCharacterSection : handleTabChange\}/,
-  );
+  assert.match(characterScreenSource, /characterSection === "mastery"/);
+  assert.match(characterScreenSource, /onClick=\{\(\) => setCharacterSection\(tab\.id\)\}/);
+  assert.match(characterScreenSource, /active=\{activeTab\}/);
+  assert.match(characterScreenSource, /onChange=\{handleTabChange\}/);
   assert.match(placeholderSource, /title: "Навыки"/);
   assert.match(placeholderSource, /title: "Характеристики"/);
 });
@@ -208,7 +207,7 @@ test("character summary stats use vector icons instead of text glyphs", () => {
 });
 
 test("reference character view keeps portrait stats and equipment in one integrated page", () => {
-  assert.match(detailsSource, /character-profile--reference/);
+  assert.match(detailsSource, /character-overview-panels/);
   assert.match(detailsSource, /character-summary__portrait/);
   assert.match(detailsSource, /character-stat-grid/);
   assert.match(detailsSource, /equipment-grid/);

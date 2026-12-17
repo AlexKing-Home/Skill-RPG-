@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ItemArt from "./ItemArt.jsx";
-import { uiCrest } from "../data/assets.js";
+import { getCombatProfileForWeapon } from "../data/combatProfiles.js";
+import { WEAPON_MASTERY_TYPES } from "../data/skills.js";
 import { skins } from "../data/skins.js";
 import { EQUIPMENT_SLOTS, createEmptyEquipment } from "../data/equipment.js";
 
@@ -77,12 +78,22 @@ export default function CharacterDetailsView({
   currentHealth,
   maxHealth,
   level,
+  progression,
+  currentStamina,
+  maxStamina,
+  onOpenSkills,
+  onOpenStats,
   onUnequip,
 }) {
   const [slotMessage, setSlotMessage] = useState("");
   const [selectedSlotId, setSelectedSlotId] = useState(null);
   const portrait = skins.find((skin) => skin.id === character.skinId)?.image;
   const equipment = { ...createEmptyEquipment(), ...(character.equipment ?? {}) };
+  const weaponType = equipment.weapon1?.weaponType;
+  const mastery = character.skillMastery?.[weaponType] ?? 0;
+  const weapon = WEAPON_MASTERY_TYPES.find((item) => item.key === weaponType);
+  const techniques = weaponType ? (getCombatProfileForWeapon(weaponType).skills ?? []) : [];
+  const unlocked = techniques.filter((skill) => mastery >= (skill.masteryRequired ?? 0));
 
   function handleSlotClick(slot, item) {
     setSelectedSlotId(slot.id);
@@ -116,25 +127,7 @@ export default function CharacterDetailsView({
       className="character-details character-details--reference"
       aria-label={`Персонаж ${character.nickname}`}
     >
-      <div className="character-profile character-profile--reference">
-        <div className="character-profile__main">
-          <div className="character-summary__copy">
-            <div className="character-class-heading">
-              <img src={uiCrest} alt="" aria-hidden="true" />
-              <span className="game-view__eyebrow">{character.skinName}</span>
-            </div>
-            <h1>{character.nickname}</h1>
-          </div>
-        </div>
-      </div>
-
       <div className="equipment-section profile-equipment">
-        <div className="ornate-heading ornate-heading--equipment">
-          <span aria-hidden="true">◆</span>
-          <h2>Экипировка</h2>
-          <span aria-hidden="true">◆</span>
-        </div>
-
         <div className="equipment-grid">
           <div className="character-summary__portrait-frame">
             <img
@@ -142,9 +135,7 @@ export default function CharacterDetailsView({
               src={portrait ?? character.skinImage}
               alt={character.skinName}
             />
-            <span className="character-summary__gem" aria-hidden="true">
-              ✦
-            </span>
+            <div className="character-portrait-caption">{character.skinName}</div>
           </div>
           {EQUIPMENT_SLOTS.map((slot) => {
             const item = equipment[slot.id];
@@ -152,7 +143,7 @@ export default function CharacterDetailsView({
               <button
                 key={slot.id}
                 type="button"
-                className={`equipment-slot equipment-slot--${slot.id}`}
+                className={`equipment-slot equipment-slot--${slot.id} ${item ? `rarity-${item.rarity ?? "common"}` : "equipment-slot--empty"}`}
                 aria-pressed={selectedSlotId === slot.id}
                 onClick={() => handleSlotClick(slot, item)}
                 aria-label={`${slot.label}: ${item?.name ?? "пусто"}`}
@@ -181,18 +172,78 @@ export default function CharacterDetailsView({
           </p>
         ) : null}
       </div>
-      <div className="character-profile__stats">
-        <h2>Основные характеристики</h2>
-        <div className="character-stat-grid">
-          {stats.map((stat) => (
-            <div key={stat.id} className={`character-stat character-stat--${stat.id}`}>
-              <span className="character-stat__icon" aria-hidden="true">
-                <CharacterStatIcon type={stat.id} />
-              </span>
-              <span>{stat.label}</span>
-              <strong>{statValue(stat.id)}</strong>
+      <div className="character-overview-panels">
+        <div className="character-profile__stats reference-info-panel">
+          <h2>Основные характеристики</h2>
+          <div className="character-stat-grid">
+            {stats.map((stat) => (
+              <div key={stat.id} className={`character-stat character-stat--${stat.id}`}>
+                <span className="character-stat__icon" aria-hidden="true">
+                  <CharacterStatIcon type={stat.id} />
+                </span>
+                <span>{stat.label}</span>
+                <strong>{statValue(stat.id)}</strong>
+              </div>
+            ))}
+          </div>
+          <div className="character-overview-row">
+            <span>Выносливость</span>
+            <strong>
+              {currentStamina} / {maxStamina}
+            </strong>
+          </div>
+          <div className="character-overview-row">
+            <span>Сила</span>
+            <strong>{character.stats.strength ?? 0}</strong>
+          </div>
+          <div className="character-overview-row">
+            <span>Ловкость</span>
+            <strong>{character.stats.agility ?? 0}</strong>
+          </div>
+          <div className="character-overview-row">
+            <span>Точность</span>
+            <strong>{character.stats.accuracy ?? 0}</strong>
+          </div>
+          <button type="button" onClick={onOpenStats}>
+            Все характеристики ›
+          </button>
+        </div>
+        <div className="character-development">
+          <section className="reference-info-panel">
+            <h2>Уровень {level}</h2>
+            <div className="character-overview-track">
+              <span style={{ width: `${progression?.percent ?? 0}%` }} />
             </div>
-          ))}
+            <p className="character-progression-label">
+              {progression?.total ?? 0} / {progression?.end ?? 100}
+            </p>
+          </section>
+          <section className="reference-info-panel">
+            <h2>Мастерство оружия</h2>
+            <div className="character-overview-row">
+              <span>{weapon?.label ?? "Без оружия"}</span>
+              <strong>{mastery} / 1000</strong>
+            </div>
+            <p className="character-progression-label">
+              Открыто приёмов: {unlocked.length} / {techniques.length}
+            </p>
+          </section>
+          <section className="reference-info-panel">
+            <h2>Доступные приёмы</h2>
+            {unlocked.length ? (
+              unlocked.slice(0, 3).map((skill) => (
+                <div key={skill.id} className="character-skill-preview">
+                  <span aria-hidden="true">⚔</span>
+                  {skill.name}
+                </div>
+              ))
+            ) : (
+              <p className="character-progression-label">Нет открытых приёмов.</p>
+            )}
+            <button type="button" onClick={onOpenSkills}>
+              Все навыки ›
+            </button>
+          </section>
         </div>
       </div>
     </section>

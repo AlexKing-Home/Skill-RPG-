@@ -665,3 +665,132 @@
     display: none !important;
   }
 }
+
+/* Approved combat layout: portrait on the left, live health and status on the right. */
+.game-shell--rpg2 .battle-view {
+  background:
+    radial-gradient(ellipse at 50% 70%, #17323e55, transparent 55%),
+    linear-gradient(150deg, #100d09, #060e14 55%, #080807);
+}
+.game-shell--rpg2 .battle-card--scene {
+  border: 1px solid #d4a65e;
+  border-radius: 7px;
+  background: #0b0a08;
+  box-shadow: inset 0 0 0 2px #37220e;
+  padding: 5px !important;
+}
+.game-shell--rpg2 .battle-card--scene:has(.battle-card__enemy-art) {
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr) !important;
+  align-items: stretch;
+  gap: 7px !important;
+}
+.game-shell--rpg2 .battle-card--scene .battle-card__enemy-art {
+  grid-area: 1/1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 104px;
+  max-height: 145px;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid #c1904c;
+  border-radius: 5px;
+}
+.battle-card__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  align-content: center;
+  min-width: 0;
+  text-align: left;
+}
+.game-shell--rpg2 .battle-card__eyebrow {
+  border-bottom: 1px solid #a7773c;
+  color: #e7ba75;
+  font-size: 0.77rem;
+  text-transform: none;
+}
+.game-shell--rpg2 .battle-card__enemy {
+  color: #f4dfb9;
+  font-size: clamp(0.94rem, 4vw, 1.3rem) !important;
+  line-height: 1.1;
+}
+.game-shell--rpg2 .battle-card__details p {
+  color: #d7c7ab;
+  font-size: 0.77rem;
+  line-height: 1.25;
+  margin: 0;
+}
+.game-shell--rpg2 .battle-card__divider {
+  display: none !important;
+}
+.game-shell--rpg2 .battle-enemy-health {
+  width: 100%;
+  margin: 1px 0;
+}
+.game-shell--rpg2 .battle-status__indicators {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #a27639;
+  border-radius: 5px;
+  background: #100e0a;
+}
+.game-shell--rpg2 .battle-status__indicators p {
+  margin: 0;
+  padding: 4px;
+  font-size: 0.68rem;
+}
+.game-shell--rpg2 .battle-history {
+  border: 1px solid #a27639;
+  background: #100e0a;
+  border-radius: 4px;
+}
+.game-shell--rpg2 .battle-stamina {
+  border: 1px solid #e3b256;
+  background: linear-gradient(90deg, #3a250b, #885619, #3a250b);
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+.game-shell--rpg2 .battle-stamina__label {
+  color: #fff0c9;
+  font-size: 0.78rem;
+}
+.game-shell--rpg2 .battle-stamina__track {
+  height: 7px;
+  margin: 2px 0 0;
+}
+.game-shell--rpg2 .battle-action,
+.game-shell--rpg2 .battle-combo {
+  border: 1px solid #b1894b;
+  background: #10100d;
+  border-radius: 5px;
+}
+.game-shell--rpg2 .battle-pad {
+  width: clamp(172px, 51vw, 240px) !important;
+  gap: 5px !important;
+  position: relative;
+}
+.game-shell--rpg2 .battle-pad__button {
+  height: clamp(51px, 14vw, 72px) !important;
+  border: 2px solid #dba95b;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at center, #593612, #170f08 73%);
+  color: #ffd58a;
+  box-shadow:
+    inset 0 0 0 2px #2f1e0d,
+    0 2px 6px #000;
+  text-shadow: 0 0 11px #f5ad4e;
+}
+.game-shell--rpg2 .battle-controls {
+  display: grid;
+  gap: 5px;
+  margin-top: 6px;
+}
+.game-shell--rpg2 .battle-flee {
+  border: 1px solid #b88943;
+  background: linear-gradient(#482014, #160a08);
+  color: #f6d8aa;
+  border-radius: 5px;
+  min-height: 35px;
+}

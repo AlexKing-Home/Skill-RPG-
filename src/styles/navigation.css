@@ -935,3 +935,214 @@
     min-height: 62px !important;
   }
 }
+
+/* Reference navigation: same five destinations on every screen. */
+.game-shell--rpg2 > .player-hud {
+  grid-template-columns: clamp(48px, 13vw, 76px) minmax(65px, 0.75fr) minmax(0, 1.6fr) !important;
+  gap: 7px !important;
+  padding: 6px 9px !important;
+  min-height: 76px !important;
+  border: 1px solid #b58a48 !important;
+  border-radius: 7px !important;
+  background: radial-gradient(ellipse at 30% 0, #142d48, #080d14 64%, #040609) !important;
+  box-shadow:
+    inset 0 0 0 1px #513411,
+    inset 0 0 20px #0009 !important;
+}
+.game-shell--rpg2 .player-hud__crest {
+  width: 100% !important;
+  height: clamp(48px, 13.5vw, 76px) !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+.game-shell--rpg2 .player-hud__crest img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+.game-shell--rpg2 .player-hud--portrait .player-hud__crest {
+  border: 2px solid #b78a44 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 2px #33210e !important;
+  aspect-ratio: 1;
+  height: auto !important;
+}
+.game-shell--rpg2 .player-hud--portrait .player-hud__crest img {
+  object-fit: cover !important;
+  object-position: center 10% !important;
+}
+.game-shell--rpg2 .player-hud__nickname {
+  color: #ffebca;
+  font-size: clamp(0.91rem, 4vw, 1.35rem) !important;
+}
+.game-shell--rpg2 .player-hud__level {
+  margin-top: 2px;
+  color: #d8b675;
+  font-size: 0.78rem !important;
+}
+.player-hud__coins {
+  display: block;
+  margin-top: 3px;
+  color: #f7d185;
+  font-size: 0.74rem;
+}
+.game-shell--rpg2 .player-hud__resources {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 3px !important;
+}
+.game-shell--rpg2 .hud-resource {
+  padding: 2px 3px !important;
+  min-width: 0;
+  border: 0 !important;
+  background: none !important;
+}
+.game-shell--rpg2 .hud-resource__label {
+  font-size: clamp(0.56rem, 2.4vw, 0.76rem) !important;
+  line-height: 1.1;
+  margin-bottom: 2px !important;
+  gap: 2px;
+}
+.game-shell--rpg2 .hud-resource__track {
+  height: 7px !important;
+  border: 1px solid #a27c46 !important;
+}
+.game-shell--rpg2 .hud-resource__fill--exp {
+  background: linear-gradient(90deg, #2e708c, #71d9ff) !important;
+}
+.game-shell--rpg2 .player-hud--character .hud-resource__fill--exp,
+.game-shell--rpg2 .player-hud--inventory .hud-resource__fill--exp {
+  background: linear-gradient(90deg, #8f5610, #ffd36b) !important;
+}
+.game-shell--rpg2 .game-tabs {
+  min-height: 42px !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  border: 1px solid #9c7339 !important;
+}
+.game-shell--rpg2 .game-tab,
+.game-shell--rpg2 .game-tab.is-active {
+  min-height: 42px !important;
+  font-size: clamp(0.67rem, 2.65vw, 0.96rem) !important;
+  letter-spacing: 0 !important;
+}
+.game-shell--rpg2 .game-tab.is-active {
+  box-shadow:
+    inset 0 0 0 1px #edb565,
+    inset 0 -2px #e3ad55,
+    0 0 8px #b66e23 !important;
+}
+.game-shell--rpg2 .bottom-nav--main {
+  border: 1px solid #af8444 !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: linear-gradient(#0d0e10, #030404) !important;
+}
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item,
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item.is-active {
+  font-size: clamp(0.62rem, 2.4vw, 0.86rem) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  min-height: 58px !important;
+}
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item .bottom-nav__icon {
+  width: clamp(41px, 12vw, 64px) !important;
+  height: clamp(41px, 12vw, 64px) !important;
+}
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item.is-active {
+  border: 1px solid #ffc66e !important;
+  border-radius: 5px !important;
+  background: radial-gradient(ellipse at center, #74421355, #0e0a05) !important;
+  box-shadow:
+    inset 0 0 12px #d6812255,
+    0 0 8px #c7833b !important;
+}
+.game-shell--rpg2 .bottom-nav--main .bottom-nav__item:not(.is-active) {
+  background: #090a0b !important;
+}
+.game-shell--rpg2 .reference-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  color: #f3d6a0;
+  font-size: clamp(1.3rem, 5.3vw, 2.15rem) !important;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 5px 0 7px !important;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #6d421a48 35%,
+    #22160c 50%,
+    #6d421a48 65%,
+    transparent
+  );
+}
+.game-shell--rpg2 .reference-section-title::before,
+.game-shell--rpg2 .reference-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e5b86d);
+}
+.game-shell--rpg2 .reference-section-title::after {
+  transform: rotate(180deg);
+}
+.profile-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0 5px 5px;
+  flex: 0 0 auto;
+}
+.profile-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 2px;
+  padding: 3px 0;
+  background: linear-gradient(#1b1711, #060707);
+  border: 1px solid #9a733a;
+  border-radius: 6px;
+  color: #e7d2aa;
+  font-size: clamp(0.59rem, 2.45vw, 0.85rem);
+}
+.profile-tabs button > span {
+  color: #f0cc80;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.profile-tabs button[aria-pressed="true"] {
+  color: #ffe4aa;
+  border-color: #ffc774;
+  box-shadow:
+    inset 0 0 13px #b25c18aa,
+    0 0 6px #d8984c;
+  background: #3b210b;
+}
+.screen--game .game-shell--rpg2 > .game-content {
+  background:
+    radial-gradient(ellipse at 90% 10%, #16222c66, transparent 48%),
+    linear-gradient(135deg, #101313, #040708 65%);
+  border: 1px solid #795b33 !important;
+  border-radius: 5px !important;
+}
+@media (max-width: 760px) {
+  .screen--game .game-shell--rpg2 {
+    padding: 3px 3px 0 !important;
+    gap: 4px !important;
+  }
+  .game-shell--rpg2 > .reference-section-title {
+    flex: 0 0 auto;
+    margin: 0 !important;
+  }
+  .game-shell--rpg2 .game-view {
+    padding: 8px 7px 10px !important;
+  }
+}

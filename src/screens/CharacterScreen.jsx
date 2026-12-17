@@ -10,6 +10,7 @@ import GameTabs from "../components/GameTabs.jsx";
 import PlaceholderView from "../components/PlaceholderView.jsx";
 import PlayerHud from "../components/PlayerHud.jsx";
 import WorldMapView from "../components/WorldMapView.jsx";
+import { skins } from "../data/skins.js";
 import { getDedicatedLocation } from "../data/locationRegistry.js";
 import { useGameSession } from "../game/useGameSession.js";
 import "../game-interface.css";
@@ -79,11 +80,18 @@ export default function CharacterScreen({ character, onBack, revision }) {
           currentHealth={currentHealth}
           maxHealth={maxHealth}
           level={level}
+          progression={progression}
+          currentStamina={currentStamina}
+          maxStamina={maxStamina}
+          onOpenSkills={() => setCharacterSection("skills")}
+          onOpenStats={() => setCharacterSection("stats")}
           onUnequip={handleUnequipItem}
         />
       );
     } else if (characterSection === "skills") {
-      content = <CharacterSkillsView character={activeCharacter} />;
+      content = <CharacterSkillsView character={activeCharacter} mode="skills" />;
+    } else if (characterSection === "mastery") {
+      content = <CharacterSkillsView character={activeCharacter} mode="mastery" />;
     } else if (characterSection === "stats") {
       content = <CharacterStatsView character={activeCharacter} onStatChange={handleStatChange} />;
     } else if (characterSection === "inventory") {
@@ -165,11 +173,18 @@ export default function CharacterScreen({ character, onBack, revision }) {
   const topTab = ["map", "location", "battle", "character"].includes(activeTab) ? activeTab : "map";
   const profileMode = activeTab === "character";
   const battleLocked = Boolean(activeEncounter);
+  const portrait = skins.find((skin) => skin.id === activeCharacter.skinId)?.image;
+  const profileTabs = [
+    { id: "character", label: "Обзор", icon: "♟" },
+    { id: "skills", label: "Навыки", icon: "⚔" },
+    { id: "mastery", label: "Мастерство", icon: "✦" },
+    { id: "stats", label: "Характеристики", icon: "▥" },
+  ];
 
   return (
     <main className="screen screen--game">
       <section
-        className={`game-shell game-shell--rpg2 ${profileMode ? "game-shell--character-reference" : ""}`}
+        className={`game-shell game-shell--rpg2 game-shell--${activeTab} ${profileMode ? "game-shell--character-reference" : ""}`}
       >
         <PlayerHud
           nickname={character.nickname}
@@ -179,7 +194,9 @@ export default function CharacterScreen({ character, onBack, revision }) {
           currentStamina={currentStamina}
           maxStamina={maxStamina}
           progression={progression}
-          mode={profileMode ? "character" : "default"}
+          mode={activeTab}
+          portrait={portrait}
+          coins={Math.max(0, Math.floor(Number(activeCharacter.coins) || 0))}
         />
 
         {saveError ? (
@@ -202,7 +219,26 @@ export default function CharacterScreen({ character, onBack, revision }) {
           </div>
         ) : null}
 
-        <GameTabs activeTab={topTab} onChange={handleTabChange} locked={battleLocked} />
+        {profileMode ? (
+          <>
+            <h1 className="reference-section-title">Персонаж</h1>
+            <nav className="profile-tabs" aria-label="Разделы персонажа">
+              {profileTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={characterSection === tab.id}
+                  onClick={() => setCharacterSection(tab.id)}
+                >
+                  <span aria-hidden="true">{tab.icon}</span>
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
+          </>
+        ) : activeTab === "inventory" || activeTab === "tasks" ? null : (
+          <GameTabs activeTab={topTab} onChange={handleTabChange} locked={battleLocked} />
+        )}
 
         <div
           key={`${activeTab}:${profileMode ? characterSection : ""}`}
@@ -214,10 +250,9 @@ export default function CharacterScreen({ character, onBack, revision }) {
         </div>
 
         <BottomNav
-          active={profileMode ? characterSection : activeTab}
-          onChange={profileMode ? setCharacterSection : handleTabChange}
+          active={activeTab}
+          onChange={handleTabChange}
           onHome={handleHome}
-          variant={profileMode ? "character" : "main"}
           locked={battleLocked}
         />
       </section>

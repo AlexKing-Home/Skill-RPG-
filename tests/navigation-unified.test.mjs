@@ -48,28 +48,13 @@ test("only active tab receives the same gold highlight and diamonds", () => {
   assert.match(navCss, /transform:\s*translateX\(-50%\) rotate\(45deg\)/);
 });
 
-test("character bottom navigation switches approved high-quality artwork with four real hit targets", () => {
-  assert.match(characterNavCss, /\.bottom-nav--character\s*\{/);
-  assert.match(characterNavCss, /grid-template-columns:\s*repeat\(4, minmax\(0, 1fr\)\)/);
-  assert.match(characterNavCss, /background-image:\s*var\(--character-nav-sprite\) !important/);
-  assert.match(characterNavCss, /background-size:\s*100% 400% !important/);
-
-  for (const part of ["01", "02", "03", "04"]) {
-    assert.match(bottomNavSource, new RegExp(`character-nav-hq/part-${part}\\.b64\\?raw`));
+test("all screens share the approved five-button art atlas with live labels", () => {
+  assert.match(bottomNavSource, /ui\/refresh\/navigation\.webp/);
+  assert.match(bottomNavSource, /mainItems\.map/);
+  for (const id of ["home", "tasks", "map", "inventory", "character"]) {
+    assert.match(bottomNavSource, new RegExp(`id: "${id}"`));
   }
-  assert.match(bottomNavSource, /data:image\/webp;base64/);
-  assert.match(bottomNavSource, /--character-nav-sprite/);
-
-  for (const state of ["skills", "inventory", "stats", "character"]) {
-    assert.match(characterNavCss, new RegExp(`bottom-nav--active-${state}`));
-  }
-
-  assert.match(
-    characterNavCss,
-    /\.bottom-nav--character \.bottom-nav__item > span,[\s\S]*opacity:\s*0 !important/,
-  );
-  assert.match(
-    characterNavCss,
-    /\.bottom-nav--character \.bottom-nav__item,[\s\S]*background:\s*transparent !important/,
-  );
+  assert.match(bottomNavSource, /aria-pressed=\{active === item\.id\}/);
+  assert.match(navCss, /grid-template-columns:\s*repeat\(5, minmax\(0, 1fr\)\)/);
+  assert.match(characterNavCss, /character-overview-panels/);
 });

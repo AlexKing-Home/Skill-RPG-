@@ -40,3 +40,11 @@ jobs:
 
       - name: Run browser regression tests
         run: npm run test:e2e
+
+      - name: Save captured reference-layout screens
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-layout-screens
+          path: test-results/reference-layout/
+          if-no-files-found: ignore

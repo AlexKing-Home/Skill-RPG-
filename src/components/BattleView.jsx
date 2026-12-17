@@ -173,17 +173,9 @@ export default function BattleView({
       className={`game-view battle-view ${activeAction ? "battle-view--action-active" : ""}`}
       aria-labelledby="battle-title"
     >
-      <div className="game-view__heading">
-        <div>
-          <span className="game-view__eyebrow">
-            {trainingMode ? "Тренировочный двор" : "Случайная встреча"}
-          </span>
-          <h1 id="battle-title">{trainingMode ? "Тренировка" : "Бой"}</h1>
-        </div>
-        <span className="location-badge battle-view__badge">
-          {trainingMode ? "◎ Тренировка" : "⚔ Бой"}
-        </span>
-      </div>
+      <h1 id="battle-title" className="reference-section-title">
+        <span aria-hidden="true">⚔</span> {trainingMode ? "Тренировка" : "Бой"}
+      </h1>
 
       <div
         className="battle-card battle-card--compact battle-card--scene"
@@ -199,35 +191,37 @@ export default function BattleView({
             decoding="async"
           />
         ) : null}
-        <span className="battle-card__eyebrow">{trainingMode ? "Цель" : "Противник"}</span>
-        <strong className="battle-card__enemy">{enemyName}</strong>
-        {enemyMaxHealth > 0 ? (
-          <div
-            className="battle-enemy-health"
-            aria-label={`Здоровье противника ${enemyCurrentHealth} из ${enemyMaxHealth}`}
-          >
-            <div className="battle-enemy-health__label">
-              <span>Жизни</span>
-              <strong>
-                {enemyCurrentHealth} / {enemyMaxHealth}
-              </strong>
+        <div className="battle-card__details">
+          <span className="battle-card__eyebrow">{trainingMode ? "Цель" : "Противник"}</span>
+          <strong className="battle-card__enemy">{enemyName}</strong>
+          {enemyMaxHealth > 0 ? (
+            <div
+              className="battle-enemy-health"
+              aria-label={`Здоровье противника ${enemyCurrentHealth} из ${enemyMaxHealth}`}
+            >
+              <div className="battle-enemy-health__label">
+                <span>Жизни</span>
+                <strong>
+                  {enemyCurrentHealth} / {enemyMaxHealth}
+                </strong>
+              </div>
+              <div className="battle-enemy-health__track">
+                <span
+                  className="battle-enemy-health__fill"
+                  style={{ width: `${enemyHealthPercent}%` }}
+                />
+              </div>
             </div>
-            <div className="battle-enemy-health__track">
-              <span
-                className="battle-enemy-health__fill"
-                style={{ width: `${enemyHealthPercent}%` }}
-              />
-            </div>
-          </div>
-        ) : null}
-        <div className="battle-card__divider" aria-hidden="true" />
-        <p>
-          {trainingMode
-            ? "Отрабатывайте известные комбинации без расхода выносливости и без получения мастерства."
-            : encounter
-              ? `${enemyName} преградил путь и напал на героя.`
-              : "Ожидание случайной встречи."}
-        </p>
+          ) : null}
+          <div className="battle-card__divider" aria-hidden="true" />
+          <p>
+            {trainingMode
+              ? "Отрабатывайте известные комбинации без расхода выносливости и без получения мастерства."
+              : encounter
+                ? `${enemyName} преградил путь и напал на героя.`
+                : "Ожидание случайной встречи."}
+          </p>
+        </div>
       </div>
 
       {!trainingMode ? <BattleStatus encounter={encounter} onFinish={onFinish} /> : null}

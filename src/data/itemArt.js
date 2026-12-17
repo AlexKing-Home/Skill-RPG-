@@ -16,6 +16,13 @@ import { asset } from "./assets.js";
 /** Visual-only lookup; never modifies saved item identities or stats. */
 export function getItemArt(item) {
   if (!item) return null;
+  if (item.category === "consumable" && item.effect?.type === "heal") {
+    return {
+      backgroundImage: `url("${asset("ui/refresh/healing-potion.webp")}")`,
+      backgroundSize: "contain",
+      backgroundPosition: "center",
+    };
+  }
   let rows;
   let row;
   let atlas;

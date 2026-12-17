@@ -875,3 +875,46 @@ img,
 .game-shell--rpg2 .floor-map-art .map-art-image {
   object-fit: fill !important;
 }
+
+/* The location already has a painted frame — avoid a dark second frame. */
+.game-shell--rpg2 .map-frame {
+  padding: 2px !important;
+  border: 1px solid #c69b56 !important;
+  border-radius: 7px !important;
+  background: #080d12 !important;
+  box-shadow: 0 0 0 1px #3f2b13 !important;
+}
+.game-shell--rpg2 .map-frame::before,
+.game-shell--rpg2 .map-frame::after {
+  display: none !important;
+}
+.game-shell--rpg2 .floor-map-art .map-art-image {
+  filter: saturate(1.28) brightness(1.12) contrast(1.05);
+}
+.game-shell--rpg2 .game-view__eyebrow {
+  color: #e1bb79;
+}
+.game-shell--rpg2 .location-badge {
+  background: linear-gradient(#18212a, #070d12);
+  border: 1px solid #b48b4d !important;
+  border-radius: 6px !important;
+  color: #efd2a0;
+}
+.game-shell--rpg2 .travel-panel,
+.game-shell--rpg2 .interaction-panel,
+.game-shell--rpg2 .world-overview {
+  border: 1px solid #9d743d !important;
+  border-radius: 5px !important;
+  background: linear-gradient(135deg, #121718, #06090b) !important;
+  color: #e8d1a6;
+}
+.game-shell--rpg2 .travel-panel__button,
+.game-shell--rpg2 .interaction-panel button {
+  background: radial-gradient(ellipse at center, #68441d, #23160a 75%) !important;
+  border: 1px solid #d0a25d !important;
+  color: #ffe1a5 !important;
+  border-radius: 5px !important;
+}
+.game-shell--rpg2 .world-overview summary {
+  color: #f2d29b;
+}

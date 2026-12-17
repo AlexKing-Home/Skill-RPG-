@@ -42,7 +42,7 @@ test("mobile visual assets render and controls remain accessible", async ({ page
   expect(loaded).toBe(true);
   await expect(nav).toBeInViewport();
   console.log("Visual checkpoint: return to map");
-  await tabs.getByRole("button", { name: "Карта", exact: true }).click();
+  await nav.getByRole("button", { name: "Карта", exact: true }).click();
   await page.getByRole("button", { name: "Лес, перейти" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Лес, текущее местоположение" })).toBeDisabled({
