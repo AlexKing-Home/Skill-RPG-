@@ -871,3 +871,65 @@
 .game-shell--rpg2 .battle-controls > .battle-history[open] {
   grid-column: 1 / -1;
 }
+
+/* A compact input register shows the actual ordered directions without
+   changing the original 1.5-second combo window or any technique. */
+.game-shell--rpg2 .battle-combo {
+  padding: 5px 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 4px;
+}
+.game-shell--rpg2 .battle-combo__label {
+  grid-column: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin: 0;
+  font-size: clamp(0.61rem, 2.3vw, 0.79rem);
+  letter-spacing: 0;
+}
+.game-shell--rpg2 .battle-combo__label strong {
+  color: #b6a181;
+  font-size: 0.67rem;
+}
+.battle-combo__sequence {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.battle-combo__slot {
+  display: grid;
+  place-items: center;
+  width: clamp(19px, 5.2vw, 27px);
+  height: clamp(23px, 6vw, 30px);
+  border: 1px solid #6f502c;
+  border-radius: 4px;
+  color: #9c845b;
+  background: #080a0c;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.battle-combo__slot.is-entered {
+  color: #fff0bc;
+  background: radial-gradient(ellipse, #684316, #170d06);
+  border-color: #e6b45e;
+  box-shadow:
+    inset 0 0 5px #d7963544,
+    0 0 5px #b57d3855;
+}
+.game-shell--rpg2 .battle-combo__timer {
+  grid-column: 1 / -1;
+  margin: 0;
+  border: 1px solid #6e512d;
+}
+.battle-combo__sequence .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

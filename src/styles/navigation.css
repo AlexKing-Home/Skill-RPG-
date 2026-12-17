@@ -1264,8 +1264,7 @@
   background: #07090c !important;
 }
 
-/* Mode-specific identity artwork is retained: shield on the map, the actual
-   chosen hero's close-up portrait in the character/inventory/combat pages. */
+/* The selected hero portrait is consistent across every gameplay screen. */
 .game-shell--rpg2 > .player-hud {
   min-height: 81px !important;
   grid-template-columns: clamp(56px, 15.5vw, 82px) minmax(59px, 0.85fr) minmax(0, 1.65fr) !important;

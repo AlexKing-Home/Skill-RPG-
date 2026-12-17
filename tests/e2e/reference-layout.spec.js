@@ -36,8 +36,11 @@ test("reference overview and inventory preserve live equipment and navigation", 
   await expect(page.locator(".floor-map-art .map-art-image.is-ready")).toBeVisible();
   await expect(page.locator(".floor-map-art .map-art-image")).toHaveCSS("opacity", "1");
   await expect(page.getByText("Карта мира", { exact: true })).toHaveCount(0);
+  const hudPortrait = page.locator(".player-hud__crest img");
+  await expect(hudPortrait).toHaveAttribute("src", /portrait-male-swordsman/);
   const gameTabs = page.getByRole("navigation", { name: "Разделы героя" });
   await gameTabs.getByRole("button", { name: "Бой" }).click();
+  await expect(hudPortrait).toHaveAttribute("src", /portrait-male-swordsman/);
   await expect(page.locator(".hud-resource--hp")).toHaveCount(0);
   await gameTabs.getByRole("button", { name: "Карта" }).click();
   await expect(page.locator(".floor-map-art .map-art-image.is-ready")).toBeVisible();
@@ -64,6 +67,11 @@ test("reference overview and inventory preserve live equipment and navigation", 
   await expect(page.locator(".inventory-tile:not(.inventory-tile--empty)")).toHaveCount(1);
   await expect(page.locator(".inventory-item__copy")).toContainText("Учебный одноручный меч");
   await expect(page.locator(".inventory-item__stat")).toContainText("Атака");
+  await expect(hudPortrait).toHaveAttribute("src", /portrait-male-swordsman/);
+  const grid = await page.locator(".inventory-list").boundingBox();
+  const description = await page.locator(".inventory-item--selected").boundingBox();
+  expect(description.y).toBeGreaterThanOrEqual(grid.y + grid.height);
+  await expect(page.getByRole("heading", { name: "Требования" })).toBeVisible();
   await page.getByLabel("Редкость предметов").selectOption("epic");
   await expect(page.locator(".inventory-view__empty")).toBeVisible();
   await page.getByLabel("Редкость предметов").selectOption("all");
@@ -115,4 +123,35 @@ test("active battle matches side portrait layout and all four directions fit", a
   expect(art.x + art.width).toBeLessThanOrEqual(details.x + 1);
   await expect(page.getByRole("button", { name: "Вниз", exact: true })).toBeInViewport();
   await page.screenshot({ path: `${screenshots}/06-battle.png` });
+  await expect(page.locator(".battle-combo__slot")).toHaveCount(5);
+  await page.getByRole("button", { name: "Влево", exact: true }).click();
+  await page.getByRole("button", { name: "Вниз", exact: true }).click();
+  await expect(page.locator(".battle-combo__slot.is-entered")).toHaveText(["←", "↓"]);
+  await expect(page.locator(".battle-combo__timer-fill")).toBeVisible();
+  await expect(page.locator(".battle-action")).toContainText(/Косой удар/i, { timeout: 4000 });
+  await expect(page.locator(".battle-combo__slot.is-entered")).toHaveCount(0);
+  await page.getByText("Журнал боя", { exact: true }).click();
+  await expect(page.locator(".battle-log")).toContainText("Косой удар");
+});
+
+test("chosen female hero portrait remains identical on the map and every tab", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Создать персонажа/ }).click();
+  await page.getByLabel("Никнейм").fill("Лира");
+  await page.getByRole("button", { name: /Женский/ }).click();
+  await page.locator(".skin-card").first().click();
+  await page.getByRole("button", { name: "Создать персонажа", exact: true }).click();
+  const portrait = page.locator(".player-hud__crest img");
+  const nav = page.getByRole("navigation", { name: "Основная навигация" });
+  const tabs = page.getByRole("navigation", { name: "Разделы героя" });
+  for (const tab of ["Карта", "Инвентарь", "Персонаж", "Задания"]) {
+    await nav.getByRole("button", { name: tab, exact: true }).click();
+    await expect(portrait).toHaveAttribute("src", /portrait-female-swordsman/);
+    await expect(page.locator(".hud-resource--hp")).toHaveCount(0);
+    await expect(page.locator(".player-hud__coins")).toBeVisible();
+  }
+  await nav.getByRole("button", { name: "Карта", exact: true }).click();
+  await tabs.getByRole("button", { name: "Локация" }).click();
+  await expect(portrait).toHaveAttribute("src", /portrait-female-swordsman/);
+  await expect(page.locator(".hud-resource--hp")).toHaveCount(0);
 });

@@ -218,7 +218,9 @@ export default function BattleView({
             {trainingMode
               ? "Отрабатывайте известные комбинации без расхода выносливости и без получения мастерства."
               : encounter
-                ? `${enemyName} преградил путь и напал на героя.`
+                ? encounter.status === "active"
+                  ? `${enemyName} преградил путь и напал на героя.`
+                  : "Сражение завершено."
                 : "Ожидание случайной встречи."}
           </p>
         </div>
@@ -250,7 +252,19 @@ export default function BattleView({
         <div className={`battle-combo ${comboSequence.length ? "is-active" : ""}`}>
           <div className="battle-combo__label">
             <span>КОМБИНАЦИЯ · {weaponLabel}</span>
-            <strong>{comboLabel || "—"}</strong>
+            <strong>1,5 сек.</strong>
+          </div>
+          <div className="battle-combo__sequence" role="status" aria-label="Введённая комбинация">
+            <span className="sr-only">{comboLabel || "Нет направлений"}</span>
+            {Array.from({ length: MAX_COMBO_LENGTH }, (_, index) => (
+              <span
+                key={index}
+                aria-hidden="true"
+                className={`battle-combo__slot ${comboSequence[index] ? "is-entered" : ""}`}
+              >
+                {DIRECTION_SYMBOLS[comboSequence[index]] || "·"}
+              </span>
+            ))}
           </div>
           <div className="battle-combo__timer" aria-label="Общее время на ввод комбинации">
             {comboSequence.length ? (

@@ -1595,3 +1595,43 @@
   background: linear-gradient(#22180e, #090a0a);
   border-color: #b48b4e;
 }
+
+/* The selected item's description is a separate full-width card BELOW
+   the inventory. Keep identity/requirements and properties aligned. */
+.game-shell--rpg2 .inventory-view--reference .inventory-item--selected {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 7px;
+  padding: 8px;
+}
+.inventory-item__primary,
+.inventory-item__secondary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.inventory-item__secondary:empty {
+  display: none;
+}
+.inventory-item--selected:has(.inventory-item__secondary:empty) .inventory-item__primary {
+  grid-column: 1 / -1;
+}
+.game-shell--rpg2 .inventory-item__identity {
+  grid-template-columns: minmax(48px, 44%) minmax(0, 1fr);
+  gap: 6px;
+}
+.game-shell--rpg2 .inventory-item__panel {
+  padding: 6px;
+}
+.game-shell--rpg2 .inventory-item__panel h3 {
+  font-size: clamp(0.74rem, 3vw, 0.86rem);
+}
+.game-shell--rpg2 .inventory-item__copy p,
+.game-shell--rpg2 .inventory-item__panel p,
+.game-shell--rpg2 .inventory-item__stat {
+  font-size: clamp(0.72rem, 2.8vw, 0.82rem);
+}
+.game-shell--rpg2 .inventory-view__empty {
+  grid-column: 1 / -1;
+}

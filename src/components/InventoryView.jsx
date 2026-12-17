@@ -189,57 +189,66 @@ export default function InventoryView({ character, onEquip }) {
       {selectedItem && (
         <article
           className={`inventory-item inventory-item--selected rarity-${rarity(selectedItem)}`}
+          aria-labelledby="selected-item-name"
         >
-          <div className="inventory-item__identity">
-            <ItemArt item={selectedItem} />
-            <div className="inventory-item__copy">
-              <h2>{selectedItem.name}</h2>
-              {selectedItem.typeLabel && <p>{selectedItem.typeLabel}</p>}
-              <span className="inventory-item__rarity">
-                {selectedItem.rarityLabel ?? "Обычный"}
-              </span>
-              {selectedItem.level ? <p>Уровень: {selectedItem.level}</p> : null}
-              {selectedItem.durability && (
+          <div className="inventory-item__primary">
+            <div className="inventory-item__identity">
+              <ItemArt item={selectedItem} />
+              <div className="inventory-item__copy">
+                <h2 id="selected-item-name">{selectedItem.name}</h2>
                 <p>
-                  Прочность: {selectedItem.durability.current} / {selectedItem.durability.max}
+                  {selectedItem.typeLabel ||
+                    categories.find((tab) => tab.id === selectedItem.category)?.label}
                 </p>
-              )}
+                {selectedItem.quantity > 1 && <p>Количество: {selectedItem.quantity}</p>}
+                <span className="inventory-item__rarity">
+                  {selectedItem.rarityLabel ?? "Обычный"}
+                </span>
+                {selectedItem.level ? <p>Уровень: {selectedItem.level}</p> : null}
+                {selectedItem.durability && (
+                  <p>
+                    Прочность: {selectedItem.durability.current} / {selectedItem.durability.max}
+                  </p>
+                )}
+              </div>
             </div>
+            {selectedItem.requirements && (
+              <div className="inventory-item__panel">
+                <h3>Требования</h3>
+                {selectedItem.requirements.heroLevel != null && (
+                  <p>Уровень: {selectedItem.requirements.heroLevel}</p>
+                )}
+                {selectedItem.requirements.mastery && (
+                  <p>
+                    Мастерство ({selectedItem.typeLabel}): {selectedItem.requirements.mastery.value}
+                  </p>
+                )}
+                {!meetsRequirements && <p className="inventory-unmet">Требования не выполнены</p>}
+              </div>
+            )}
           </div>
-          {(stats.length > 0 || selectedItem.effect?.type === "heal") && (
-            <div className="inventory-item__panel">
-              <h3>Характеристики</h3>
-              {stats.map(([key, value]) => (
-                <div className="inventory-item__stat" key={key}>
-                  <span>{statLabels[key]}</span>
-                  <strong>{formatStat(key, value)}</strong>
-                </div>
-              ))}
-              {selectedItem.effect?.type === "heal" && (
-                <p>Восстанавливает {selectedItem.effect.amount} ед. здоровья.</p>
-              )}
-            </div>
-          )}
-          {selectedItem.specialEffect && (
-            <div className="inventory-item__panel">
-              <h3>Особый эффект</h3>
-              <p>{selectedItem.specialEffect}</p>
-            </div>
-          )}
-          {selectedItem.requirements && (
-            <div className="inventory-item__panel">
-              <h3>Требования</h3>
-              {selectedItem.requirements.heroLevel != null && (
-                <p>Уровень: {selectedItem.requirements.heroLevel}</p>
-              )}
-              {selectedItem.requirements.mastery && (
-                <p>
-                  Мастерство ({selectedItem.typeLabel}): {selectedItem.requirements.mastery.value}
-                </p>
-              )}
-              {!meetsRequirements && <p className="inventory-unmet">Требования не выполнены</p>}
-            </div>
-          )}
+          <div className="inventory-item__secondary">
+            {(stats.length > 0 || selectedItem.effect?.type === "heal") && (
+              <div className="inventory-item__panel">
+                <h3>Характеристики</h3>
+                {stats.map(([key, value]) => (
+                  <div className="inventory-item__stat" key={key}>
+                    <span>{statLabels[key]}</span>
+                    <strong>{formatStat(key, value)}</strong>
+                  </div>
+                ))}
+                {selectedItem.effect?.type === "heal" && (
+                  <p>Восстанавливает {selectedItem.effect.amount} ед. здоровья.</p>
+                )}
+              </div>
+            )}
+            {selectedItem.specialEffect && (
+              <div className="inventory-item__panel">
+                <h3>Особый эффект</h3>
+                <p>{selectedItem.specialEffect}</p>
+              </div>
+            )}
+          </div>
           {isEquippableItem(selectedItem) && onEquip && (
             <button
               type="button"

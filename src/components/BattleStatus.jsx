@@ -67,7 +67,7 @@ export default function BattleStatus({ encounter, onFinish }) {
         <>
           <div className="battle-status__indicators">
             <p className={`battle-intent ${warning ? "is-warning" : ""}`}>
-              {warning ? "Кабан готовит удар!" : "Кабан выжидает."} Удар через{" "}
+              {warning ? "Противник готовит удар!" : "Противник выжидает."} Удар через{" "}
               {(remaining / 1000).toFixed(1)} сек.
             </p>
             <p className="battle-guard" role="status">

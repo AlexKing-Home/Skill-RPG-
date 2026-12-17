@@ -19,30 +19,24 @@ export default function PlayerHud({
   const staminaPercent =
     maxStamina > 0 ? Math.min(100, Math.max(0, (currentStamina / maxStamina) * 100)) : 0;
   const masteryLabel = `${progression.total} / ${progression.end}`;
-  const portraitMode = ["character", "inventory", "battle"].includes(mode);
   const knownPortrait = /^(male|female)-(swordsman|spearman|assassin)$/.test(skinId ?? "");
-  const hudPortrait = knownPortrait ? asset(`ui/refresh/portrait-${skinId}.webp`) : portrait;
+  const hudPortrait = knownPortrait
+    ? asset(`ui/refresh/portrait-${skinId}.webp`)
+    : (portrait ?? asset("ui/refresh/portrait-male-swordsman.webp"));
 
   return (
     <header
-      className={`player-hud fantasy-panel ornate-panel ${
-        portraitMode ? `player-hud--portrait player-hud--${mode}` : "player-hud--crest-mode"
-      } ${showHealth ? "player-hud--combat" : ""}`}
+      className={`player-hud fantasy-panel ornate-panel player-hud--portrait player-hud--${mode} ${showHealth ? "player-hud--combat" : ""}`}
     >
       <div className="player-hud__crest" aria-hidden="true">
-        <img
-          src={portraitMode && hudPortrait ? hudPortrait : asset("ui/refresh/reference-crest.webp")}
-          alt=""
-        />
+        <img src={hudPortrait} alt="" />
       </div>
       <div className="player-hud__identity">
         <strong className="player-hud__nickname">{nickname}</strong>
         <span className="player-hud__level">Ур. {level}</span>
-        {portraitMode && (
-          <span className="player-hud__coins">
-            <img src={asset("ui/refresh/hud-coin.webp")} alt="" /> {coins.toLocaleString("ru-RU")}
-          </span>
-        )}
+        <span className="player-hud__coins">
+          <img src={asset("ui/refresh/hud-coin.webp")} alt="" /> {coins.toLocaleString("ru-RU")}
+        </span>
       </div>
 
       <div className="player-hud__resources">

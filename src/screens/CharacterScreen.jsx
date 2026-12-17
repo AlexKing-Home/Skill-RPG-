@@ -197,7 +197,7 @@ export default function CharacterScreen({ character, onBack, revision }) {
           mode={activeTab}
           portrait={portrait}
           skinId={activeCharacter.skinId}
-          showHealth={Boolean(activeEncounter)}
+          showHealth={activeEncounter?.status === "active"}
           coins={Math.max(0, Math.floor(Number(activeCharacter.coins) || 0))}
         />
 
