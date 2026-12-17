@@ -6,70 +6,70 @@ const forestPoints = [
   {
     id: "forest-stone-arch",
     name: "Каменная арка",
-    x: 18.37,
-    y: 25.66,
+    x: 20.9,
+    y: 18.2,
     description:
       "Старая каменная арка почти полностью заросла мхом. За ней начинается узкая тропа, уходящая глубже в лес.",
   },
   {
     id: "forest-ancient-tree",
     name: "Древнее дерево",
-    x: 51.98,
-    y: 21.69,
+    x: 59.1,
+    y: 17.2,
     description:
       "Исполинское дерево возвышается над лесом. Его корни оплели камни, а кора покрыта необычными узорами.",
   },
   {
     id: "forest-root-tunnel",
     name: "Тоннель в корнях",
-    x: 87.57,
-    y: 24.97,
+    x: 86.4,
+    y: 21.5,
     description:
       "Между переплетёнными корнями образовался тёмный проход. Из глубины тянет прохладой и сырой землёй.",
   },
   {
     id: "forest-hunter-camp",
     name: "Охотничий лагерь",
-    x: 71.13,
-    y: 42.75,
+    x: 17.6,
+    y: 46.2,
     description:
       "Небольшой лагерь выглядит недавно покинутым. У костра лежат припасы и простое охотничье снаряжение.",
   },
   {
     id: "forest-wooden-bridge",
     name: "Лесной мост",
-    x: 26.01,
-    y: 55.59,
+    x: 49.0,
+    y: 53.0,
     description:
       "Старый деревянный мост перекинут через ручей. Доски скрипят, но пока выдерживают вес путника.",
   },
   {
     id: "forest-fallen-log",
     name: "Упавший ствол",
-    x: 45.26,
-    y: 68.44,
+    x: 82.0,
+    y: 44.8,
     description:
       "Огромный поваленный ствол лежит над водой и образует естественную переправу к другой части леса.",
   },
   {
     id: "forest-old-shrine",
     name: "Старое святилище",
-    x: 80.25,
-    y: 65.37,
+    x: 22.7,
+    y: 75.2,
     description:
       "Небольшое каменное святилище скрыто среди зелени. На центральной плите сохранился древний символ.",
   },
   {
     id: "forest-signpost",
     name: "Старый указатель",
-    x: 18.65,
-    y: 78.59,
+    x: 81.1,
+    y: 75.3,
     description:
       "Покосившийся указатель отмечает несколько заросших дорог. Надписи почти стёрлись от времени и дождей.",
   },
 ];
 
-const FOREST_ASPECT_RATIO = 800 / 600;
+const FOREST_ASPECT_RATIO = 1402 / 1122;
 const MAP_TAP_RADIUS = 12.5;
 
 export default function ForestLocationView() {
@@ -129,7 +129,7 @@ export default function ForestLocationView() {
       <div className="map-frame map-frame--reference">
         <div
           className="location-map location-map--interactive location-map--forest"
-          aria-label="Лес. Все восемь синих точек доступны для взаимодействия."
+          aria-label="Лес. Все восемь золотых точек доступны для взаимодействия."
           onClick={handleMapTap}
         >
           <img
@@ -171,7 +171,7 @@ export default function ForestLocationView() {
           </>
         ) : (
           <p className="interaction-panel__hint">
-            Нажмите на любую синюю точку в Лесу, чтобы выбрать взаимодействие.
+            Нажмите на любую золотую точку в Лесу, чтобы выбрать взаимодействие.
           </p>
         )}
 

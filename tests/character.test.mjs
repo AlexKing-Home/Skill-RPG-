@@ -52,16 +52,16 @@ test("archer skins remain available for legacy saves", () => {
 
 test("all game art uses local Vite assets", () => {
   assert.equal(externalUrlPattern.test(fantasyBackground), false);
-  assert.match(fantasyBackground, /^\/backgrounds\//);
+  assert.match(fantasyBackground, /^\/ui\/refresh\//);
   for (const skin of skins) {
     assert.equal(externalUrlPattern.test(skin.image), false, `${skin.id} uses an external URL`);
-    assert.match(skin.image, /^\/skins\//, `${skin.id} is not a local skin asset`);
+    assert.match(skin.image, /^\/(?:skins|ui\/refresh)\//, `${skin.id} is not a local skin asset`);
   }
 });
 
 test("male assassin and female swordswoman use repaired standalone paths", () => {
-  assert.match(maleAssassin, /male-assassin\.jpg/);
-  assert.match(femaleSwordsman, /female-swordsman\.jpg/);
+  assert.match(maleAssassin, /male-assassin\.webp/);
+  assert.match(femaleSwordsman, /female-swordsman\.webp/);
   assert.notEqual(maleAssassin, femaleSwordsman);
 });
 

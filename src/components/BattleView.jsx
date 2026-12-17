@@ -51,7 +51,11 @@ export default function BattleView({
   const enemyName = trainingMode
     ? "Тренировочный манекен"
     : (encounter?.name ?? "Нет активного противника");
-  const enemyImage = trainingMode ? null : (encounter?.image ?? null);
+  const enemyImage = trainingMode
+    ? null
+    : encounter?.id === "wild-boar"
+      ? `${import.meta.env.BASE_URL}ui/refresh/wild-boar.webp`
+      : (encounter?.image ?? null);
   const enemyMaxHealth = trainingMode
     ? 0
     : Math.max(0, Math.floor(Number(encounter?.maxHealth) || 0));

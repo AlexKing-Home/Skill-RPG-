@@ -1,7 +1,7 @@
 /* Source section: src/start-city-location.css */
 .location-map--start-city {
   position: relative;
-  aspect-ratio: 561 / 701 !important;
+  aspect-ratio: 3 / 4 !important;
   overflow: hidden;
   border-radius: 15px;
   background: #02080d;
@@ -146,7 +146,7 @@
 /* Source section: src/forest-location.css */
 .location-map--forest {
   position: relative;
-  aspect-ratio: 3 / 4 !important;
+  aspect-ratio: 4 / 5 !important;
   overflow: hidden;
   isolation: isolate;
   border-radius: 15px;
@@ -453,4 +453,9 @@
 
 .settlement-hotspot:focus-visible {
   outline: none;
+}
+
+.meadow-hotspot.is-opened::after {
+  border-color: #ac9b7a;
+  background: #0007;
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ItemArt from "./ItemArt.jsx";
 import { uiCrest } from "../data/assets.js";
 import { EQUIPMENT_SLOTS, createEmptyEquipment } from "../data/equipment.js";
 
@@ -114,17 +115,6 @@ export default function CharacterDetailsView({
       aria-label={`Персонаж ${character.nickname}`}
     >
       <div className="character-profile character-profile--reference">
-        <div className="character-summary__portrait-frame">
-          <img
-            className="character-summary__portrait"
-            src={character.skinImage}
-            alt={character.skinName}
-          />
-          <span className="character-summary__gem" aria-hidden="true">
-            ✦
-          </span>
-        </div>
-
         <div className="character-profile__main">
           <div className="character-summary__copy">
             <div className="character-class-heading">
@@ -132,18 +122,6 @@ export default function CharacterDetailsView({
               <span className="game-view__eyebrow">{character.skinName}</span>
             </div>
             <h1>{character.nickname}</h1>
-          </div>
-
-          <div className="character-stat-grid">
-            {stats.map((stat) => (
-              <div key={stat.id} className={`character-stat character-stat--${stat.id}`}>
-                <span className="character-stat__icon" aria-hidden="true">
-                  <CharacterStatIcon type={stat.id} />
-                </span>
-                <span>{stat.label}</span>
-                <strong>{statValue(stat.id)}</strong>
-              </div>
-            ))}
           </div>
         </div>
       </div>
@@ -156,6 +134,16 @@ export default function CharacterDetailsView({
         </div>
 
         <div className="equipment-grid">
+          <div className="character-summary__portrait-frame">
+            <img
+              className="character-summary__portrait"
+              src={character.skinImage}
+              alt={character.skinName}
+            />
+            <span className="character-summary__gem" aria-hidden="true">
+              ✦
+            </span>
+          </div>
           {EQUIPMENT_SLOTS.map((slot) => {
             const item = equipment[slot.id];
             return (
@@ -163,11 +151,12 @@ export default function CharacterDetailsView({
                 key={slot.id}
                 type="button"
                 className={`equipment-slot equipment-slot--${slot.id}`}
+                aria-pressed={selectedSlotId === slot.id}
                 onClick={() => handleSlotClick(slot, item)}
                 aria-label={`${slot.label}: ${item?.name ?? "пусто"}`}
               >
                 <span className="equipment-slot__icon" aria-hidden="true">
-                  {slotIcons[slot.id] ?? "◇"}
+                  <ItemArt item={item} fallback={slotIcons[slot.id] ?? "◇"} />
                 </span>
                 <span className="equipment-slot__label">{slot.label}</span>
                 <strong className="equipment-slot__item">{item?.name ?? "Пусто"}</strong>
@@ -189,6 +178,20 @@ export default function CharacterDetailsView({
             {slotMessage}
           </p>
         ) : null}
+      </div>
+      <div className="character-profile__stats">
+        <h2>Основные характеристики</h2>
+        <div className="character-stat-grid">
+          {stats.map((stat) => (
+            <div key={stat.id} className={`character-stat character-stat--${stat.id}`}>
+              <span className="character-stat__icon" aria-hidden="true">
+                <CharacterStatIcon type={stat.id} />
+              </span>
+              <span>{stat.label}</span>
+              <strong>{statValue(stat.id)}</strong>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

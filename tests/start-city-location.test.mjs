@@ -16,10 +16,7 @@ test("start city uses the approved generated city scene", () => {
   assert.match(screen, /location\.nodeId === "start-city"/);
   assert.match(view, /startCityLocationArt/);
   assert.match(view, /location-map--start-city/);
-  assert.match(art, /data:image\/webp;base64/);
-  assert.match(art, /startCityApprovedWebp/);
-  assert.match(art, /city-01\.js/);
-  assert.match(art, /city-09\.js/);
+  assert.match(art, /ui\/refresh\/city\.webp/);
 });
 
 test("all visible start-city markers are clickable", () => {
@@ -46,16 +43,16 @@ test("all visible start-city markers are clickable", () => {
 });
 
 test("start-city hotspot centers are tied to the painted marker coordinates", () => {
-  assert.match(view, /x: 51\.05,\s*y: 9\.97/);
-  assert.match(view, /x: 17\.23,\s*y: 22\.66/);
-  assert.match(view, /x: 80\.22,\s*y: 23\.58/);
-  assert.match(view, /x: 21\.55,\s*y: 41\.62/);
-  assert.match(view, /x: 46\.31,\s*y: 46\.2/);
-  assert.match(view, /x: 68\.45,\s*y: 42\.64/);
-  assert.match(view, /x: 12\.7,\s*y: 58\.44/);
-  assert.match(view, /x: 84\.09,\s*y: 57\.37/);
-  assert.match(view, /x: 26\.43,\s*y: 74\.55/);
-  assert.match(view, /x: 75\.06,\s*y: 78\.68/);
+  assert.match(view, /x: 50,\s*y: 9\.7/);
+  assert.match(view, /x: 19\.4,\s*y: 23\.1/);
+  assert.match(view, /x: 83,\s*y: 22\.8/);
+  assert.match(view, /x: 18,\s*y: 42\.8/);
+  assert.match(view, /x: 50\.3,\s*y: 55\.2/);
+  assert.match(view, /x: 83,\s*y: 42\.8/);
+  assert.match(view, /x: 19\.7,\s*y: 64\.4/);
+  assert.match(view, /x: 82\.5,\s*y: 64\.8/);
+  assert.match(view, /x: 19\.9,\s*y: 85\.5/);
+  assert.match(view, /x: 75,\s*y: 86/);
 });
 
 test("blacksmith interaction opens weapon upgrade and repair services", () => {

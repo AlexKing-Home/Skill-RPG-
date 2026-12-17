@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { uiCrest } from "../data/assets.js";
 import SaveTransfer from "../components/SaveTransfer.jsx";
 
 export default function WelcomeScreen({
@@ -11,13 +13,13 @@ export default function WelcomeScreen({
   onImport,
   onRestore,
 }) {
+  const [settingsOpen, setSettingsOpen] = useState(false);
   return (
     <main className="screen screen--welcome">
       <section className="welcome-panel fantasy-panel ornate-panel">
         <div className="welcome-emblem" aria-hidden="true">
-          <span>◆</span>
+          <img src={uiCrest} alt="" />
         </div>
-        <p className="welcome-kicker">Dark fantasy adventure</p>
         <h1 className="game-logo">
           SKILL
           <span>RPG</span>
@@ -66,12 +68,29 @@ export default function WelcomeScreen({
           <span aria-hidden="true">{hasSave ? "◆" : "◇"}</span>
           {hasSave ? "Сохранение найдено" : "Сохранение пока не создано"}
         </div>
-        <SaveTransfer
-          character={character}
-          onImport={onImport}
-          busy={busy}
-          onRestore={hasBackup ? onRestore : undefined}
-        />
+        <button
+          className="welcome-settings"
+          type="button"
+          aria-label="Настройки и сохранения"
+          aria-expanded={settingsOpen}
+          onClick={() => setSettingsOpen((value) => !value)}
+        >
+          ⚙
+        </button>
+        <div
+          className="welcome-save-settings"
+          data-settings-open={settingsOpen}
+          onOpenChange={setSettingsOpen}
+        >
+          <SaveTransfer
+            open={settingsOpen}
+            onOpenChange={setSettingsOpen}
+            character={character}
+            onImport={onImport}
+            busy={busy}
+            onRestore={hasBackup ? onRestore : undefined}
+          />
+        </div>
         {message ? (
           <p className="status-message" role="status">
             {message}

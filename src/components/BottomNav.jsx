@@ -40,7 +40,7 @@ export default function BottomNav({ active, onChange, onHome, variant = "main", 
       style={style}
       aria-label="Основная навигация"
     >
-      {items.map((item) => (
+      {items.map((item, index) => (
         <button
           key={item.id}
           type="button"
@@ -50,7 +50,18 @@ export default function BottomNav({ active, onChange, onHome, variant = "main", 
           aria-disabled={locked}
           disabled={locked}
         >
-          <span className="bottom-nav__icon" aria-hidden="true">
+          <span
+            className="bottom-nav__icon"
+            aria-hidden="true"
+            style={
+              variant === "main"
+                ? {
+                    "--nav-art-x": `${index * 25}%`,
+                    "--nav-art": `url("${import.meta.env.BASE_URL}ui/refresh/navigation.webp")`,
+                  }
+                : undefined
+            }
+          >
             {item.icon}
           </span>
           <span>{item.label}</span>
