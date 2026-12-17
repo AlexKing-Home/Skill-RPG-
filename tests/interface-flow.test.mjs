@@ -24,7 +24,7 @@ const worldMapSource = await read("../src/components/WorldMapView.jsx");
 const bottomNavSource = await read("../src/components/BottomNav.jsx");
 const placeholderSource = await read("../src/components/PlaceholderView.jsx");
 const inventorySource = await read("../src/components/InventoryView.jsx");
-const encounterSource = await read("../src/data/travelEncounters.js");
+const encounterSource = await read("../src/data/enemies/wildBoarConfig.js");
 
 test("creating a character opens the integrated game screen", () => {
   assert.match(appSource, /setScreen\("character"\)/);

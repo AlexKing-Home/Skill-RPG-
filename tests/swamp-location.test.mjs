@@ -11,8 +11,6 @@ const viewSource = await read("../src/components/LocationMapView.jsx");
 const meadowSource = await read("../src/components/MeadowLocationView.jsx");
 const artSource = await read("../src/data/swampLocationArt.js");
 const subLocationsSource = await read("../src/data/swampSubLocations.js");
-const firstChunkSource = await read("../src/data/swampLocationChunks/swamp-01.js");
-const lastChunkSource = await read("../src/data/swampLocationChunks/swamp-06.js");
 const cssSource = await read("../src/styles/world.css");
 const mainSource = await read("../src/main.jsx");
 
@@ -40,10 +38,9 @@ const paintedMarkerPixels = [
   [346, 627],
 ];
 
-function assertValidWebpDataUri(dataUri) {
-  assert.match(dataUri, /^data:image\/webp;base64,/);
-
-  const image = Buffer.from(dataUri.slice(dataUri.indexOf(",") + 1), "base64");
+async function assertValidWebpFile(url) {
+  const relative = url.split("?")[0];
+  const image = await readFile(new URL("../public" + relative, import.meta.url));
   assert.equal(image.subarray(0, 4).toString("ascii"), "RIFF");
   assert.equal(image.subarray(8, 12).toString("ascii"), "WEBP");
   assert.equal(image.readUInt32LE(4) + 8, image.length);
@@ -56,10 +53,7 @@ test("swamp node renders the approved base scene", () => {
   assert.match(viewSource, /art: swampLocationArt/);
   assert.match(viewSource, /src=\{swampScene\.art\}/);
   assert.match(viewSource, /onLoad=\{\(\) => setSwampArtStatus\("ready"\)\}/);
-  assert.match(artSource, /data:image\/webp;base64/);
-  assert.match(artSource, /c1.*c2.*c3.*c4.*c5.*c6/);
-  assert.match(firstChunkSource, /UklGRgjIAABXRUJQVlA4IPzH/);
-  assert.match(lastChunkSource, /MWX5Ru2qOHRdzapWsFK4B1KQNSAAAA/);
+  assert.match(artSource, /ui\/swamp-location\.webp/);
   assert.match(mainSource, /import "\.\/styles\/world\.css"/);
   assert.match(cssSource, /\.location-map--swamp/);
 });
@@ -88,15 +82,11 @@ test("swamp transition actions switch to their supplied sublocation scenes", () 
   assert.match(viewSource, /Вернуться на Болото/);
 });
 
-test("both swamp sublocations use valid embedded WebP data instead of external paths", () => {
-  assert.match(subLocationsSource, /swampSubLocationChunks\/deep-01\.js/);
-  assert.match(subLocationsSource, /swampSubLocationChunks\/deep-02\.js/);
-  assert.match(subLocationsSource, /swampSubLocationChunks\/roots-01\.js/);
-  assert.match(subLocationsSource, /swampSubLocationChunks\/roots-02\.js/);
-  assert.match(subLocationsSource, /data:image\/webp;base64,\$\{deep1\}\$\{deep2\}/);
-  assert.match(subLocationsSource, /data:image\/webp;base64,\$\{roots1\}\$\{roots2\}/);
-  assertValidWebpDataUri(swampDeepPathArt);
-  assertValidWebpDataUri(swampRootsBurrowArt);
+test("both swamp sublocations use valid committed WebP files", async () => {
+  assert.match(subLocationsSource, /swamp-deep-path\.webp/);
+  assert.match(subLocationsSource, /swamp-roots-burrow\.webp/);
+  await assertValidWebpFile(swampDeepPathArt);
+  await assertValidWebpFile(swampRootsBurrowArt);
 });
 
 test("swamp art and hotspots share the exact approved crop geometry", () => {

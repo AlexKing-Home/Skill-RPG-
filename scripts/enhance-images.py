@@ -1,8 +1,5 @@
 from __future__ import annotations
 
-import base64
-import io
-import re
 from pathlib import Path
 
 import cv2
@@ -39,40 +36,11 @@ CRESTS = [
     ROOT / "public/ui/creation-crest.webp",
 ]
 
-# Images embedded in JS are part of the shipped game too. Keeping the same
-# chunk files avoids changing game logic while allowing a higher-resolution,
-# higher-quality encode to be produced by CI without generative tools.
-EMBEDDED_ART = [
-    {
-        "name": "floor-one-map",
-        "chunks": sorted((ROOT / "src/data/mapChunks").glob("floor1-*.js")),
-        "target_width": 1800,
-        "quality": 95,
-    },
-    {
-        "name": "swamp-base",
-        "chunks": sorted((ROOT / "src/data/swampLocationChunks").glob("swamp-*.js")),
-        "target_width": 1550,
-        "quality": 95,
-    },
-    {
-        "name": "swamp-deep-path",
-        "chunks": [
-            ROOT / "src/data/swampSubLocationChunks/deep-01.js",
-            ROOT / "src/data/swampSubLocationChunks/deep-02.js",
-        ],
-        "target_width": 1536,
-        "quality": 95,
-    },
-    {
-        "name": "swamp-roots-burrow",
-        "chunks": [
-            ROOT / "src/data/swampSubLocationChunks/roots-01.js",
-            ROOT / "src/data/swampSubLocationChunks/roots-02.js",
-        ],
-        "target_width": 1536,
-        "quality": 95,
-    },
+# Location artwork is committed directly as WebP files.
+LOCATION_ART = [
+    ("floor-one-map", 1800),
+    ("swamp-deep-path", 1536),
+    ("swamp-roots-burrow", 1536),
 ]
 
 
@@ -164,69 +132,6 @@ def enhance(
     )
 
 
-def read_chunk(path: Path) -> str:
-    source = path.read_text(encoding="utf-8")
-    match = re.search(r'export default\s+["\']([^"\']*)["\'];?', source, re.S)
-    if not match:
-        raise ValueError(f"Cannot read base64 chunk from {path.relative_to(ROOT)}")
-    return match.group(1)
-
-
-def write_chunks(paths: list[Path], encoded: str):
-    if not paths:
-        raise ValueError("Chunk list is empty")
-
-    # Split evenly so no single generated JS file grows disproportionately.
-    chunk_size = (len(encoded) + len(paths) - 1) // len(paths)
-    for index, path in enumerate(paths):
-        start = index * chunk_size
-        end = min(len(encoded), start + chunk_size)
-        chunk = encoded[start:end]
-        path.write_text(f'export default "{chunk}";\n', encoding="utf-8")
-
-
-def enhance_embedded_art(config: dict):
-    paths = config["chunks"]
-    if not paths or any(not path.exists() for path in paths):
-        print(f"skip incomplete embedded art {config['name']}")
-        return
-
-    encoded = "".join(read_chunk(path) for path in paths)
-    source_bytes = base64.b64decode(encoded)
-    with Image.open(io.BytesIO(source_bytes)) as source:
-        rgb = source.convert("RGB")
-        before_size = rgb.size
-
-    image = np.asarray(rgb)
-    image = resize_for_target(
-        image,
-        target_width=config["target_width"],
-        max_scale=4.0,
-    )
-    image = improve_detail(image)
-
-    buffer = io.BytesIO()
-    Image.fromarray(image).save(
-        buffer,
-        "WEBP",
-        quality=config.get("quality", 95),
-        method=6,
-    )
-    output_bytes = buffer.getvalue()
-
-    # Validate the generated binary before touching source chunks.
-    with Image.open(io.BytesIO(output_bytes)) as check:
-        check.load()
-        after_size = check.size
-
-    write_chunks(paths, base64.b64encode(output_bytes).decode("ascii"))
-    print(
-        f"enhanced embedded {config['name']}: "
-        f"{before_size[0]}x{before_size[1]} -> {after_size[0]}x{after_size[1]}; "
-        f"{len(source_bytes)} -> {len(output_bytes)} bytes"
-    )
-
-
 def enhance_navigation_assets():
     navigation_dir = ROOT / "public/ui/navigation"
     if not navigation_dir.exists():
@@ -251,8 +156,8 @@ def main():
 
     enhance_navigation_assets()
 
-    for config in EMBEDDED_ART:
-        enhance_embedded_art(config)
+    for name, width in LOCATION_ART:
+        enhance(ROOT / "public/ui" / f"{name}.webp", target_width=width, max_scale=4.0)
 
 
 if __name__ == "__main__":

@@ -16,10 +16,7 @@ test("start city uses the approved generated city scene", () => {
   assert.match(screen, /location\.nodeId === "start-city"/);
   assert.match(view, /startCityLocationArt/);
   assert.match(view, /location-map--start-city/);
-  assert.match(art, /data:image\/webp;base64/);
-  assert.match(art, /startCityApprovedWebp/);
-  assert.match(art, /city-01\.js/);
-  assert.match(art, /city-09\.js/);
+  assert.match(art, /ui\/start-city-location\.webp/);
 });
 
 test("all visible start-city markers are clickable", () => {

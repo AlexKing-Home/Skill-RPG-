@@ -46,15 +46,10 @@ See `docs/css-architecture.md` before moving or adding styles. Save recovery and
 
 ## Artwork preparation
 
-Some artwork is stored in source chunks and materialized into `public/ui` before development, tests, and production builds.
+Location and enemy artwork is committed directly as WebP in `public/ui/`.
+The preparation command `npm run assets:prepare` validates the RIFF/WebP headers and sizes before development, tests, and builds; it no longer writes generated files.
 
-```bash
-npm run assets:prepare
-```
-
-The preparation step is implemented by `scripts/materialize-art.mjs` and currently generates the first-floor map, swamp artwork, and ruins artwork.
-
-The start-city view uses `src/data/startCityApprovedWebp/` as its single active embedded artwork source. Obsolete duplicate start-city chunk sets are not kept in the repository.
+Game balance configuration is organized under `src/data/character`, `src/data/weapons`, `src/data/equipment`, `src/data/combat`, `src/data/enemies` and `src/data/locations`. Existing modules preserve their public exports and implement game rules using those configs.
 
 ## Repository hygiene
 

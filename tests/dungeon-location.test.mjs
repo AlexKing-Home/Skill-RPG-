@@ -11,14 +11,6 @@ const view = await read("../src/components/DungeonLocationView.jsx");
 const styles = await read("../src/styles/location-scenes.css");
 const art = await read("../src/data/dungeonLocationArt.js");
 
-const chunkPaths = Array.from(
-  { length: 6 },
-  (_, index) =>
-    `../src/data/dungeonLocationChunks/dungeon-${String(index + 1).padStart(2, "0")}.js`,
-);
-
-const chunkSources = await Promise.all(chunkPaths.map(read));
-
 test("dungeon node opens the dedicated dungeon artwork", () => {
   assert.match(screen, /DungeonLocationView/);
   assert.match(screen, /location\.nodeId === "dungeon"/);
@@ -27,22 +19,11 @@ test("dungeon node opens the dedicated dungeon artwork", () => {
   assert.match(view, /<h1 id="dungeon-location-title">Подземелье<\/h1>/);
 });
 
-test("dungeon artwork is embedded as a complete WebP data URI", () => {
-  assert.match(art, /data:image\/webp;base64/);
-
-  const base64 = chunkSources
-    .map((source) => {
-      const match = source.match(/export default "([A-Za-z0-9+/=]+)";/);
-      assert.ok(match, "each dungeon art chunk must export base64 text");
-      return match[1];
-    })
-    .join("");
-
-  const image = Buffer.from(base64, "base64");
-  assert.ok(image.length > 12);
-  assert.equal(image.subarray(0, 4).toString("ascii"), "RIFF");
-  assert.equal(image.subarray(8, 12).toString("ascii"), "WEBP");
+test("dungeon artwork is a committed WebP file", async () => {
+  assert.match(art, /ui\/dungeon-location\.webp/);
+  const image = await readFile(new URL("../public/ui/dungeon-location.webp", import.meta.url));
   assert.equal(image.readUInt32LE(4) + 8, image.length);
+  assert.equal(image.subarray(8, 12).toString("ascii"), "WEBP");
 });
 
 test("dungeon art stays visible above generic map layers", () => {
