@@ -1,15 +1,16 @@
 import { getSpentCharacteristicPoints, STARTING_CHARACTERISTIC_POINTS } from "./characteristics.js";
 import { normalizeSkillMastery } from "./skills.js";
 
-export const MASTERY_PER_HERO_LEVEL = 100;
-export const CHARACTERISTIC_POINTS_PER_LEVEL = 10;
-
-export const LEVEL_EXPERIENCE_RANGES = [
-  { level: 1, start: 0, end: 100 },
-  { level: 2, start: 100, end: 200 },
-  { level: 3, start: 200, end: 400 },
-  { level: 4, start: 400, end: 800 },
-];
+import {
+  MASTERY_PER_HERO_LEVEL,
+  CHARACTERISTIC_POINTS_PER_LEVEL,
+  LEVEL_EXPERIENCE_RANGES,
+} from "./character/progressionConfig.js";
+export {
+  MASTERY_PER_HERO_LEVEL,
+  CHARACTERISTIC_POINTS_PER_LEVEL,
+  LEVEL_EXPERIENCE_RANGES,
+} from "./character/progressionConfig.js";
 
 function normalizeExperience(experience) {
   const value = Number(experience);

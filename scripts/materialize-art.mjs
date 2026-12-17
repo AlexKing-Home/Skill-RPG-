@@ -1,48 +1,21 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readFile } from "node:fs/promises";
 
-const root = fileURLToPath(new URL("../", import.meta.url));
-const outputDir = resolve(root, "public/ui");
-
-const artworkSources = [
-  {
-    label: "Floor map",
-    directory: "mapChunks",
-    prefix: "floor1",
-    count: 8,
-    outputFile: "floor-one-map.webp",
-  },
-  {
-    label: "Swamp",
-    directory: "swampLocationChunks",
-    prefix: "swamp",
-    count: 6,
-    outputFile: "swamp-location.webp",
-  },
-  {
-    label: "Ruins",
-    directory: "ruinsLocationChunks",
-    prefix: "ruins",
-    count: 8,
-    outputFile: "ruins-location.webp",
-  },
+const artwork = [
+  "floor-one-map",
+  "swamp-location",
+  "ruins-location",
+  "forest-location",
+  "dungeon-location",
+  "meadow-location",
+  "settlement-location",
+  "start-city-location",
+  "swamp-deep-path",
+  "swamp-roots-burrow",
+  "wild-boar",
 ];
 
-async function loadChunks({ directory, prefix, count }) {
-  return Promise.all(
-    Array.from({ length: count }, (_, index) =>
-      import(`../src/data/${directory}/${prefix}-0${index + 1}.js`).then(
-        (module) => module.default,
-      ),
-    ),
-  );
-}
-
-function decodeWebp(chunks, label) {
-  const image = Buffer.from(chunks.join(""), "base64");
+export function validateWebp(image, label) {
   const declaredSize = image.length >= 8 ? image.readUInt32LE(4) + 8 : 0;
-
   if (
     image.length < 12 ||
     image.subarray(0, 4).toString("ascii") !== "RIFF" ||
@@ -51,18 +24,11 @@ function decodeWebp(chunks, label) {
   ) {
     throw new Error(`${label} artwork source is invalid`);
   }
-
-  return image;
 }
 
-async function materializeArtwork(source) {
-  const image = decodeWebp(await loadChunks(source), source.label);
-  const outputFile = resolve(outputDir, source.outputFile);
-  await writeFile(outputFile, image);
-  console.log(`Prepared ${source.label.toLowerCase()} artwork: ${image.length} bytes`);
-}
-
-await mkdir(outputDir, { recursive: true });
-for (const source of artworkSources) {
-  await materializeArtwork(source);
+// Keep assets:prepare as a compatibility command; source WebP files are now committed.
+for (const name of artwork) {
+  const image = await readFile(new URL(`../public/ui/${name}.webp`, import.meta.url));
+  validateWebp(image, name);
+  console.log(`Validated ${name} artwork: ${image.length} bytes`);
 }

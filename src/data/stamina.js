@@ -1,7 +1,7 @@
 import { normalizeCharacteristicPoints } from "./characteristics.js";
 
-export const BASE_STAMINA = 10;
-export const STAMINA_PER_ENDURANCE_POINT = 1;
+import { BASE_STAMINA, STAMINA_PER_ENDURANCE_POINT } from "./character/staminaConfig.js";
+export { BASE_STAMINA, STAMINA_PER_ENDURANCE_POINT } from "./character/staminaConfig.js";
 
 export function getMaxStamina(stats = {}) {
   const endurance = normalizeCharacteristicPoints(stats).endurance;

@@ -16,9 +16,7 @@ test("meadows use the approved meadow scene instead of the generic location map"
   assert.match(screen, /\["field", "meadows"\]/);
   assert.match(view, /meadowLocationArt/);
   assert.match(view, /location-map--meadow/);
-  assert.match(art, /data:image\/webp;base64/);
-  assert.match(art, /meadow-01\.js/);
-  assert.match(art, /meadow-06\.js/);
+  assert.match(art, /ui\/meadow-location\.webp/);
 });
 
 test("NPC and chest interactions remain available", () => {

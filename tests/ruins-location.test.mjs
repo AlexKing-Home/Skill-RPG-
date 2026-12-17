@@ -23,14 +23,11 @@ test("ruins node opens the dedicated approved location art", () => {
   assert.match(view, /<h1 id="ruins-location-title">Руины<\/h1>/);
 });
 
-test("ruins artwork uses the same committed chunk pattern as meadow and swamp", () => {
-  for (let index = 1; index <= 8; index += 1) {
-    assert.match(ruinsArtModule, new RegExp(`ruinsLocationChunks/ruins-0${index}\\.js`));
-  }
-  assert.match(ruinsArtModule, /data:image\/webp;base64/);
-  assert.match(materializer, /ruinsLocationChunks/);
-  assert.doesNotMatch(materializer, /src\/assets\/ruins-location\.webp/);
-  assert.doesNotMatch(materializer, /src\/data\/generated/);
+test("ruins artwork is a committed WebP file", async () => {
+  assert.match(ruinsArtModule, /ui\/ruins-location\.webp/);
+  const image = await readFile(new URL("../public/ui/ruins-location.webp", import.meta.url));
+  assert.equal(image.readUInt32LE(4) + 8, image.length);
+  assert.equal(image.subarray(8, 12).toString("ascii"), "WEBP");
 });
 
 test("materialized WebP validation rejects truncated RIFF files", () => {

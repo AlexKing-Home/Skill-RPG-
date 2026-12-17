@@ -1,21 +1,11 @@
 import { wildBoarArt } from "./wildBoarArt.js";
 
-export const WILD_BOAR_ENCOUNTER_CHANCE = 0.5;
-
-export const wildBoarEncounter = {
-  id: "wild-boar",
-  name: "Дикий кабан",
-  kind: "mob",
-  image: wildBoarArt,
-  attack: 18,
-  defense: 2,
-  maxHealth: 25,
-  currentHealth: 25,
-};
+import { WILD_BOAR_ENCOUNTER_CHANCE, wildBoarEncounter } from "./enemies/wildBoarConfig.js";
+export { WILD_BOAR_ENCOUNTER_CHANCE, wildBoarEncounter } from "./enemies/wildBoarConfig.js";
 
 export function resolveTravelEncounter(encounter) {
   if (!encounter || encounter.id === wildBoarEncounter.id) {
-    return { ...wildBoarEncounter, ...(encounter ?? {}) };
+    return { ...wildBoarEncounter, ...(encounter ?? {}), image: wildBoarArt };
   }
 
   return encounter;
