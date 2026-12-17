@@ -845,3 +845,29 @@
 .game-shell--rpg2 .battle-stamina__fill {
   background: linear-gradient(#ffeb9c, #e99e24 40%, #a35710);
 }
+
+/* Keep help and retreat on the same row, as in the approved battle screen. */
+.game-shell--rpg2 .battle-controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.game-shell--rpg2 .battle-controls > .battle-stamina,
+.game-shell--rpg2 .battle-controls > .battle-action,
+.game-shell--rpg2 .battle-controls > .battle-combo,
+.game-shell--rpg2 .battle-controls > .battle-pad {
+  grid-column: 1 / -1;
+}
+.game-shell--rpg2 .battle-controls > .battle-history {
+  min-width: 0;
+  align-self: stretch;
+  margin: 0;
+}
+.game-shell--rpg2 .battle-controls > .battle-flee {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+.game-shell--rpg2 .battle-controls:not(:has(> .battle-flee)) > .battle-history,
+.game-shell--rpg2 .battle-controls > .battle-history[open] {
+  grid-column: 1 / -1;
+}
