@@ -6,70 +6,77 @@ const ruinsPoints = [
   {
     id: "ruins-sealed-gate",
     name: "Запечатанные врата",
-    x: 23.34,
-    y: 23.95,
+    x: 21.7,
+    y: 17,
     description:
       "Внутри разрушенной арки сохранился каменный диск с древним узором. Механизм давно молчит, но печать выглядит нетронутой.",
   },
   {
     id: "ruins-guardian-statue",
     name: "Статуя хранителя",
-    x: 83.71,
-    y: 21.88,
+    x: 84,
+    y: 26,
     description:
       "Каменный хранитель возвышается над площадкой. У подножия статуи всё ещё горят редкие огни.",
   },
   {
     id: "ruins-broken-column",
     name: "Разбитая колонна",
-    x: 13.36,
-    y: 39.4,
+    x: 84,
+    y: 44,
     description:
       "Одинокая колонна пережила обрушение стен. На её основании сохранились почти стёртые знаки.",
   },
   {
     id: "ruins-crypt-collapse",
     name: "Провал в крипту",
-    x: 67.81,
-    y: 41.78,
+    x: 50.8,
+    y: 57.7,
     description:
       "Под обвалившейся кладкой видна глубокая полость. Из провала тянет холодным воздухом.",
   },
   {
     id: "ruins-ancient-circle",
     name: "Древний круг",
-    x: 31.87,
-    y: 56.27,
+    x: 52,
+    y: 36,
     description:
       "Круглая площадка покрыта резьбой. Часть символов всё ещё различима между трещинами и мхом.",
   },
   {
     id: "ruins-shadow-passage",
     name: "Тёмный проход",
-    x: 75.35,
-    y: 68.53,
+    x: 58,
+    y: 14,
     description:
       "За полуразрушенной аркой вниз уходит лестница. Пока неизвестно, куда ведёт этот проход.",
   },
   {
     id: "ruins-fallen-statue",
     name: "Павшая статуя",
-    x: 12.26,
-    y: 81.45,
+    x: 18.3,
+    y: 77,
     description:
       "Огромная каменная фигура расколота и почти скрыта растительностью. На доспехах заметен старый герб.",
   },
   {
     id: "ruins-stone-pedestal",
     name: "Каменный пьедестал",
-    x: 50.05,
-    y: 84.28,
+    x: 18.4,
+    y: 43,
     description:
       "На верхней плите пьедестала вырезан круглый знак. Возможно, здесь когда-то находился важный предмет.",
   },
+  {
+    id: "ruins-chest",
+    name: "Старинный сундук",
+    x: 80.5,
+    y: 79.5,
+    description: "Старый сундук среди камней. В этой точке можно только осмотреть окрестности.",
+  },
 ];
 
-const RUINS_ASPECT_RATIO = 750 / 600;
+const RUINS_ASPECT_RATIO = 5 / 4;
 const MAP_TAP_RADIUS = 12.5;
 
 export default function RuinsLocationView() {
@@ -129,7 +136,7 @@ export default function RuinsLocationView() {
       <div className="map-frame map-frame--reference">
         <div
           className="location-map location-map--interactive location-map--ruins"
-          aria-label="Руины. Все восемь синих точек доступны для взаимодействия."
+          aria-label="Руины. Все девять золотых точек доступны для взаимодействия."
           onClick={handleMapTap}
         >
           <img
@@ -171,7 +178,7 @@ export default function RuinsLocationView() {
           </>
         ) : (
           <p className="interaction-panel__hint">
-            Нажмите на любую синюю точку в Руинах, чтобы выбрать взаимодействие.
+            Нажмите на любую золотую точку в Руинах, чтобы выбрать взаимодействие.
           </p>
         )}
 

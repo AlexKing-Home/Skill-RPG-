@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { worldMapArt } from "../data/assets.js";
 import { floorOneMapArt } from "../data/floorOneMapArt.js";
 import { rollTravelEncounter } from "../data/travelEncounters.js";
 import {
@@ -285,6 +286,12 @@ export default function WorldMapView({ location, onTravel, onEncounter, onRest }
           )}
         </div>
       </div>
+
+      <details className="world-overview">
+        <summary>Карта мира</summary>
+        <p>Обзор мира. Для путешествия выберите локацию на карте первого этажа.</p>
+        <img src={worldMapArt} alt="Обзорная карта мира" loading="lazy" />
+      </details>
 
       <div className="travel-panel" aria-live="polite">
         {!isMapReady ? (

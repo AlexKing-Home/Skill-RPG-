@@ -11,14 +11,6 @@ const view = await read("../src/components/DungeonLocationView.jsx");
 const styles = await read("../src/styles/location-scenes.css");
 const art = await read("../src/data/dungeonLocationArt.js");
 
-const chunkPaths = Array.from(
-  { length: 6 },
-  (_, index) =>
-    `../src/data/dungeonLocationChunks/dungeon-${String(index + 1).padStart(2, "0")}.js`,
-);
-
-const chunkSources = await Promise.all(chunkPaths.map(read));
-
 test("dungeon node opens the dedicated dungeon artwork", () => {
   assert.match(screen, /DungeonLocationView/);
   assert.match(screen, /location\.nodeId === "dungeon"/);
@@ -27,24 +19,13 @@ test("dungeon node opens the dedicated dungeon artwork", () => {
   assert.match(view, /<h1 id="dungeon-location-title">Подземелье<\/h1>/);
 });
 
-test("dungeon artwork is embedded as a complete WebP data URI", () => {
-  assert.match(art, /data:image\/webp;base64/);
-
-  const base64 = chunkSources
-    .map((source) => {
-      const match = source.match(/export default "([A-Za-z0-9+/=]+)";/);
-      assert.ok(match, "each dungeon art chunk must export base64 text");
-      return match[1];
-    })
-    .join("");
-
-  const image = Buffer.from(base64, "base64");
-  assert.ok(image.length > 12);
+test("dungeon artwork is a valid static WebP", async () => {
+  assert.match(art, /ui\/refresh\/dungeon\.webp/);
+  const image = await readFile(new URL("../public/ui/refresh/dungeon.webp", import.meta.url));
   assert.equal(image.subarray(0, 4).toString("ascii"), "RIFF");
   assert.equal(image.subarray(8, 12).toString("ascii"), "WEBP");
   assert.equal(image.readUInt32LE(4) + 8, image.length);
 });
-
 test("dungeon art stays visible above generic map layers", () => {
   assert.match(styles, /\.location-map--dungeon::before/);
   assert.match(styles, /\.location-map--dungeon::after/);
@@ -54,7 +35,7 @@ test("dungeon art stays visible above generic map layers", () => {
   assert.match(styles, /isolation: isolate/);
 });
 
-test("all eight painted dungeon markers are clickable", () => {
+test("all existing and additional painted dungeon markers are clickable", () => {
   const pointIds = [
     "dungeon-sealed-gate",
     "dungeon-silent-guardian",
@@ -66,6 +47,7 @@ test("all eight painted dungeon markers are clickable", () => {
     "dungeon-rune-circle",
   ];
 
+  pointIds.push("dungeon-chest");
   for (const pointId of pointIds) assert.match(view, new RegExp(pointId));
   assert.match(view, /className={`dungeon-hotspot/);
   assert.match(view, /onClick={handleMapTap}/);
@@ -75,13 +57,14 @@ test("all eight painted dungeon markers are clickable", () => {
   assert.match(styles, /clamp\(64px, 15%, 104px\)/);
 });
 
-test("dungeon hotspot centers match the painted blue markers", () => {
-  assert.match(view, /x: 45\.17,\s*y: 15\.36/);
-  assert.match(view, /x: 15\.17,\s*y: 24\.13/);
-  assert.match(view, /x: 75\.19,\s*y: 22\.37/);
-  assert.match(view, /x: 16\.31,\s*y: 50\.72/);
-  assert.match(view, /x: 78\.84,\s*y: 53\.68/);
-  assert.match(view, /x: 74\.78,\s*y: 68\.16/);
-  assert.match(view, /x: 15\.22,\s*y: 77\.52/);
-  assert.match(view, /x: 35\.52,\s*y: 82\.98/);
+test("dungeon hotspot centers match the golden markers", () => {
+  assert.match(view, /x: 57,\s*y: 15/);
+  assert.match(view, /x: 84,\s*y: 20/);
+  assert.match(view, /x: 19,\s*y: 16/);
+  assert.match(view, /x: 83,\s*y: 44.5/);
+  assert.match(view, /x: 50.5,\s*y: 56.5/);
+  assert.match(view, /x: 16.4,\s*y: 76.3/);
+  assert.match(view, /x: 17,\s*y: 43/);
+  assert.match(view, /x: 50.5,\s*y: 35.5/);
+  assert.match(view, /x: 79,\s*y: 78.7/);
 });

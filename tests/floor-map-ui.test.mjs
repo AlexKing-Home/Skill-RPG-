@@ -69,3 +69,12 @@ test("real floor map is explicitly decoded and revealed on the first mount", () 
   assert.match(cssSource, /\.map-art-image\.is-ready/);
   assert.match(cssSource, /\.floor-map-loading/);
 });
+
+test("world overview shows the approved static art without adding travel nodes", async () => {
+  assert.match(mapSource, /<summary>Карта мира<\/summary>/);
+  assert.match(mapSource, /src=\{worldMapArt\}/);
+  const image = await readFile(new URL("../public/ui/refresh/world.webp", import.meta.url));
+  assert.equal(image.subarray(0, 4).toString("ascii"), "RIFF");
+  assert.equal(image.subarray(8, 12).toString("ascii"), "WEBP");
+  assert.equal(image.readUInt32LE(4) + 8, image.length);
+});
