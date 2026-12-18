@@ -23,6 +23,7 @@ export default function GameTabs({ activeTab, onChange, locked = false }) {
             type="button"
             className={`game-tab ${activeTab === tab.id ? "is-active" : ""}`}
             onClick={() => onChange(tab.id)}
+            aria-label={tab.label}
             aria-pressed={activeTab === tab.id}
             aria-disabled={disabled}
             disabled={disabled}
