@@ -18,6 +18,5 @@ export const femaleAssassin = asset("/ui/refresh/female-assassin.webp");
 export const femaleArcher = asset("/skins/female-archer.avif");
 
 export const locationMapArt = asset("/ui/location-map-reference-v2.webp");
-export const swampLocationArt = asset("/ui/refresh/swamp.webp");
 export const uiCrest = asset("/ui/crest.webp");
 export const creationCrest = uiCrest;

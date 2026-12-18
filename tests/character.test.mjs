@@ -206,34 +206,12 @@ test("experience bar uses progress inside the active level range", () => {
   assert.equal(getExperienceProgress(600).percent, 50);
 });
 
-test("navigation remains driven by the approved reference crops", () => {
-  const css = readFileSync(new URL("../src/styles/navigation.css", import.meta.url), "utf8");
-  const navigationAssets = [
-    "tabs-map.webp",
-    "tabs-location.webp",
-    "tabs-character.webp",
-    "bottom-main-map.webp",
-    "bottom-character.webp",
-  ];
-
-  for (const asset of navigationAssets) {
-    assert.match(css, new RegExp(asset.replace(".", "\\.")), `${asset} is no longer referenced`);
-    assert.equal(
-      existsSync(new URL(`../public/ui/navigation/${asset}`, import.meta.url)),
-      true,
-      `${asset} is missing`,
-    );
+test("all current and legacy character artwork resolves to existing local files", () => {
+  for (const skin of skins) {
+    const path = new URL(skin.image, "https://game.local").pathname;
+    assert.equal(existsSync(new URL(`../public${path}`, import.meta.url)), true, skin.id);
   }
-
-  assert.match(css, /\.game-tabs--map\s*\{[^}]*background-image:\s*var\(--nav-tabs-map\)/s);
-  assert.match(
-    css,
-    /\.bottom-nav--main\s*\{[^}]*background-image:\s*var\(--nav-bottom-main-map\)/s,
-  );
-  assert.match(
-    css,
-    /\.bottom-nav--character\s*\{[^}]*background-image:\s*var\(--nav-bottom-character\)/s,
-  );
-  assert.match(css, /\.game-tab > span[\s\S]*visibility:\s*hidden/);
-  assert.match(css, /\.bottom-nav--main \.bottom-nav__item > span[\s\S]*visibility:\s*hidden/);
+  const css = readFileSync(new URL("../src/styles/navigation.css", import.meta.url), "utf8");
+  assert.match(css, /reference-nav-frame\.webp/);
+  assert.doesNotMatch(css, /ui\/navigation\//);
 });

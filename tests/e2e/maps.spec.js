@@ -88,3 +88,63 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
   await page.getByRole("button", { name: "Осмотреть" }).click();
   await expect(page.locator(".interaction-panel__dialogue")).toContainText("решётка");
 });
+
+test("remaining approved locations load their own images and retain hotspots after cleanup", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.addInitScript(() => {
+    Math.random = () => 0.99;
+  });
+  const imageErrors = [];
+  page.on("response", (response) => {
+    if (response.status() >= 400 && /\.(?:webp|jpg|avif)(?:\?|$)/.test(response.url())) {
+      imageErrors.push(response.url());
+    }
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: /Создать персонажа/ }).click();
+  const skinImages = page.locator(".skin-card__image");
+  await expect(skinImages).toHaveCount(3);
+  await expect
+    .poll(() =>
+      skinImages.evaluateAll((images) =>
+        images.every((img) => img.complete && img.naturalWidth > 0),
+      ),
+    )
+    .toBe(true);
+  await page.getByRole("button", { name: /Женский/ }).click();
+  await expect
+    .poll(() =>
+      skinImages.evaluateAll((images) =>
+        images.every((img) => img.complete && img.naturalWidth > 0),
+      ),
+    )
+    .toBe(true);
+  await page.getByRole("button", { name: /Мужской/ }).click();
+  await page.getByLabel("Никнейм").fill("Cleanup Review");
+  await page.getByRole("button", { name: "Создать персонажа", exact: true }).click();
+  const tabs = page.getByRole("navigation", { name: "Разделы героя" });
+  for (const [name, imageClass, markerClass, file] of [
+    ["Луга", ".meadow-location__image", ".meadow-hotspot", "meadow.webp"],
+    ["Стартовый город", ".start-city-location__image", ".city-hotspot", "city.webp"],
+    ["Поселение", ".settlement-location__image", ".settlement-hotspot", "settlement.webp"],
+  ]) {
+    await tabs.getByRole("button", { name: "Карта", exact: true }).click();
+    const destination = page.getByRole("button", { name: `${name}, перейти` });
+    await destination.focus();
+    await page.keyboard.press("Enter");
+    await expect(
+      page.getByRole("button", { name: `${name}, текущее местоположение` }),
+    ).toBeDisabled({ timeout: 15_000 });
+    await tabs.getByRole("button", { name: "Локация" }).click();
+    const image = page.locator(imageClass);
+    await expect(image).toBeVisible();
+    await expect(image).toHaveAttribute("src", new RegExp(file.replace(".", "\\.")));
+    await expect
+      .poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0))
+      .toBe(true);
+    await expect.poll(() => page.locator(markerClass).count()).toBeGreaterThan(0);
+  }
+  expect(imageErrors).toEqual([]);
+});

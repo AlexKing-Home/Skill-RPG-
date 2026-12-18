@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { validateWebp } from "../scripts/validate-art.mjs";
 import { readFile } from "node:fs/promises";
 
 async function read(path) {
@@ -10,7 +11,6 @@ const screen = await read("../src/screens/CharacterScreen.jsx");
 const view = await read("../src/components/RuinsLocationView.jsx");
 const styles = await read("../src/styles/location-scenes.css");
 const ruinsArtModule = await read("../src/data/ruinsLocationArt.js");
-const materializer = await read("../scripts/materialize-art.mjs");
 
 test("ruins node opens the dedicated approved location art", () => {
   assert.match(screen, /RuinsLocationView/);
@@ -30,9 +30,10 @@ test("ruins artwork is a valid static WebP", async () => {
   assert.equal(image.subarray(8, 12).toString("ascii"), "WEBP");
   assert.equal(image.readUInt32LE(4) + 8, image.length);
 });
-test("materialized WebP validation rejects truncated RIFF files", () => {
-  assert.match(materializer, /image\.readUInt32LE\(4\) \+ 8/);
-  assert.match(materializer, /declaredSize !== image\.length/);
+test("static WebP validation rejects truncated RIFF files", async () => {
+  const image = await readFile(new URL("../public/ui/refresh/ruins.webp", import.meta.url));
+  assert.doesNotThrow(() => validateWebp(image));
+  assert.throws(() => validateWebp(image.subarray(0, image.length - 1)), /truncated WebP/);
 });
 
 test("ruins art stays visible and is not covered by generic map layers", () => {

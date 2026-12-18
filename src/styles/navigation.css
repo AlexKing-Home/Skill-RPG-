@@ -118,12 +118,7 @@
   grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
 }
 
-.bottom-nav--character {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-}
-
-.bottom-nav__item,
-.bottom-nav--character .bottom-nav__item {
+.bottom-nav__item {
   min-width: 0 !important;
   min-height: 102px !important;
   height: 102px !important;
@@ -176,9 +171,8 @@
   box-shadow: none !important;
 }
 
-/* Real object-shaped vector icons drawn to match the supplied reference; no generated imagery. */
-.bottom-nav__icon,
-.bottom-nav--character .bottom-nav__icon {
+/* Shared icon geometry; artwork comes from the current navigation atlas. */
+.bottom-nav__icon {
   display: block !important;
   width: 48px !important;
   height: 48px !important;
@@ -192,41 +186,6 @@
   background-position: center !important;
   background-size: contain !important;
   filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.1)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65)) !important;
-}
-
-/* MAIN: castle */
-.bottom-nav--main .bottom-nav__item:nth-child(1) .bottom-nav__icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23bda16c' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M10 52h44M14 52V28h10v24M40 52V28h10v24M24 52V20h16v32M12 28l5-7 5 7M42 28l5-7 5 7M25 20l7-9 7 9'/%3E%3Cpath d='M29 52V40h6v12M18 35h3M43 35h3M29 28h6'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-/* MAIN: crossed swords */
-.bottom-nav--main .bottom-nav__item:nth-child(2) .bottom-nav__icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23bda16c' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 11l30 34M49 11L19 45M11 50l8-5 4 4-6 7zM53 50l-8-5-4 4 6 7z'/%3E%3Cpath d='M13 13l7 2-5 5M51 13l-7 2 5 5'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-/* MAIN: compass */
-.bottom-nav--main .bottom-nav__item:nth-child(3) .bottom-nav__icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c2a66d' stroke-width='2.5'%3E%3Ccircle cx='32' cy='32' r='18'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M32 5v16M32 43v16M5 32h16M43 32h16M32 13l5 14 14 5-14 5-5 14-5-14-14-5 14-5z'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-/* MAIN: backpack */
-.bottom-nav--main .bottom-nav__item:nth-child(4) .bottom-nav__icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23bda16c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 22c0-8 24-8 24 0v32H20zM25 17v-5h14v5M20 30h24M25 36h14v10H25zM16 28v18M48 28v18'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-/* MAIN: helmet */
-.bottom-nav--main .bottom-nav__item:nth-child(5) .bottom-nav__icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23bda16c' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M14 30C14 16 22 8 32 8s18 8 18 22v20l-11-7-7 13-7-13-11 7z'/%3E%3Cpath d='M14 30h36M32 8v48M19 31l13 8 13-8'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-
-/* CHARACTER BAR: map, location, home crest, helmet */
-.bottom-nav--character .bottom-nav__item:nth-child(1) .bottom-nav__icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23bda16c' stroke-width='2.8' stroke-linejoin='round'%3E%3Cpath d='M8 14l15-5 18 6 15-5v40l-15 5-18-6-15 5zM23 9v40M41 15v40'/%3E%3Cpath d='M12 19l9 9M27 18l10 12M44 20l8 8M11 39l9 8M27 35l10 10M45 39l7 7'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-.bottom-nav--character .bottom-nav__item:nth-child(2) .bottom-nav__icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23bda16c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 57S15 41 15 25a17 17 0 1 1 34 0c0 16-17 32-17 32z'/%3E%3Ccircle cx='32' cy='25' r='6'/%3E%3Cellipse cx='32' cy='57' rx='18' ry='4'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-.bottom-nav--character .bottom-nav__item:nth-child(3) .bottom-nav__icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23bda16c' stroke-width='2.8' stroke-linejoin='round'%3E%3Cpath d='M32 6l20 8v16c0 13-8 22-20 29C20 52 12 43 12 30V14z'/%3E%3Cpath d='M21 26l11-9 11 9v17H21zM27 43V31h10v12'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-.bottom-nav--character .bottom-nav__item:nth-child(4) .bottom-nav__icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23bda16c' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M14 30C14 16 22 8 32 8s18 8 18 22v20l-11-7-7 13-7-13-11 7z'/%3E%3Cpath d='M14 30h36M32 8v48M19 31l13 8 13-8'/%3E%3C/g%3E%3C/svg%3E") !important;
 }
 
 .bottom-nav__item.is-active {
@@ -277,35 +236,22 @@
     letter-spacing: 0.03em !important;
   }
 
-  .bottom-nav__item,
-  .bottom-nav--character .bottom-nav__item {
+  .bottom-nav__item {
     min-height: 88px !important;
     height: 88px !important;
     padding-top: 7px !important;
     font-size: 9.5px !important;
   }
 
-  .bottom-nav__icon,
-  .bottom-nav--character .bottom-nav__icon {
+  .bottom-nav__icon {
     width: 40px !important;
     height: 40px !important;
     min-width: 40px !important;
     flex-basis: 40px !important;
   }
 }
-
-/* Source section: src/navigation-reference-v9.css */
-/* Exact navigation skin sampled directly from the user's approved reference images.
-   No generated artwork is used: the visible rows are cropped from the supplied references,
-   while transparent React buttons remain on top for interaction. */
-
-:root {
-  --nav-tabs-map: url("/ui/navigation/tabs-map.webp?v=11");
-  --nav-tabs-location: url("/ui/navigation/tabs-location.webp?v=11");
-  --nav-tabs-character: url("/ui/navigation/tabs-character.webp?v=11");
-  --nav-bottom-main-map: url("/ui/navigation/bottom-main-map.webp?v=11");
-  --nav-bottom-character: url("/ui/navigation/bottom-character.webp?v=11");
-}
+/* Shared navigation geometry retained where the current four-column and
+   five-button layouts still depend on the cascade. */
 
 .game-tabs {
   position: relative !important;
@@ -328,18 +274,6 @@
   background-position: center !important;
   background-size: 100% 100% !important;
   box-shadow: none !important;
-}
-
-.game-tabs--map {
-  background-image: var(--nav-tabs-map) !important;
-}
-
-.game-tabs--location {
-  background-image: var(--nav-tabs-location) !important;
-}
-
-.game-tabs--character {
-  background-image: var(--nav-tabs-character) !important;
 }
 
 .game-tabs::before,
@@ -393,7 +327,7 @@
   outline-offset: -4px !important;
 }
 
-/* Main five-button bar: exact reference artwork, transparent hit targets. */
+/* Base five-button bar geometry; live labels and atlas styles follow below. */
 .bottom-nav--main {
   position: relative !important;
   box-sizing: border-box !important;
@@ -411,7 +345,6 @@
   border: 0 !important;
   border-radius: 0 !important;
   background-color: #02070b !important;
-  background-image: var(--nav-bottom-main-map) !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: 100% 100% !important;
@@ -467,80 +400,6 @@
   outline-offset: -5px !important;
 }
 
-/* Four-button character bar: exact reference artwork, transparent hit targets. */
-.bottom-nav--character {
-  position: relative !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  aspect-ratio: 921 / 160 !important;
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background-color: #02070b !important;
-  background-image: var(--nav-bottom-character) !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: 100% 100% !important;
-  box-shadow: none !important;
-}
-
-.bottom-nav--character .bottom-nav__item,
-.bottom-nav--character .bottom-nav__item.is-active {
-  appearance: none !important;
-  -webkit-appearance: none !important;
-  position: relative !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  gap: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: transparent !important;
-  box-shadow: none !important;
-  font-size: 0 !important;
-  line-height: 0 !important;
-  text-shadow: none !important;
-}
-
-.bottom-nav--character .bottom-nav__item::before,
-.bottom-nav--character .bottom-nav__item::after,
-.bottom-nav--character .bottom-nav__item.is-active::before,
-.bottom-nav--character .bottom-nav__item.is-active::after {
-  content: none !important;
-  display: none !important;
-}
-
-.bottom-nav--character .bottom-nav__item > span,
-.bottom-nav--character .bottom-nav__icon {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  width: 0 !important;
-  height: 0 !important;
-  flex: 0 0 0 !important;
-  margin: 0 !important;
-  font-size: 0 !important;
-  background: none !important;
-}
-
-.bottom-nav--character .bottom-nav__item:focus-visible {
-  outline: 2px solid rgba(83, 196, 255, 0.9) !important;
-  outline-offset: -5px !important;
-}
-
 @media (max-width: 600px) {
   .game-tabs {
     aspect-ratio: 921 / 105 !important;
@@ -548,10 +407,6 @@
 
   .bottom-nav--main {
     aspect-ratio: 921 / 155 !important;
-  }
-
-  .bottom-nav--character {
-    aspect-ratio: 921 / 160 !important;
   }
 }
 
@@ -702,111 +557,6 @@
   opacity: 0.55 !important;
 }
 
-/* Character mode uses real React labels instead of the old reference crop. */
-.bottom-nav--character {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  aspect-ratio: 921 / 160 !important;
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  border-top: 1px solid #76522c !important;
-  border-bottom: 1px solid #76522c !important;
-  border-radius: 0 !important;
-  background: linear-gradient(180deg, #061018 0%, #02070b 100%) !important;
-  background-image: none !important;
-  box-shadow: inset 0 1px rgba(232, 189, 112, 0.06) !important;
-}
-
-.bottom-nav--character .bottom-nav__item,
-.bottom-nav--character .bottom-nav__item.is-active {
-  appearance: none !important;
-  -webkit-appearance: none !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 8px 3px 7px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 5px !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  border-right: 1px solid rgba(102, 70, 37, 0.72) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: #aa9b82 !important;
-  box-shadow: none !important;
-  font-family: Georgia, "Times New Roman", serif !important;
-  font-size: clamp(0.52rem, 1.75vw, 0.82rem) !important;
-  line-height: 1.05 !important;
-  letter-spacing: 0.02em !important;
-  text-transform: uppercase !important;
-  text-shadow: 0 1px 2px #000 !important;
-}
-
-.bottom-nav--character .bottom-nav__item:last-child {
-  border-right: 0 !important;
-}
-
-.bottom-nav--character .bottom-nav__item > span,
-.bottom-nav--character .bottom-nav__icon {
-  width: auto !important;
-  height: auto !important;
-  flex: none !important;
-  margin: 0 !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  color: inherit !important;
-  background: none !important;
-}
-
-.bottom-nav--character .bottom-nav__icon {
-  display: block !important;
-  font-size: clamp(1.2rem, 4.2vw, 2rem) !important;
-  line-height: 1 !important;
-  color: #c5aa78 !important;
-}
-
-.bottom-nav--character .bottom-nav__item > span:last-child {
-  display: block !important;
-  max-width: 100% !important;
-  overflow: hidden !important;
-  text-overflow: clip !important;
-  white-space: nowrap !important;
-  font-size: inherit !important;
-  line-height: inherit !important;
-}
-
-.bottom-nav--character .bottom-nav__item.is-active {
-  color: #e7d3ad !important;
-  background:
-    radial-gradient(circle at 50% 60%, rgba(28, 118, 172, 0.28), transparent 62%),
-    linear-gradient(180deg, rgba(8, 24, 36, 0.94), rgba(3, 11, 17, 0.98)) !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(75, 168, 224, 0.24),
-    inset 0 -3px #2eaff4 !important;
-}
-
-.bottom-nav--character .bottom-nav__item.is-active .bottom-nav__icon {
-  color: #54c4ff !important;
-  text-shadow: 0 0 12px rgba(67, 188, 251, 0.58) !important;
-}
-
-.bottom-nav--character .bottom-nav__item:focus-visible {
-  outline: 2px solid rgba(83, 196, 255, 0.9) !important;
-  outline-offset: -5px !important;
-}
-
 @media (max-width: 600px) {
   .game-tabs,
   .game-tabs--map,
@@ -820,21 +570,6 @@
   .game-tab.is-active {
     padding-inline: 3px !important;
     font-size: clamp(11px, 2.75vw, 17px) !important;
-  }
-
-  .bottom-nav--character {
-    aspect-ratio: 921 / 160 !important;
-  }
-
-  .bottom-nav--character .bottom-nav__item,
-  .bottom-nav--character .bottom-nav__item.is-active {
-    gap: 3px !important;
-    padding-inline: 1px !important;
-    font-size: clamp(0.44rem, 1.6vw, 0.65rem) !important;
-  }
-
-  .bottom-nav--character .bottom-nav__icon {
-    font-size: clamp(1rem, 4.6vw, 1.55rem) !important;
   }
 }
 

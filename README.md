@@ -35,7 +35,7 @@ npm run check
 - `src/screens/` — full application screens.
 - `src/components/` — reusable game and interface views.
 - `src/game/` — single game-session state, domain transitions, and the React session controller. See `docs/game-architecture.md`.
-- `src/data/` — game configuration, progression data, navigation data, skill data, and embedded artwork sources.
+- `src/data/` — game configuration, progression data, navigation data, skill data, and local artwork paths.
 - `src/utils/` — persistence and other shared utilities.
 - `src/styles/` — consolidated domain styles for theme, foundation, compatibility, navigation, world, character, and dedicated location scenes.
 - `src/game-interface.css` and `src/battle.css` — focused styles loaded with the game screen and battle view.
@@ -46,15 +46,22 @@ See `docs/css-architecture.md` before moving or adding styles. Save recovery and
 
 ## Artwork preparation
 
-Some artwork is stored in source chunks and materialized into `public/ui` before development, tests, and production builds.
+Approved artwork is checked in as static files under `public/ui/refresh/`.
+The floor map, creation crest, and generic location fallback have explicit paths
+in `public/ui/`; legacy archer saves retain two portraits in `public/skins/`.
 
 ```bash
 npm run assets:prepare
 ```
 
-The preparation step is implemented by `scripts/materialize-art.mjs` and currently generates the first-floor map, swamp artwork, and ruins artwork.
+This command validates the registered artwork (including dynamically selected
+atlases, category icons and portraits), rejects missing or corrupt images and
+byte-identical duplicates, and does not generate or overwrite artwork.
+When adding a new asset, register it in `scripts/validate-art.mjs`.
 
-The start-city view uses `src/data/startCityApprovedWebp/` as its single active embedded artwork source. Obsolete duplicate start-city chunk sets are not kept in the repository.
+The Test 9 checkpoint contains the retired artwork and implementation:
+`backup/rpg-2-test9-before-cleanup` (`2c097ce4f503c29ee5075817339a625a3c77df89`).
+See `docs/artwork-cleanup.md` for what was preserved and why.
 
 ## Repository hygiene
 

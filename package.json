@@ -7,7 +7,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "assets:prepare": "node scripts/materialize-art.mjs",
+    "assets:prepare": "node scripts/validate-art.mjs",
     "dev": "npm run assets:prepare && vite",
     "build": "npm run assets:prepare && vite build",
     "preview": "vite preview --host 0.0.0.0",

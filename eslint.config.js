@@ -2,14 +2,7 @@ import globals from "globals";
 
 export default [
   {
-    ignores: [
-      "dist/**",
-      "node_modules/**",
-      "public/**",
-      "src/assets/**",
-      "src/data/**/*Chunks*/**",
-      "src/data/startCityApprovedWebp/**",
-    ],
+    ignores: ["dist/**", "node_modules/**", "public/**"],
   },
   {
     files: ["**/*.{js,mjs,jsx}"],
