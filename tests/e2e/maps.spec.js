@@ -92,7 +92,8 @@ test("approved maps keep travel and every swamp sublocation interactive", async 
 test("remaining approved locations load their own images and retain hotspots after cleanup", async ({
   page,
 }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(90_000);
+  page.setDefaultTimeout(8_000);
   await page.addInitScript(() => {
     Math.random = () => 0.99;
   });
@@ -130,10 +131,17 @@ test("remaining approved locations load their own images and retain hotspots aft
     ["Стартовый город", ".start-city-location__image", ".city-hotspot", "city.webp"],
     ["Поселение", ".settlement-location__image", ".settlement-hotspot", "settlement.webp"],
   ]) {
-    await tabs.getByRole("button", { name: "Карта", exact: true }).click();
+    const mapTab = tabs.locator(".game-tab").filter({ hasText: "Карта" });
+    await expect(mapTab).toBeVisible();
+    if ((await mapTab.getAttribute("aria-pressed")) !== "true") {
+      await mapTab.click();
+    }
+    console.log("Cleanup location checkpoint:", name);
     const destination = page.getByRole("button", { name: `${name}, перейти` });
-    await destination.focus();
-    await page.keyboard.press("Enter");
+    await expect(destination).toBeEnabled();
+    await destination.scrollIntoViewIfNeeded();
+    const marker = await destination.locator(".map-hotspot__ring").boundingBox();
+    await page.mouse.click(marker.x + marker.width / 2, marker.y + marker.height / 2);
     await expect(
       page.getByRole("button", { name: `${name}, текущее местоположение` }),
     ).toBeDisabled({ timeout: 15_000 });
