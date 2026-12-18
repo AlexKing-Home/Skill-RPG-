@@ -148,3 +148,40 @@ test("creation controls validate the nickname and adapt to compact phone widths"
     /portrait-female-katana/,
   );
 });
+
+test("approved artwork and each action remain within the reference-proportion viewport", async ({
+  page,
+}) => {
+  await mkdir(screenshots, { recursive: true });
+  await page.setViewportSize({ width: 412, height: 655 });
+  await openCreation(page);
+  await page.getByRole("button", { name: "Женский" }).click();
+  await page.getByRole("button", { name: "Выбрать класс Мечница" }).click();
+  await expect(page.locator(".creation-choice__frame")).toHaveCount(5);
+  await expect
+    .poll(() =>
+      page
+        .locator(".creation-reference img")
+        .evaluateAll((images) => images.every((img) => img.complete && img.naturalWidth > 0)),
+    )
+    .toBe(true);
+  for (const selector of [
+    ".creation-reference__submit",
+    ".creation-reference__back",
+    ".creation-detail",
+    ".creation-reference__control-row",
+  ]) {
+    const boxes = await page.locator(selector).evaluateAll((els) =>
+      els.map((el) => {
+        const rect = el.getBoundingClientRect();
+        return [rect.left, rect.right, window.innerWidth];
+      }),
+    );
+    expect(boxes.every(([left, right, width]) => left >= 0 && right <= width + 1)).toBe(true);
+  }
+  await page.screenshot({
+    path: `${screenshots}/creation-reference-aspect.png`,
+    fullPage: true,
+    animations: "disabled",
+  });
+});

@@ -20,7 +20,9 @@ export default function CreationClassDetails({ skin }) {
     >
       <CreationArtSlice art={creationArt.sigil[skin.classId]} className="creation-detail__sigil" />
       <h3 className="creation-detail__name">{skin.name}</h3>
+      <CreationArtSlice art={creationArt.divider} className="creation-detail__divider" />
       <p className="creation-detail__description">{info.description}</p>
+      <CreationArtSlice art={creationArt.divider} className="creation-detail__divider" />
       <h4 className="creation-detail__heading">Особенности</h4>
       <ul className="creation-detail__stats">
         {info.stats.map(({ key, label, value }) => (
@@ -36,6 +38,7 @@ export default function CreationClassDetails({ skin }) {
           </li>
         ))}
       </ul>
+      <CreationArtSlice art={creationArt.divider} className="creation-detail__divider" />
       <h4 className="creation-detail__heading">Стартовое снаряжение</h4>
       <div className="creation-detail__equipment">
         {info.previewItems.map((item) => (
@@ -61,6 +64,7 @@ export default function CreationClassDetails({ skin }) {
         Кожаная одежда, {info.previewItems.find((item) => item.category === "consumable").quantity}{" "}
         зелья, {info.coins} монет.
       </p>
+      <CreationArtSlice art={creationArt.frames.detail} className="creation-detail__frame" />
     </aside>
   );
 }

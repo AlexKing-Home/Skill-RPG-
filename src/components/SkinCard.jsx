@@ -4,6 +4,14 @@ import { creationArt, getCreationPortrait } from "../data/creationReferenceArt.j
 const weaponLabels = { katana: "Катана", rapier: "Рапира" };
 
 export default function SkinCard({ skin, selected, onSelect }) {
+  const lower = Boolean(weaponLabels[skin.classId]);
+  const frame = lower
+    ? selected
+      ? "lowerSelected"
+      : "lower"
+    : selected
+      ? "upperSelected"
+      : "upper";
   return (
     <button
       type="button"
@@ -36,6 +44,7 @@ export default function SkinCard({ skin, selected, onSelect }) {
           <span className="creation-sr-only">{selected ? "✓ Выбрано" : "Выбрать"}</span>
         </span>
       </span>
+      <CreationArtSlice art={creationArt.frames[frame]} className="creation-choice__frame" />
     </button>
   );
 }

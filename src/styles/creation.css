@@ -79,14 +79,14 @@
   aspect-ratio: auto;
 }
 .creation-art-slice--cover > .creation-art-slice__window {
-  width: max(100cqw, calc(100cqh * var(--slice-ratio)));
+  width: min(max(100cqw, calc(100cqh * var(--slice-ratio))), 117cqw);
   height: auto;
   aspect-ratio: var(--slice-ratio);
   left: 50%;
-  top: 50%;
+  top: auto;
   right: auto;
-  bottom: auto;
-  transform: translate(-50%, -50%);
+  bottom: 0;
+  transform: translateX(-50%);
 }
 .creation-reference__header,
 .creation-reference__control-row {
@@ -121,11 +121,11 @@
   margin: 0 3.35cqw;
 }
 .creation-reference__control-row {
-  min-height: 36px;
+  min-height: 42px;
 }
 .creation-reference__control-row > .creation-art-slice {
   height: 100%;
-  min-height: 36px;
+  min-height: 42px;
 }
 .creation-reference__nickname {
   position: absolute;
@@ -155,7 +155,7 @@
   height: 73%;
 }
 .creation-reference__gender-row {
-  min-height: 38px;
+  min-height: 42px;
 }
 .creation-reference__gender--male {
   left: 21%;
@@ -176,7 +176,7 @@
 .creation-reference__section-heading {
   position: relative;
   width: 80%;
-  margin: 1.55cqw auto 1.9cqw;
+  margin: clamp(6px, 2.15cqw, 20px) auto clamp(6px, 2.2cqw, 21px);
 }
 .creation-reference__classes {
   flex: 0 0 auto;
@@ -194,7 +194,7 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   /* At the reference's aspect ratio the two rows preserve the original card
      proportions. For taller phones the artwork is cropped, never stretched. */
-  grid-auto-rows: clamp(42.8cqw, calc((100dvh - 77cqw) / 2), 60cqw);
+  grid-auto-rows: clamp(42.8cqw, calc((100dvh - 77cqw) / 2), 59cqw);
   gap: 1.5cqw 1.15cqw;
   min-width: 0;
 }
@@ -219,55 +219,69 @@
 .screen.screen--creation-reference .creation-reference .creation-choice:nth-child(n + 4) {
   grid-column: span 3;
 }
-.screen.screen--creation-reference .creation-reference .creation-choice::before {
-  position: absolute;
-  content: "";
-  inset: 0;
-  clip-path: var(--chamfer);
-  background: linear-gradient(
-    150deg,
-    #eed4a4 0%,
-    #755538 10%,
-    #bda070 42%,
-    #463b28 55%,
-    #efd2a0 92%,
-    #694724 100%
-  );
-}
+.screen.screen--creation-reference .creation-reference .creation-choice::before,
 .screen.screen--creation-reference .creation-reference .creation-choice::after {
-  position: absolute;
-  content: "";
-  inset: 2px;
-  clip-path: var(--chamfer);
-  background: #0a1114;
+  content: none !important;
+  display: none !important;
 }
 .screen.screen--creation-reference .creation-reference .creation-choice.skin-card--selected {
-  filter: drop-shadow(0 0 4px #ffb43daa) drop-shadow(0 0 2px #ff8b16);
+  filter: drop-shadow(0 0 3px #ffac4766);
   z-index: 2;
 }
-.screen.screen--creation-reference
-  .creation-reference
-  .creation-choice.skin-card--selected::before {
-  background: linear-gradient(
-    135deg,
-    #fff1c6,
-    #f6a23e 14%,
-    #ffdb86 37%,
-    #fff5ca 47%,
-    #e99b38 65%,
-    #fff0bd 92%,
-    #f6a33c
-  );
+/* Keep the actual ornate border, while masking the reference's interior.
+   Selection does not change the art or the size of a card. */
+.creation-choice__frame,
+.creation-detail__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  mask-image:
+    linear-gradient(#000 0 0), linear-gradient(#000 0 0), linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0);
+  mask-size:
+    100% 5.5%,
+    100% 4%,
+    4.5% 100%,
+    4.5% 100%;
+  mask-position: top, bottom, left, right;
+  mask-repeat: no-repeat;
+}
+.creation-choice.skin-card--selected .creation-choice__frame {
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  mask-size:
+    100% 7%,
+    100% 5.5%,
+    7.5% 100%,
+    7.5% 100%;
+}
+.creation-choice:nth-child(n + 4) .creation-choice__frame {
+  mask-size:
+    100% 4%,
+    100% 4%,
+    3.4% 100%,
+    3.4% 100%;
+}
+.creation-choice:nth-child(n + 4).skin-card--selected .creation-choice__frame {
+  mask-size:
+    100% 6%,
+    100% 5.5%,
+    5.3% 100%,
+    5.3% 100%;
 }
 .creation-choice__surface {
   z-index: 1;
   position: absolute;
-  inset: 3px;
+  inset: 2px;
   display: flex;
   flex-direction: column;
   isolation: isolate;
   overflow: hidden;
-  clip-path: var(--chamfer);
+  clip-path: none;
   background: radial-gradient(ellipse at 50% 48%, #14232b, #070d12 70%);
   text-shadow:
     0 1px 3px #000,
@@ -275,18 +289,19 @@
 }
 .creation-choice__portrait {
   position: absolute;
-  inset: 16.5% 0 5%;
+  inset: 21% 0 8%;
   width: 100%;
   height: auto;
+  background: radial-gradient(ellipse at 50% 78%, #15242b, #080f13 70%);
 }
 .creation-choice:nth-child(n + 4) .creation-choice__portrait {
-  inset: 15% 0 4.5%;
+  inset: 18% 0 8%;
 }
 .creation-choice__heading {
   position: absolute;
   z-index: 2;
   inset: 1% 1% auto;
-  height: 19%;
+  height: 21%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -298,6 +313,7 @@
   flex: 0 0 auto;
   width: clamp(15px, 3.9cqw, 43px);
   mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse, #000 50%, transparent 78%);
 }
 .creation-choice__name {
   font-family: Georgia, "Times New Roman", serif;
@@ -315,7 +331,7 @@
   grid-template-rows: auto auto;
   justify-content: center;
   align-content: center;
-  height: 18%;
+  height: 19%;
   top: 0;
   gap: 1px;
   padding: 0 3%;
@@ -347,7 +363,8 @@
   left: 4%;
   right: 4%;
   bottom: 2%;
-  height: 11%;
+  height: auto;
+  aspect-ratio: 4.55;
   display: block;
 }
 .creation-choice__footer .creation-art-slice {
@@ -356,7 +373,8 @@
 .creation-choice:nth-child(n + 4) .creation-choice__footer {
   left: 8%;
   right: 8%;
-  height: 10.5%;
+  height: auto;
+  aspect-ratio: 5.8;
 }
 .creation-detail {
   position: relative;
@@ -379,6 +397,7 @@
   width: clamp(26px, 5.6cqw, 62px);
   margin: 4px auto 4px;
   mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse, #000 50%, transparent 78%);
 }
 .creation-detail__name {
   font-size: clamp(12px, 2.35cqw, 25px);
@@ -399,8 +418,20 @@
   overflow-wrap: anywhere;
 }
 .creation-detail__description {
-  padding-top: 7px;
-  border-top: 1px solid #805b35;
+  padding-top: 2px;
+}
+.creation-detail__divider {
+  margin: 6px auto 2px;
+  width: 100%;
+  mix-blend-mode: screen;
+}
+.creation-detail__frame {
+  mask-size:
+    100% 3%,
+    100% 3.5%,
+    4% 100%,
+    4% 100%;
+  z-index: -1;
 }
 .creation-detail__heading {
   color: #eddaaa;
@@ -409,8 +440,8 @@
   font-weight: 500;
   text-transform: uppercase;
   margin: 7px 0;
-  padding-top: 8px;
-  border-top: 1px solid #8d673b;
+  padding-top: 2px;
+  border: 0;
   overflow-wrap: anywhere;
 }
 .creation-detail__stats {
@@ -482,13 +513,19 @@
 .creation-reference__actions {
   display: grid;
   gap: 1.65cqw;
-  margin: 2.7cqw 3.5cqw 0;
+  margin: auto 3.5cqw 0;
+  padding-top: 3cqw;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
 }
 .creation-reference__submit,
 .creation-reference__back {
   display: block !important;
   width: 100% !important;
-  min-height: 37px;
+  min-height: 44px;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden;
   padding: 0 !important;
   border: 0 !important;
   background: transparent !important;
@@ -496,7 +533,8 @@
 }
 .creation-reference__submit > .creation-art-slice,
 .creation-reference__back > .creation-art-slice {
-  min-height: 37px;
+  min-height: 44px;
+  max-width: 100%;
 }
 .creation-reference__bottom {
   margin-top: auto;

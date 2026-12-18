@@ -17,6 +17,7 @@ export const artworkPaths = [
   "ui/crest.webp",
   "ui/creation/female-reference.webp",
   "ui/creation/male-reference.webp",
+  "ui/creation/selected-reference.webp",
   "ui/floor-one-map.webp",
   "ui/location-map-reference-v2.webp",
   ...[

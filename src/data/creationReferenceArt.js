@@ -4,6 +4,7 @@ import { asset } from "./assets.js";
 // bounded visual components are displayed; gameplay content is rendered live.
 const female = { src: asset("/ui/creation/female-reference.webp"), width: 967, height: 1536 };
 const male = { src: asset("/ui/creation/male-reference.webp"), width: 995, height: 1581 };
+const selected = { src: asset("/ui/creation/selected-reference.webp"), width: 995, height: 1581 };
 const slice = (sheet, x, y, w, h) => ({ ...sheet, x, y, w, h });
 
 export const creationArt = {
@@ -18,6 +19,13 @@ export const creationArt = {
   back: slice(female, 34, 1424, 897, 82),
   bottom: slice(female, 0, 1509, 967, 27),
   divider: slice(female, 738, 560, 205, 15),
+  frames: {
+    upper: slice(female, 282, 428, 225, 434),
+    upperSelected: slice(female, 20, 424, 265, 442),
+    lower: slice(female, 31, 871, 335, 425),
+    lowerSelected: slice(selected, 22, 886, 353, 440),
+    detail: slice(female, 719, 434, 239, 669),
+  },
   footer: {
     normal: slice(female, 304, 805, 188, 41),
     selected: slice(female, 46, 803, 214, 42),
