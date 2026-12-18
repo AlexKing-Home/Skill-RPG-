@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import SkinCard from "../components/SkinCard.jsx";
 import CreationClassDetails from "../components/CreationClassDetails.jsx";
-import { creationCrest, fantasyBackground } from "../data/assets.js";
+import CreationArtSlice from "../components/CreationArtSlice.jsx";
+import { creationArt } from "../data/creationReferenceArt.js";
 import { createCharacter, getSkinsByGender } from "../data/skins.js";
 
 const suggestedNames = {
@@ -42,32 +43,22 @@ export default function CharacterCreationScreen({ onBack, onCreate }) {
 
   return (
     <main className="screen screen--creation screen--creation-reference">
-      <form
-        className="creation-reference"
-        style={{ "--creation-backdrop": `url("${fantasyBackground}")` }}
-        onSubmit={submit}
-      >
+      <form className="creation-reference" onSubmit={submit}>
         <header className="creation-reference__header">
+          <CreationArtSlice art={creationArt.header} />
+          <h1 className="creation-sr-only">Создание персонажа</h1>
           <button
             className="creation-reference__round-back"
             type="button"
             onClick={onBack}
             aria-label="Назад"
-          >
-            ←
-          </button>
-          <img
-            className="creation-reference__crest"
-            src={creationCrest}
-            alt=""
-            aria-hidden="true"
           />
-          <h1>Создание персонажа</h1>
         </header>
 
         <div className="creation-reference__controls">
           <div className="creation-reference__control-row">
-            <label className="creation-reference__field-label" htmlFor="nickname">
+            <CreationArtSlice art={creationArt.nickname} />
+            <label className="creation-sr-only" htmlFor="nickname">
               Никнейм
             </label>
             <input
@@ -89,41 +80,35 @@ export default function CharacterCreationScreen({ onBack, onCreate }) {
               onClick={chooseRandomName}
               aria-label="Случайное имя"
               title="Случайное имя"
-            >
-              ⚄
-            </button>
+            />
           </div>
           <div
             className="creation-reference__control-row creation-reference__gender-row"
             role="group"
             aria-label="Пол"
           >
-            <span className="creation-reference__field-label">Пол</span>
+            <CreationArtSlice art={creationArt.gender[gender]} />
             <button
               type="button"
-              className={`creation-reference__gender creation-reference__gender--male ${gender === "male" ? "is-active" : ""}`}
+              className="creation-reference__gender creation-reference__gender--male"
               onClick={() => chooseGender("male")}
               aria-pressed={gender === "male"}
-            >
-              <span aria-hidden="true">♂</span>
-              Мужской
-            </button>
+              aria-label="Мужской"
+            />
             <button
               type="button"
-              className={`creation-reference__gender creation-reference__gender--female ${gender === "female" ? "is-active" : ""}`}
+              className="creation-reference__gender creation-reference__gender--female"
               onClick={() => chooseGender("female")}
               aria-pressed={gender === "female"}
-            >
-              <span aria-hidden="true">♀</span>
-              Женский
-            </button>
+              aria-label="Женский"
+            />
           </div>
         </div>
 
         <section className="creation-reference__classes" aria-labelledby="creation-class-title">
           <h2 id="creation-class-title" className="creation-reference__section-heading">
-            <span aria-hidden="true">◆</span> Выберите класс / внешность{" "}
-            <span aria-hidden="true">◆</span>
+            <CreationArtSlice art={creationArt.heading} />
+            <span className="creation-sr-only">Выберите класс / внешность</span>
           </h2>
           <div className="creation-reference__class-layout">
             <div className="creation-reference__cards" role="group" aria-label="Классы персонажа">
@@ -150,12 +135,15 @@ export default function CharacterCreationScreen({ onBack, onCreate }) {
         ) : null}
         <div className="creation-reference__actions">
           <button type="submit" className="creation-reference__submit">
-            <span aria-hidden="true">✦</span> Создать персонажа
+            <CreationArtSlice art={creationArt.submit} />
+            <span className="creation-sr-only">Создать персонажа</span>
           </button>
           <button type="button" className="creation-reference__back" onClick={onBack}>
-            ← Назад
+            <CreationArtSlice art={creationArt.back} />
+            <span className="creation-sr-only">Назад</span>
           </button>
         </div>
+        <CreationArtSlice art={creationArt.bottom} className="creation-reference__bottom" />
       </form>
     </main>
   );

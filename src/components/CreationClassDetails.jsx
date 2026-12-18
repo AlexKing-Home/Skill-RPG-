@@ -1,4 +1,6 @@
 import ItemArt from "./ItemArt.jsx";
+import CreationArtSlice from "./CreationArtSlice.jsx";
+import { creationArt } from "../data/creationReferenceArt.js";
 import { getCreationClassInfo } from "../data/creationClassInfo.js";
 
 const statIcons = { attack: "⚔", defense: "⛨", health: "♥" };
@@ -16,9 +18,7 @@ export default function CreationClassDetails({ skin }) {
       aria-live="polite"
       data-class-id={skin.classId}
     >
-      <span className="creation-detail__sigil" aria-hidden="true">
-        <ItemArt item={info.weapon} />
-      </span>
+      <CreationArtSlice art={creationArt.sigil[skin.classId]} className="creation-detail__sigil" />
       <h3 className="creation-detail__name">{skin.name}</h3>
       <p className="creation-detail__description">{info.description}</p>
       <h4 className="creation-detail__heading">Особенности</h4>

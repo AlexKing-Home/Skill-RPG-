@@ -55,7 +55,12 @@ test("all ten approved selections retain the five-card layout and accurate live 
       await expect(page.locator(".skin-card[aria-pressed=true]")).toHaveCount(1);
       await expect(page.locator(".creation-detail")).toHaveAttribute("data-class-id", skin.classId);
       await expect(page.locator(".creation-detail__name")).toHaveText(skin.name);
-      await expect(card.locator("img")).toHaveAttribute("src", new RegExp(`${skin.id}\\.webp`));
+      await expect(card).toHaveAttribute("data-skin-id", skin.id);
+      await expect(card.locator(".skin-card__image")).toHaveAttribute(
+        "src",
+        new RegExp(`/creation/${gender}-reference\\.webp`),
+      );
+      await expect(card.locator(".skin-card__image")).toHaveAttribute("alt", skin.name);
       await expect
         .poll(() =>
           page

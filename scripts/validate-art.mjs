@@ -15,6 +15,8 @@ export const artworkPaths = [
   "skins/female-archer.avif",
   "skins/male-archer.jpg",
   "ui/crest.webp",
+  "ui/creation/female-reference.webp",
+  "ui/creation/male-reference.webp",
   "ui/floor-one-map.webp",
   "ui/location-map-reference-v2.webp",
   ...[

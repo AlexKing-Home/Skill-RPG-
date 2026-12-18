@@ -10,8 +10,8 @@ android {
         applicationId 'com.alexking.skillrpg'
         minSdk 24
         targetSdk 35
-        versionCode 12
-        versionName '2.0-test12'
+        versionCode 13
+        versionName '2.0-test13'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         manifestPlaceholders = [appLabel: 'Skill RPG']
     }
