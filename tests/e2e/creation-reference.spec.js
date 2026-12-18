@@ -104,11 +104,11 @@ test("creation controls validate the nickname and adapt to compact phone widths"
   await openCreation(page);
   await page.getByRole("button", { name: "Создать персонажа", exact: true }).click();
   await expect(page.getByRole("alert")).toContainText("Никнейм должен");
-  await page.getByRole("button", { name: "Случайный никнейм" }).click();
+  await page.getByRole("button", { name: "Случайное имя" }).click();
   const nickname = page.getByLabel("Никнейм");
   await expect(nickname).not.toHaveValue("");
   const first = await nickname.inputValue();
-  await page.getByRole("button", { name: "Случайный никнейм" }).click();
+  await page.getByRole("button", { name: "Случайное имя" }).click();
   await expect(nickname).not.toHaveValue(first);
   await expect(page.getByRole("alert")).toHaveCount(0);
   await page.getByRole("button", { name: "Женский" }).click();

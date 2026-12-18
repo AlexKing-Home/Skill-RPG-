@@ -87,8 +87,8 @@ export default function CharacterCreationScreen({ onBack, onCreate }) {
               className="creation-reference__dice"
               type="button"
               onClick={chooseRandomName}
-              aria-label="Случайный никнейм"
-              title="Случайный никнейм"
+              aria-label="Случайное имя"
+              title="Случайное имя"
             >
               ⚄
             </button>
