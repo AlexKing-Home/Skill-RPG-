@@ -23,7 +23,7 @@ test("reference overview and inventory preserve live equipment and navigation", 
   await expect(page.getByLabel("Данные сохранения")).not.toBeVisible();
   await page.screenshot({ path: `${screenshots}/01-welcome.png` });
   await page.getByRole("button", { name: /Создать персонажа/ }).click();
-  await expect(page.locator(".skin-card")).toHaveCount(3);
+  await expect(page.locator(".skin-card")).toHaveCount(5);
   await page.screenshot({ path: `${screenshots}/02-creation.png` });
   await page.getByLabel("Никнейм").fill("Грем");
   await page.getByRole("button", { name: "Создать персонажа", exact: true }).click();
