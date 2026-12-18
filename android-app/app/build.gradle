@@ -10,14 +10,27 @@ android {
         applicationId 'com.alexking.skillrpg'
         minSdk 24
         targetSdk 35
-        versionCode 1
-        versionName '0.1-main'
+        versionCode 13
+        versionName '2.0-test13'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        manifestPlaceholders = [appLabel: 'Skill RPG']
     }
 
     buildTypes {
         debug {
+            applicationIdSuffix '.visualtest'
+            manifestPlaceholders = [appLabel: 'Skill RPG 2.0 TEST']
             minifyEnabled false
+        }
+        // Separate, non-debuggable distribution channel. Older debug builds use
+        // unpredictable CI signing keys and cannot be updated with a release key.
+        preview {
+            initWith release
+            applicationIdSuffix '.preview'
+            manifestPlaceholders = [appLabel: 'Skill RPG 2.0 Preview']
+            debuggable false
+            minifyEnabled false
+            matchingFallbacks = ['release']
         }
     }
 

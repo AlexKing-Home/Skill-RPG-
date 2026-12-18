@@ -27,6 +27,22 @@ const STARTER_WEAPON_CONFIG = {
     attack: 7,
     critChancePercent: 2,
   },
+  katana: {
+    id: "starter-katana",
+    name: "Учебная катана",
+    typeLabel: "Катана",
+    weaponType: "katana",
+    attack: 8,
+    critChancePercent: 0,
+  },
+  rapier: {
+    id: "starter-rapier",
+    name: "Учебная рапира",
+    typeLabel: "Рапира",
+    weaponType: "rapier",
+    attack: 8,
+    critChancePercent: 0,
+  },
   archer: {
     id: "starter-bow",
     name: "Учебный лук",

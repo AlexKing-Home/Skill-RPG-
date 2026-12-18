@@ -34,8 +34,9 @@ test("approved map contains swamp as the real central location", () => {
 test("all map locations use large direct tappable hotspots", () => {
   assert.match(mapSource, /map-hotspot/);
   assert.match(mapSource, /node\.hitbox/);
-  assert.match(mapSource, /onPointerDown=\{\(event\) => handlePointerDown\(event, node\.id\)\}/);
-  assert.match(mapSource, /onPointerUp=\{\(event\) => handlePointerUp\(event, node\.id\)\}/);
+  assert.match(mapSource, /onPointerDown=\{handlePointerDown\}/);
+  assert.match(mapSource, /nodeAtPointer/);
+  assert.match(mapSource, /onPointerUp=\{handlePointerUp\}/);
   assert.match(mapSource, /handleKeyboardClick/);
   assert.match(mapSource, /TAP_MOVE_TOLERANCE/);
   assert.match(cssSource, /\.map-hotspot/);
@@ -68,4 +69,12 @@ test("real floor map is explicitly decoded and revealed on the first mount", () 
   assert.doesNotMatch(mapSource, /className="map-fallback"/);
   assert.match(cssSource, /\.map-art-image\.is-ready/);
   assert.match(cssSource, /\.floor-map-loading/);
+});
+
+test("only the approved first-floor map is shown and the hero marker remains live", () => {
+  assert.doesNotMatch(mapSource, /Карта мира|world-overview|worldMapArt/);
+  assert.match(mapSource, /floor-map__dungeon-entrance/);
+  assert.match(mapSource, /heroNode\.x/);
+  assert.match(mapSource, /heroNode\.y/);
+  assert.match(cssSource, /aspect-ratio: 818 \/ 738/);
 });

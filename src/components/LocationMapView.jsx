@@ -22,9 +22,7 @@ const fieldObjects = [
   },
 ];
 
-const SWAMP_ART_WIDTH = 775;
-const SWAMP_ART_HEIGHT = 695;
-const SWAMP_TAP_RADIUS = 72;
+const SWAMP_TAP_RADIUS = 8;
 
 const swampPoints = [
   {
@@ -32,8 +30,8 @@ const swampPoints = [
     type: "inspect",
     name: "Затопленная арка",
     action: "Осмотреть",
-    sourceX: 148,
-    sourceY: 142,
+    x: 21,
+    y: 17.6,
     text: "Старая каменная арка почти ушла под воду. На камнях заметны стёртые символы.",
   },
   {
@@ -41,8 +39,8 @@ const swampPoints = [
     type: "move",
     name: "Тропа в глубь болота",
     action: "Перейти",
-    sourceX: 368,
-    sourceY: 130,
+    x: 20.5,
+    y: 76,
     targetScene: "deep-path",
     text: "Топкая тропа уходит дальше в густой туман. Путь обнаружен.",
   },
@@ -51,8 +49,8 @@ const swampPoints = [
     type: "inspect",
     name: "Искажённое дерево",
     action: "Осмотреть",
-    sourceX: 526,
-    sourceY: 150,
+    x: 55,
+    y: 14,
     text: "Из полого ствола сочится слабое зелёное свечение.",
   },
   {
@@ -60,8 +58,8 @@ const swampPoints = [
     type: "inspect",
     name: "Ядовитая заводь",
     action: "Осмотреть",
-    sourceX: 263,
-    sourceY: 279,
+    x: 22,
+    y: 60,
     text: "Вода здесь пузырится и светится изнутри. Прикасаться к ней опасно.",
   },
   {
@@ -69,8 +67,8 @@ const swampPoints = [
     type: "move",
     name: "Нора среди корней",
     action: "Перейти",
-    sourceX: 681,
-    sourceY: 316,
+    x: 84,
+    y: 19,
     targetScene: "roots-burrow",
     text: "Между корнями виднеется узкий тёмный проход. Путь обнаружен.",
   },
@@ -79,8 +77,8 @@ const swampPoints = [
     type: "inspect",
     name: "Затонувшая статуя",
     action: "Осмотреть",
-    sourceX: 97,
-    sourceY: 429,
+    x: 51,
+    y: 34,
     text: "Каменное лицо выступает из воды. Кто-то оставил здесь древний идол.",
   },
   {
@@ -88,8 +86,8 @@ const swampPoints = [
     type: "inspect",
     name: "Останки путника",
     action: "Осмотреть",
-    sourceX: 322,
-    sourceY: 487,
+    x: 82,
+    y: 41,
     text: "Кости лежат прямо в воде. Рядом могут остаться полезные вещи.",
   },
   {
@@ -97,8 +95,8 @@ const swampPoints = [
     type: "inspect",
     name: "Корни у топи",
     action: "Осмотреть",
-    sourceX: 678,
-    sourceY: 564,
+    x: 80,
+    y: 76,
     text: "Корни образуют естественное укрытие. Внутри что-то блеснуло.",
   },
   {
@@ -106,31 +104,99 @@ const swampPoints = [
     type: "move",
     name: "Гнилой мост",
     action: "Перейти",
-    sourceX: 346,
-    sourceY: 627,
+    x: 52.5,
+    y: 51,
     text: "Старый настил ещё держится и ведёт к другой части болота. Путь обнаружен.",
   },
+  {
+    id: "swamp-camp",
+    type: "inspect",
+    name: "Покинутый лагерь",
+    action: "Осмотреть",
+    x: 18,
+    y: 41,
+    text: "У погасшего костра остались следы старой стоянки.",
+  },
+];
+
+const inspect = (id, name, x, y, text) => ({
+  id,
+  name,
+  x,
+  y,
+  text,
+  type: "inspect",
+  action: "Осмотреть",
+});
+const deepPoints = [
+  inspect("deep-cave", "Каменный проход", 20, 17, "Под сводом арки исчезает тонкая тропа."),
+  inspect("deep-runes", "Рунические камни", 72, 18, "Камни светятся над заболоченной землёй."),
+  inspect("deep-camp", "Старая стоянка", 18, 43, "Костёр давно погас."),
+  inspect("deep-roots", "Переплетённые корни", 84, 45, "Корни старого дерева уходят под воду."),
+  inspect(
+    "deep-bridge",
+    "Деревянный настил",
+    51,
+    50,
+    "По мосткам можно разглядеть дальнюю часть топи.",
+  ),
+  inspect("deep-arch", "Заросшая арка", 20, 73, "Камни покрыты влажным мхом."),
+  inspect(
+    "deep-chest",
+    "Старинный сундук",
+    81,
+    80,
+    "Сундук едва заметен среди травы; здесь доступен только осмотр.",
+  ),
+];
+const rootsPoints = [
+  inspect(
+    "roots-tools",
+    "Заброшенная мастерская",
+    17,
+    20,
+    "Между корнями остались старые инструменты.",
+  ),
+  inspect("roots-amber", "Янтарное свечение", 51, 26, "В полости виднеется тёплый свет."),
+  inspect("roots-passage", "Тёмный лаз", 85, 22, "Из лаза доносится прохладный воздух."),
+  inspect("roots-camp", "Укрытие", 19, 46, "Костёр освещает свод из корней."),
+  inspect("roots-bones", "Кости", 86, 47, "Останки лежат среди переплетённых корней."),
+  inspect("roots-pool", "Подземный водоём", 50, 57, "Тихая вода отражает свет."),
+  inspect("roots-tunnel", "Нижний ход", 19, 78, "Тёмный тоннель теряется под корнями."),
+  inspect(
+    "roots-chest",
+    "Старинный сундук",
+    80,
+    80,
+    "Сундук укрыт корнями; здесь доступен только осмотр.",
+  ),
 ];
 
 const swampScenes = {
   swamp: {
     title: "Болото",
     art: swampLocationArt,
+    points: swampPoints,
+    aspect: "4 / 5",
   },
   "deep-path": {
     title: "Тропа в глубь болота",
     art: swampDeepPathArt,
+    points: deepPoints,
+    aspect: "1199 / 1312",
   },
   "roots-burrow": {
     title: "Нора среди корней",
     art: swampRootsBurrowArt,
+    points: rootsPoints,
+    aspect: "1199 / 1312",
   },
 };
 
 function swampPointStyle(point) {
   return {
-    left: `${(point.sourceX / SWAMP_ART_WIDTH) * 100}%`,
-    top: `${(point.sourceY / SWAMP_ART_HEIGHT) * 100}%`,
+    left: `${point.x}%`,
+    top: `${point.y}%`,
   };
 }
 
@@ -146,7 +212,7 @@ export default function LocationMapView({ location, worldState = {}, onOpenChest
   const isBaseSwamp = isSwamp && swampSceneId === "swamp";
   const swampScene = swampScenes[swampSceneId] ?? swampScenes.swamp;
   const openedChests = worldState.openedChests ?? [];
-  const sceneObjects = isBaseSwamp ? swampPoints : isField ? fieldObjects : [];
+  const sceneObjects = isSwamp ? swampScene.points : isField ? fieldObjects : [];
   const selectedObject = sceneObjects.find((object) => object.id === selectedId) ?? null;
 
   useEffect(() => {
@@ -171,7 +237,7 @@ export default function LocationMapView({ location, worldState = {}, onOpenChest
   }
 
   function handleSwampPointerDown(event) {
-    if (!isBaseSwamp || swampArtStatus !== "ready") return;
+    if (!isSwamp || swampArtStatus !== "ready") return;
 
     swampPointerStart.current = {
       pointerId: event.pointerId,
@@ -181,7 +247,7 @@ export default function LocationMapView({ location, worldState = {}, onOpenChest
   }
 
   function handleSwampPointerUp(event) {
-    if (!isBaseSwamp || swampArtStatus !== "ready") return;
+    if (!isSwamp || swampArtStatus !== "ready") return;
 
     const start = swampPointerStart.current;
     swampPointerStart.current = null;
@@ -193,14 +259,17 @@ export default function LocationMapView({ location, worldState = {}, onOpenChest
     const rect = event.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
 
-    const sourceX = ((event.clientX - rect.left) / rect.width) * SWAMP_ART_WIDTH;
-    const sourceY = ((event.clientY - rect.top) / rect.height) * SWAMP_ART_HEIGHT;
+    const sourceX = ((event.clientX - rect.left) / rect.width) * 100;
+    const sourceY = ((event.clientY - rect.top) / rect.height) * 100;
 
     let nearestPoint = null;
     let nearestDistance = Number.POSITIVE_INFINITY;
 
-    for (const point of swampPoints) {
-      const distance = Math.hypot(sourceX - point.sourceX, sourceY - point.sourceY);
+    for (const point of swampScene.points) {
+      const distance = Math.hypot(
+        sourceX - point.x,
+        ((sourceY - point.y) * rect.height) / rect.width,
+      );
       if (distance < nearestDistance) {
         nearestPoint = point;
         nearestDistance = distance;
@@ -219,8 +288,9 @@ export default function LocationMapView({ location, worldState = {}, onOpenChest
   function handleInteract() {
     if (!selectedObject) return;
 
-    if (isBaseSwamp) {
+    if (isSwamp) {
       if (selectedObject.type === "move" && selectedObject.targetScene) {
+        setSwampArtStatus("loading");
         setSwampSceneId(selectedObject.targetScene);
         return;
       }
@@ -244,6 +314,7 @@ export default function LocationMapView({ location, worldState = {}, onOpenChest
   }
 
   function returnToSwamp() {
+    setSwampArtStatus("loading");
     setSwampSceneId("swamp");
   }
 
@@ -287,9 +358,10 @@ export default function LocationMapView({ location, worldState = {}, onOpenChest
                 ? "Луга. На локации есть NPC и сундук, доступные для взаимодействия."
                 : "Карта текущей локации."
           }
-          onPointerDown={isBaseSwamp ? handleSwampPointerDown : undefined}
-          onPointerUp={isBaseSwamp ? handleSwampPointerUp : undefined}
-          onPointerCancel={isBaseSwamp ? handleSwampPointerCancel : undefined}
+          style={isSwamp ? { "--swamp-aspect": swampScene.aspect } : undefined}
+          onPointerDown={isSwamp ? handleSwampPointerDown : undefined}
+          onPointerUp={isSwamp ? handleSwampPointerUp : undefined}
+          onPointerCancel={isSwamp ? handleSwampPointerCancel : undefined}
         >
           {!isSwamp && (
             <div className="map-fallback" aria-hidden="true">
@@ -365,14 +437,15 @@ export default function LocationMapView({ location, worldState = {}, onOpenChest
               );
             })}
 
-          {isBaseSwamp &&
+          {isSwamp &&
             swampArtStatus === "ready" &&
-            swampPoints.map((point) => (
+            swampScene.points.map((point) => (
               <button
                 key={point.id}
                 type="button"
                 className={`swamp-point ${selectedId === point.id ? "is-selected" : ""}`}
                 style={swampPointStyle(point)}
+                onPointerDown={(event) => event.stopPropagation()}
                 onClick={() => handleObjectTap(point.id)}
                 aria-label={`${point.name}. ${point.action}`}
                 aria-pressed={selectedId === point.id}
@@ -386,17 +459,7 @@ export default function LocationMapView({ location, worldState = {}, onOpenChest
 
       {(isField || isSwamp) && (
         <div className="interaction-panel" aria-live="polite">
-          {isSwamp && !isBaseSwamp ? (
-            <>
-              <div className="interaction-panel__info">
-                <span className="interaction-panel__type">Подлокация</span>
-                <strong>{swampScene.title}</strong>
-              </div>
-              <button type="button" className="interaction-panel__button" onClick={returnToSwamp}>
-                Вернуться на Болото
-              </button>
-            </>
-          ) : selectedObject ? (
+          {selectedObject ? (
             <>
               <div className="interaction-panel__info">
                 <span className="interaction-panel__type">{getObjectType(selectedObject)}</span>
@@ -425,6 +488,11 @@ export default function LocationMapView({ location, worldState = {}, onOpenChest
             </p>
           )}
 
+          {isSwamp && !isBaseSwamp && (
+            <button type="button" className="interaction-panel__button" onClick={returnToSwamp}>
+              Вернуться на Болото
+            </button>
+          )}
           {dialogue && <p className="interaction-panel__dialogue">{dialogue}</p>}
         </div>
       )}

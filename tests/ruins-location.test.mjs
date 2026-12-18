@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { validateWebp } from "../scripts/validate-art.mjs";
 import { readFile } from "node:fs/promises";
 
 async function read(path) {
@@ -10,7 +11,6 @@ const screen = await read("../src/screens/CharacterScreen.jsx");
 const view = await read("../src/components/RuinsLocationView.jsx");
 const styles = await read("../src/styles/location-scenes.css");
 const ruinsArtModule = await read("../src/data/ruinsLocationArt.js");
-const materializer = await read("../scripts/materialize-art.mjs");
 
 test("ruins node opens the dedicated approved location art", () => {
   assert.match(screen, /RuinsLocationView/);
@@ -23,19 +23,17 @@ test("ruins node opens the dedicated approved location art", () => {
   assert.match(view, /<h1 id="ruins-location-title">Руины<\/h1>/);
 });
 
-test("ruins artwork uses the same committed chunk pattern as meadow and swamp", () => {
-  for (let index = 1; index <= 8; index += 1) {
-    assert.match(ruinsArtModule, new RegExp(`ruinsLocationChunks/ruins-0${index}\\.js`));
-  }
-  assert.match(ruinsArtModule, /data:image\/webp;base64/);
-  assert.match(materializer, /ruinsLocationChunks/);
-  assert.doesNotMatch(materializer, /src\/assets\/ruins-location\.webp/);
-  assert.doesNotMatch(materializer, /src\/data\/generated/);
+test("ruins artwork is a valid static WebP", async () => {
+  assert.match(ruinsArtModule, /ui\/refresh\/ruins\.webp/);
+  const image = await readFile(new URL("../public/ui/refresh/ruins.webp", import.meta.url));
+  assert.equal(image.subarray(0, 4).toString("ascii"), "RIFF");
+  assert.equal(image.subarray(8, 12).toString("ascii"), "WEBP");
+  assert.equal(image.readUInt32LE(4) + 8, image.length);
 });
-
-test("materialized WebP validation rejects truncated RIFF files", () => {
-  assert.match(materializer, /image\.readUInt32LE\(4\) \+ 8/);
-  assert.match(materializer, /declaredSize !== image\.length/);
+test("static WebP validation rejects truncated RIFF files", async () => {
+  const image = await readFile(new URL("../public/ui/refresh/ruins.webp", import.meta.url));
+  assert.doesNotThrow(() => validateWebp(image));
+  assert.throws(() => validateWebp(image.subarray(0, image.length - 1)), /truncated WebP/);
 });
 
 test("ruins art stays visible and is not covered by generic map layers", () => {
@@ -47,7 +45,7 @@ test("ruins art stays visible and is not covered by generic map layers", () => {
   assert.match(styles, /isolation: isolate/);
 });
 
-test("all eight painted ruins markers are clickable", () => {
+test("all existing and additional painted ruins markers are clickable", () => {
   const pointIds = [
     "ruins-sealed-gate",
     "ruins-guardian-statue",
@@ -59,6 +57,7 @@ test("all eight painted ruins markers are clickable", () => {
     "ruins-stone-pedestal",
   ];
 
+  pointIds.push("ruins-chest");
   for (const pointId of pointIds) assert.match(view, new RegExp(pointId));
   assert.match(view, /className={`ruins-hotspot/);
   assert.match(view, /onClick={handleMapTap}/);
@@ -68,13 +67,14 @@ test("all eight painted ruins markers are clickable", () => {
   assert.match(styles, /clamp\(64px, 15%, 104px\)/);
 });
 
-test("ruins hotspot centers match the painted blue markers", () => {
-  assert.match(view, /x: 23\.34,\s*y: 23\.95/);
-  assert.match(view, /x: 83\.71,\s*y: 21\.88/);
-  assert.match(view, /x: 13\.36,\s*y: 39\.4/);
-  assert.match(view, /x: 67\.81,\s*y: 41\.78/);
-  assert.match(view, /x: 31\.87,\s*y: 56\.27/);
-  assert.match(view, /x: 75\.35,\s*y: 68\.53/);
-  assert.match(view, /x: 12\.26,\s*y: 81\.45/);
-  assert.match(view, /x: 50\.05,\s*y: 84\.28/);
+test("ruins hotspot centers match the golden markers", () => {
+  assert.match(view, /x: 21.7,\s*y: 17/);
+  assert.match(view, /x: 84,\s*y: 26/);
+  assert.match(view, /x: 84,\s*y: 44/);
+  assert.match(view, /x: 50.8,\s*y: 57.7/);
+  assert.match(view, /x: 52,\s*y: 36/);
+  assert.match(view, /x: 58,\s*y: 14/);
+  assert.match(view, /x: 18.3,\s*y: 77/);
+  assert.match(view, /x: 18.4,\s*y: 43/);
+  assert.match(view, /x: 80.5,\s*y: 79.5/);
 });

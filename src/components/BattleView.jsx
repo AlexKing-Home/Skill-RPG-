@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { asset } from "../data/assets.js";
 import BattleStatus from "./BattleStatus.jsx";
 import "../battle.css";
 
@@ -51,7 +52,11 @@ export default function BattleView({
   const enemyName = trainingMode
     ? "Тренировочный манекен"
     : (encounter?.name ?? "Нет активного противника");
-  const enemyImage = trainingMode ? null : (encounter?.image ?? null);
+  const enemyImage = trainingMode
+    ? null
+    : encounter?.id === "wild-boar"
+      ? asset("ui/refresh/wild-boar.webp")
+      : (encounter?.image ?? null);
   const enemyMaxHealth = trainingMode
     ? 0
     : Math.max(0, Math.floor(Number(encounter?.maxHealth) || 0));
@@ -168,19 +173,15 @@ export default function BattleView({
       className={`game-view battle-view ${activeAction ? "battle-view--action-active" : ""}`}
       aria-labelledby="battle-title"
     >
-      <div className="game-view__heading">
-        <div>
-          <span className="game-view__eyebrow">
-            {trainingMode ? "Тренировочный двор" : "Случайная встреча"}
-          </span>
-          <h1 id="battle-title">{trainingMode ? "Тренировка" : "Бой"}</h1>
-        </div>
-        <span className="location-badge battle-view__badge">
-          {trainingMode ? "◎ Тренировка" : "⚔ Бой"}
-        </span>
-      </div>
+      <h1 id="battle-title" className="reference-section-title">
+        <span aria-hidden="true">⚔</span> {trainingMode ? "Тренировка" : "Бой"}
+      </h1>
 
-      <div className="battle-card battle-card--compact" role="status" aria-live="assertive">
+      <div
+        className="battle-card battle-card--compact battle-card--scene"
+        role="status"
+        aria-live="assertive"
+      >
         {enemyImage ? (
           <img
             className="battle-card__enemy-art"
@@ -190,40 +191,44 @@ export default function BattleView({
             decoding="async"
           />
         ) : null}
-        <span className="battle-card__eyebrow">{trainingMode ? "Цель" : "Противник"}</span>
-        <strong className="battle-card__enemy">{enemyName}</strong>
-        {enemyMaxHealth > 0 ? (
-          <div
-            className="battle-enemy-health"
-            aria-label={`Здоровье противника ${enemyCurrentHealth} из ${enemyMaxHealth}`}
-          >
-            <div className="battle-enemy-health__label">
-              <span>HP</span>
-              <strong>
-                {enemyCurrentHealth} / {enemyMaxHealth}
-              </strong>
+        <div className="battle-card__details">
+          <span className="battle-card__eyebrow">{trainingMode ? "Цель" : "Противник"}</span>
+          <strong className="battle-card__enemy">{enemyName}</strong>
+          {enemyMaxHealth > 0 ? (
+            <div
+              className="battle-enemy-health"
+              aria-label={`Здоровье противника ${enemyCurrentHealth} из ${enemyMaxHealth}`}
+            >
+              <div className="battle-enemy-health__label">
+                <span>Жизни</span>
+                <strong>
+                  {enemyCurrentHealth} / {enemyMaxHealth}
+                </strong>
+              </div>
+              <div className="battle-enemy-health__track">
+                <span
+                  className="battle-enemy-health__fill"
+                  style={{ width: `${enemyHealthPercent}%` }}
+                />
+              </div>
             </div>
-            <div className="battle-enemy-health__track">
-              <span
-                className="battle-enemy-health__fill"
-                style={{ width: `${enemyHealthPercent}%` }}
-              />
-            </div>
-          </div>
-        ) : null}
-        <div className="battle-card__divider" aria-hidden="true" />
-        <p>
-          {trainingMode
-            ? "Отрабатывайте известные комбинации без расхода выносливости и без получения мастерства."
-            : encounter
-              ? `${enemyName} преградил путь и напал на героя.`
-              : "Ожидание случайной встречи."}
-        </p>
+          ) : null}
+          <div className="battle-card__divider" aria-hidden="true" />
+          <p>
+            {trainingMode
+              ? "Отрабатывайте известные комбинации без расхода выносливости и без получения мастерства."
+              : encounter
+                ? encounter.status === "active"
+                  ? `${enemyName} преградил путь и напал на героя.`
+                  : "Сражение завершено."
+                : "Ожидание случайной встречи."}
+          </p>
+        </div>
       </div>
 
       {!trainingMode ? <BattleStatus encounter={encounter} onFinish={onFinish} /> : null}
 
-      <div className="battle-controls" aria-label="Боевые элементы управления">
+      <div className="battle-controls" aria-label="Боевые элементы управления" hidden={!canAct}>
         <div className="battle-stamina">
           <div className="battle-stamina__label">
             <span>ВЫНОСЛИВОСТЬ</span>
@@ -247,7 +252,19 @@ export default function BattleView({
         <div className={`battle-combo ${comboSequence.length ? "is-active" : ""}`}>
           <div className="battle-combo__label">
             <span>КОМБИНАЦИЯ · {weaponLabel}</span>
-            <strong>{comboLabel || "—"}</strong>
+            <strong>1,5 сек.</strong>
+          </div>
+          <div className="battle-combo__sequence" role="status" aria-label="Введённая комбинация">
+            <span className="sr-only">{comboLabel || "Нет направлений"}</span>
+            {Array.from({ length: MAX_COMBO_LENGTH }, (_, index) => (
+              <span
+                key={index}
+                aria-hidden="true"
+                className={`battle-combo__slot ${comboSequence[index] ? "is-entered" : ""}`}
+              >
+                {DIRECTION_SYMBOLS[comboSequence[index]] || "·"}
+              </span>
+            ))}
           </div>
           <div className="battle-combo__timer" aria-label="Общее время на ввод комбинации">
             {comboSequence.length ? (

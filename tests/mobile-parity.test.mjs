@@ -25,7 +25,7 @@ test("compatibility styles stay between foundation and navigation layers", () =>
 test("creation uses the clean crest and approved assets use the original-art cache identity", () => {
   assert.match(assetsSource, /export const creationCrest = uiCrest/);
   assert.match(assetsSource, /original-art-v2/);
-  assert.match(assetsSource, /world-map-reference-v2\.webp/);
+  assert.doesNotMatch(assetsSource, /worldMapArt/);
   assert.match(assetsSource, /location-map-reference-v2\.webp/);
 });
 
@@ -40,11 +40,10 @@ test("map views render real images without duplicate overlays", () => {
   assert.match(compatibilityCss, /\.map-art-image\[hidden\]/);
 });
 
-test("phone navigation cannot overflow three five or four column layouts", () => {
-  assert.match(compatibilityCss, /repeat\(3, minmax\(0, 1fr\)\)/);
-  assert.match(compatibilityCss, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
-  assert.match(compatibilityCss, /repeat\(5, minmax\(0, 1fr\)\)/);
-  assert.match(compatibilityCss, /repeat\(4, minmax\(0, 1fr\)\)/);
+test("phone navigation cannot overflow active five- and four-column layouts", async () => {
+  const nav = await read("../src/styles/navigation.css");
+  assert.match(nav, /repeat\(5, minmax\(0, 1fr\)\)/);
+  assert.match(nav, /repeat\(4, minmax\(0, 1fr\)\)/);
 });
 
 test("character equipment stays 3 by 3 and mobile labels remain readable", () => {

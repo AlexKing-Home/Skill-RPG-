@@ -9,6 +9,7 @@ The interface styles are consolidated into domain stylesheets. The goal is to ke
 - `src/styles/compatibility.css` — the remaining legacy parity declarations consolidated into one ordered compatibility layer.
 - `src/styles/navigation.css` — shared top/bottom navigation geometry, states, and approved navigation artwork.
 - `src/styles/world.css` — movement, floor-map, swamp, and shared map/image rendering rules.
+- `src/styles/creation.css` — isolated character creation layout for the ten approved gender/class previews.
 - `src/styles/character.css` — character navigation artwork, statistics, stamina, and skills.
 - `src/styles/location-scenes.css` — dedicated start-city, meadow, forest, dungeon, ruins, and settlement scene/hotspot styling.
 
@@ -26,6 +27,7 @@ Two focused stylesheets remain outside `src/styles/` because they are loaded wit
 3. `navigation.css`
 4. `world.css`
 5. `character.css`
+6. `creation.css`
 
 `src/App.jsx` loads `app-theme.css`. Dedicated location components load `location-scenes.css`. The order of source sections inside the consolidated files preserves the order of the previous stylesheets so the visual cascade remains compatible with the current interface.
 

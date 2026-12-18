@@ -7,8 +7,8 @@ const meadowObjects = [
     id: "field-point-flower-meadow",
     type: "point",
     name: "Цветочная поляна",
-    x: 22.59,
-    y: 17.76,
+    x: 18.4,
+    y: 41.0,
     action: "Осмотреть",
     description:
       "Среди высокой травы и цветов заметны примятые следы, уходящие к северной части лугов.",
@@ -17,8 +17,8 @@ const meadowObjects = [
     id: "field-point-north-trail",
     type: "point",
     name: "Северная тропа",
-    x: 59.1,
-    y: 20.5,
+    x: 83.6,
+    y: 19.6,
     action: "Осмотреть",
     description: "Старая тропа уходит между холмами. По ней часто ходят путники и торговцы.",
   },
@@ -26,8 +26,8 @@ const meadowObjects = [
     id: "field-point-old-fence",
     type: "point",
     name: "Старая ограда",
-    x: 86.41,
-    y: 27.1,
+    x: 51.2,
+    y: 17.5,
     action: "Осмотреть",
     description: "Деревянная ограда почти заросла травой. За ней видна узкая боковая тропинка.",
   },
@@ -35,8 +35,8 @@ const meadowObjects = [
     id: "field-point-stone-wall",
     type: "point",
     name: "Каменная ограда",
-    x: 20.44,
-    y: 40.82,
+    x: 19.2,
+    y: 17.3,
     action: "Осмотреть",
     description:
       "Низкая каменная стена давно разрушена, но рядом можно заметить следы недавнего привала.",
@@ -45,24 +45,24 @@ const meadowObjects = [
     id: "field-npc-wanderer",
     type: "npc",
     name: "Странник",
-    x: 56.22,
-    y: 36.94,
+    x: 50.5,
+    y: 40.3,
     action: "Поговорить",
   },
   {
     id: "field-chest-01",
     type: "chest",
     name: "Старинный сундук",
-    x: 83.99,
-    y: 51.7,
+    x: 83.1,
+    y: 41.1,
     action: "Открыть",
   },
   {
     id: "field-point-bridge",
     type: "point",
     name: "Деревянный мостик",
-    x: 31.04,
-    y: 65.94,
+    x: 28.0,
+    y: 60.4,
     action: "Осмотреть",
     description:
       "Небольшой мост перекинут через ручей. Доски старые, но пока выдерживают вес путника.",
@@ -71,8 +71,8 @@ const meadowObjects = [
     id: "field-point-signpost",
     type: "point",
     name: "Указатель",
-    x: 16.87,
-    y: 81.44,
+    x: 18.7,
+    y: 78.5,
     action: "Осмотреть",
     description: "На выцветших табличках ещё можно разобрать направления к ближайшим дорогам.",
   },
@@ -80,14 +80,14 @@ const meadowObjects = [
     id: "field-point-well",
     type: "point",
     name: "Колодец",
-    x: 78.23,
-    y: 81.23,
+    x: 79.1,
+    y: 70.8,
     action: "Осмотреть",
     description: "Каменный колодец выглядит старым. Внизу слышно тихое журчание воды.",
   },
 ];
 
-const MEADOW_ASPECT_RATIO = 960 / 768;
+const MEADOW_ASPECT_RATIO = 1402 / 1122;
 const MAP_TAP_RADIUS = 12.5;
 
 export default function MeadowLocationView({ worldState = {}, onOpenChest }) {
@@ -163,7 +163,7 @@ export default function MeadowLocationView({ worldState = {}, onOpenChest }) {
       <div className="map-frame map-frame--reference">
         <div
           className="location-map location-map--interactive location-map--meadow"
-          aria-label="Луга. Все отмеченные синим точки доступны для взаимодействия."
+          aria-label="Луга. Все отмеченные золотым точки доступны для взаимодействия."
           onClick={handleMapTap}
         >
           <img
@@ -178,42 +178,19 @@ export default function MeadowLocationView({ worldState = {}, onOpenChest }) {
           {meadowObjects.map((object) => {
             const opened = object.type === "chest" && openedChests.includes(object.id);
 
-            if (object.type === "point") {
-              return (
-                <button
-                  key={object.id}
-                  type="button"
-                  className={`meadow-hotspot ${selectedId === object.id ? "is-selected" : ""}`}
-                  style={{ left: `${object.x}%`, top: `${object.y}%` }}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    selectObject(object.id);
-                  }}
-                  aria-label={object.name}
-                  aria-pressed={selectedId === object.id}
-                />
-              );
-            }
-
             return (
               <button
                 key={object.id}
                 type="button"
-                className={`field-object field-object--${object.type} ${
-                  selectedId === object.id ? "is-selected" : ""
-                } ${opened ? "is-opened" : ""}`}
+                className={`meadow-hotspot ${selectedId === object.id ? "is-selected" : ""} ${opened ? "is-opened" : ""}`}
                 style={{ left: `${object.x}%`, top: `${object.y}%` }}
                 onClick={(event) => {
                   event.stopPropagation();
                   selectObject(object.id);
                 }}
+                aria-label={opened ? `${object.name} (открыт)` : object.name}
                 aria-pressed={selectedId === object.id}
-              >
-                <span className="field-object__icon" aria-hidden="true">
-                  {object.type === "npc" ? "!" : opened ? "□" : "▣"}
-                </span>
-                <span className="field-object__label">{object.name}</span>
-              </button>
+              />
             );
           })}
         </div>
@@ -245,7 +222,7 @@ export default function MeadowLocationView({ worldState = {}, onOpenChest }) {
           </>
         ) : (
           <p className="interaction-panel__hint">
-            Нажмите на любую синюю точку на локации, чтобы выбрать взаимодействие.
+            Нажмите на любую золотую точку на локации, чтобы выбрать взаимодействие.
           </p>
         )}
 

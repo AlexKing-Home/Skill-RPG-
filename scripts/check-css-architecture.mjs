@@ -15,6 +15,7 @@ const expectedStylesheets = new Set([
   "styles/navigation.css",
   "styles/world.css",
   "styles/character.css",
+  "styles/creation.css",
   "styles/location-scenes.css",
 ]);
 

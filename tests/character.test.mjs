@@ -29,19 +29,19 @@ import { normalizeCharacter } from "../src/utils/storage.js";
 
 const externalUrlPattern = /^https?:\/\//;
 
-test("there are exactly eight unique skins", () => {
-  assert.equal(skins.length, 8);
-  assert.equal(new Set(skins.map((skin) => skin.id)).size, 8);
+test("there are exactly twelve unique skins", () => {
+  assert.equal(skins.length, 12);
+  assert.equal(new Set(skins.map((skin) => skin.id)).size, 12);
 });
 
-test("character creation offers three classes and hides archer", () => {
+test("character creation offers five classes and hides archer", () => {
   assert.deepEqual(
     getSkinsByGender("male").map((skin) => skin.classId),
-    ["swordsman", "spearman", "assassin"],
+    ["swordsman", "spearman", "assassin", "katana", "rapier"],
   );
   assert.deepEqual(
     getSkinsByGender("female").map((skin) => skin.classId),
-    ["swordsman", "spearman", "assassin"],
+    ["swordsman", "spearman", "assassin", "katana", "rapier"],
   );
 });
 
@@ -52,16 +52,16 @@ test("archer skins remain available for legacy saves", () => {
 
 test("all game art uses local Vite assets", () => {
   assert.equal(externalUrlPattern.test(fantasyBackground), false);
-  assert.match(fantasyBackground, /^\/backgrounds\//);
+  assert.match(fantasyBackground, /^\/ui\/refresh\//);
   for (const skin of skins) {
     assert.equal(externalUrlPattern.test(skin.image), false, `${skin.id} uses an external URL`);
-    assert.match(skin.image, /^\/skins\//, `${skin.id} is not a local skin asset`);
+    assert.match(skin.image, /^\/(?:skins|ui\/refresh)\//, `${skin.id} is not a local skin asset`);
   }
 });
 
 test("male assassin and female swordswoman use repaired standalone paths", () => {
-  assert.match(maleAssassin, /male-assassin\.jpg/);
-  assert.match(femaleSwordsman, /female-swordsman\.jpg/);
+  assert.match(maleAssassin, /male-assassin\.webp/);
+  assert.match(femaleSwordsman, /female-swordsman\.webp/);
   assert.notEqual(maleAssassin, femaleSwordsman);
 });
 
@@ -206,34 +206,12 @@ test("experience bar uses progress inside the active level range", () => {
   assert.equal(getExperienceProgress(600).percent, 50);
 });
 
-test("navigation remains driven by the approved reference crops", () => {
-  const css = readFileSync(new URL("../src/styles/navigation.css", import.meta.url), "utf8");
-  const navigationAssets = [
-    "tabs-map.webp",
-    "tabs-location.webp",
-    "tabs-character.webp",
-    "bottom-main-map.webp",
-    "bottom-character.webp",
-  ];
-
-  for (const asset of navigationAssets) {
-    assert.match(css, new RegExp(asset.replace(".", "\\.")), `${asset} is no longer referenced`);
-    assert.equal(
-      existsSync(new URL(`../public/ui/navigation/${asset}`, import.meta.url)),
-      true,
-      `${asset} is missing`,
-    );
+test("all current and legacy character artwork resolves to existing local files", () => {
+  for (const skin of skins) {
+    const path = new URL(skin.image, "https://game.local").pathname;
+    assert.equal(existsSync(new URL(`../public${path}`, import.meta.url)), true, skin.id);
   }
-
-  assert.match(css, /\.game-tabs--map\s*\{[^}]*background-image:\s*var\(--nav-tabs-map\)/s);
-  assert.match(
-    css,
-    /\.bottom-nav--main\s*\{[^}]*background-image:\s*var\(--nav-bottom-main-map\)/s,
-  );
-  assert.match(
-    css,
-    /\.bottom-nav--character\s*\{[^}]*background-image:\s*var\(--nav-bottom-character\)/s,
-  );
-  assert.match(css, /\.game-tab > span[\s\S]*visibility:\s*hidden/);
-  assert.match(css, /\.bottom-nav--main \.bottom-nav__item > span[\s\S]*visibility:\s*hidden/);
+  const css = readFileSync(new URL("../src/styles/navigation.css", import.meta.url), "utf8");
+  assert.match(css, /reference-nav-frame\.webp/);
+  assert.doesNotMatch(css, /ui\/navigation\//);
 });

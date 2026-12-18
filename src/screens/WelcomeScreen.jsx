@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { asset } from "../data/assets.js";
 import SaveTransfer from "../components/SaveTransfer.jsx";
 
 export default function WelcomeScreen({
@@ -11,69 +13,69 @@ export default function WelcomeScreen({
   onImport,
   onRestore,
 }) {
+  const [settingsOpen, setSettingsOpen] = useState(false);
+
   return (
-    <main className="screen screen--welcome">
-      <section className="welcome-panel fantasy-panel ornate-panel">
-        <div className="welcome-emblem" aria-hidden="true">
-          <span>◆</span>
-        </div>
-        <p className="welcome-kicker">Dark fantasy adventure</p>
-        <h1 className="game-logo">
-          SKILL
-          <span>RPG</span>
+    <main className="screen screen--welcome screen--welcome-exact">
+      <section className="welcome-panel welcome-panel--exact" aria-label="Главное меню">
+        {/* The approved menu is one uninterrupted illustration. All activation
+            targets below are real, keyboard-accessible controls anchored to it. */}
+        <h1 className="welcome-title-art">
+          <img
+            className="welcome-landscape"
+            src={asset("ui/refresh/welcome-reference.webp")}
+            alt="Skill RPG — Dark Fantasy Adventure"
+          />
         </h1>
-        <p className="welcome-title">Добро пожаловать в мир Skill RPG!</p>
-        <p className="welcome-subtitle">Твоя история начинается сейчас.</p>
+        <button
+          className="welcome-art-button welcome-art-button--continue"
+          type="button"
+          disabled={busy}
+          onClick={onContinue}
+          aria-label="Продолжить"
+        >
+          <span className="welcome-control-label">Продолжить сохранение</span>
+        </button>
+        <button
+          className="welcome-art-button welcome-art-button--create"
+          type="button"
+          disabled={busy}
+          onClick={onCreate}
+          aria-label="Создать персонажа"
+        >
+          <span className="welcome-control-label">Начать новую историю</span>
+        </button>
 
-        <div className="welcome-actions">
-          <button
-            className="menu-button menu-button--continue"
-            type="button"
-            disabled={busy}
-            onClick={onContinue}
-          >
-            <span className="menu-button__icon" aria-hidden="true">
-              ↻
-            </span>
-            <span className="menu-button__copy">
-              <strong>Продолжить</strong>
-              <small>Продолжить сохранение</small>
-            </span>
-            <span className="menu-button__arrow" aria-hidden="true">
-              ›
-            </span>
-          </button>
-          <button
-            className="menu-button menu-button--create"
-            type="button"
-            disabled={busy}
-            onClick={onCreate}
-          >
-            <span className="menu-button__icon" aria-hidden="true">
-              ✦
-            </span>
-            <span className="menu-button__copy">
-              <strong>Создать персонажа</strong>
-              <small>Начать новую историю</small>
-            </span>
-            <span className="menu-button__arrow" aria-hidden="true">
-              ›
-            </span>
-          </button>
+        {/* The reference shows a saved game; do not falsely display that when
+            a new player has no progress. Only this small status area changes. */}
+        <span className={`welcome-reference-save ${hasSave ? "has-save" : "no-save"}`}>
+          {hasSave ? (
+            <span className="welcome-control-label">Сохранение найдено</span>
+          ) : (
+            <>◇ Сохранение пока не создано</>
+          )}
+        </span>
+        <div className="welcome-save-settings" data-settings-open={settingsOpen}>
+          <SaveTransfer
+            open={settingsOpen}
+            onOpenChange={setSettingsOpen}
+            character={character}
+            onImport={onImport}
+            busy={busy}
+            onRestore={hasBackup ? onRestore : undefined}
+          />
         </div>
-
-        <div className={`save-chip ${hasSave ? "save-chip--ready" : ""}`}>
-          <span aria-hidden="true">{hasSave ? "◆" : "◇"}</span>
-          {hasSave ? "Сохранение найдено" : "Сохранение пока не создано"}
-        </div>
-        <SaveTransfer
-          character={character}
-          onImport={onImport}
-          busy={busy}
-          onRestore={hasBackup ? onRestore : undefined}
-        />
+        <button
+          className="welcome-art-button welcome-art-button--settings"
+          type="button"
+          aria-label="Настройки и сохранения"
+          aria-expanded={settingsOpen}
+          onClick={() => setSettingsOpen((value) => !value)}
+        >
+          <span className="welcome-control-label">Настройки</span>
+        </button>
         {message ? (
-          <p className="status-message" role="status">
+          <p className="welcome-reference-message" role="status">
             {message}
           </p>
         ) : null}

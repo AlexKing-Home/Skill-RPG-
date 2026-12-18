@@ -7,6 +7,7 @@ import "./styles/compatibility.css";
 import "./styles/navigation.css";
 import "./styles/world.css";
 import "./styles/character.css";
+import "./styles/creation.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

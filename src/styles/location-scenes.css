@@ -1,7 +1,7 @@
 /* Source section: src/start-city-location.css */
 .location-map--start-city {
   position: relative;
-  aspect-ratio: 561 / 701 !important;
+  aspect-ratio: 3 / 4 !important;
   overflow: hidden;
   border-radius: 15px;
   background: #02080d;
@@ -146,7 +146,7 @@
 /* Source section: src/forest-location.css */
 .location-map--forest {
   position: relative;
-  aspect-ratio: 3 / 4 !important;
+  aspect-ratio: 4 / 5 !important;
   overflow: hidden;
   isolation: isolate;
   border-radius: 15px;
@@ -224,6 +224,10 @@
 /* Source section: src/dungeon-location.css */
 .location-map--dungeon {
   position: relative;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
   aspect-ratio: 4 / 5 !important;
   overflow: hidden;
   isolation: isolate;
@@ -258,9 +262,14 @@
   -webkit-user-drag: none;
 }
 
-.dungeon-hotspot {
-  position: absolute;
-  z-index: 8;
+.location-map--dungeon > .dungeon-hotspot {
+  position: absolute !important;
+  z-index: 20 !important;
+  display: block !important;
+  pointer-events: auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
   width: clamp(64px, 15%, 104px);
   aspect-ratio: 1;
   padding: 0;
@@ -302,6 +311,10 @@
 /* Source section: src/ruins-location.css */
 .location-map--ruins {
   position: relative;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
   aspect-ratio: 4 / 5 !important;
   overflow: hidden;
   isolation: isolate;
@@ -336,9 +349,14 @@
   -webkit-user-drag: none;
 }
 
-.ruins-hotspot {
-  position: absolute;
-  z-index: 8;
+.location-map--ruins > .ruins-hotspot {
+  position: absolute !important;
+  z-index: 20 !important;
+  display: block !important;
+  pointer-events: auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
   width: clamp(64px, 15%, 104px);
   aspect-ratio: 1;
   padding: 0;
@@ -453,4 +471,53 @@
 
 .settlement-hotspot:focus-visible {
   outline: none;
+}
+
+.meadow-hotspot.is-opened::after {
+  border-color: #ac9b7a;
+  background: #0007;
+}
+
+/* Click areas use the same normalized frame as the approved art, without crop. */
+.game-shell--rpg2 .location-map--forest,
+.game-shell--rpg2 .location-map--meadow,
+.game-shell--rpg2 .location-map--start-city,
+.game-shell--rpg2 .location-map--settlement-art,
+.game-shell--rpg2 .location-map--ruins,
+.game-shell--rpg2 .location-map--dungeon {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+}
+
+.game-shell--rpg2 .location-map--interactive > img.map-art-image {
+  position: relative !important;
+  display: block !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  transform: none !important;
+}
+
+/* Map marker positions must not change when the general button :active rule
+   applies. Keep pointer down and pointer up on the same accessible target. */
+.game-shell--rpg2
+  .location-map--interactive
+  > :is(.forest-hotspot, .city-hotspot, .meadow-hotspot, .settlement-hotspot) {
+  position: absolute !important;
+  z-index: 20 !important;
+  display: block !important;
+  pointer-events: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.game-shell--rpg2 .location-map--interactive > img.map-art-image {
+  pointer-events: none !important;
 }

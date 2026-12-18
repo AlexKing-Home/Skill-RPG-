@@ -6,64 +6,64 @@ const cityObjects = [
   {
     id: "city-gate",
     name: "Городские ворота",
-    x: 51.05,
-    y: 9.97,
+    x: 50,
+    y: 9.7,
     action: "Осмотреть",
     description: "Главные ворота ведут из Стартового города к дорогам первого этажа.",
   },
   {
     id: "city-forge",
     name: "Кузница",
-    x: 17.23,
-    y: 22.66,
+    x: 19.4,
+    y: 23.1,
     action: "Говорить с кузнецом",
     description: "Из кузницы доносится звон металла. За наковальней работает городской кузнец.",
   },
   {
     id: "city-inn",
     name: "Таверна",
-    x: 80.22,
-    y: 23.58,
+    x: 83,
+    y: 22.8,
     action: "Говорить с трактирщиком",
     description: "В таверне собираются путники. За стойкой работает трактирщик.",
   },
   {
     id: "city-notice-board",
     name: "Доска объявлений",
-    x: 21.55,
-    y: 41.62,
+    x: 18,
+    y: 42.8,
     action: "Прочитать",
     description: "На доске закреплены объявления жителей и первые доступные поручения.",
   },
   {
     id: "city-fountain",
     name: "Городской фонтан",
-    x: 46.31,
-    y: 46.2,
+    x: 50.3,
+    y: 55.2,
     action: "Осмотреть",
     description: "Фонтан стоит в центре площади и служит главным ориентиром Стартового города.",
   },
   {
     id: "city-market",
     name: "Торговая лавка",
-    x: 68.45,
-    y: 42.64,
+    x: 83,
+    y: 42.8,
     action: "Осмотреть",
     description: "На прилавке разложены припасы. Здесь позже появится покупка и продажа предметов.",
   },
   {
     id: "city-west-alley",
     name: "Западный переулок",
-    x: 12.7,
-    y: 58.44,
+    x: 19.7,
+    y: 64.4,
     action: "Осмотреть",
     description: "Узкий переулок уходит между домами к западной части города.",
   },
   {
     id: "city-shrine",
     name: "Святилище",
-    x: 84.09,
-    y: 57.37,
+    x: 82.5,
+    y: 64.8,
     action: "Говорить со священником",
     description:
       "Небольшое городское святилище освещено свечами и фонарями. Здесь служит городской священник.",
@@ -71,16 +71,16 @@ const cityObjects = [
   {
     id: "city-caravan",
     name: "Караванная повозка",
-    x: 26.43,
-    y: 74.55,
+    x: 19.9,
+    y: 85.5,
     action: "Осмотреть",
     description: "Повозка с припасами готовится к дороге. Рядом разгружают ящики и бочки.",
   },
   {
     id: "city-training-yard",
     name: "Тренировочный двор",
-    x: 75.06,
-    y: 78.68,
+    x: 75,
+    y: 86,
     action: "Тренировка с манекеном",
     description: "Во дворе стоят тренировочные манекены и стойки с оружием.",
   },
@@ -140,7 +140,7 @@ const SHRINE_SERVICES = [
   },
 ];
 
-const CITY_ASPECT_RATIO = 1402 / 1122;
+const CITY_ASPECT_RATIO = 1448 / 1086;
 const MAP_TAP_RADIUS = 13.5;
 
 export default function StartCityLocationView({ onStartTraining }) {
@@ -258,7 +258,7 @@ export default function StartCityLocationView({ onStartTraining }) {
       <div className="map-frame map-frame--reference">
         <div
           className="location-map location-map--interactive location-map--start-city"
-          aria-label="Стартовый город. Все синие точки доступны для взаимодействия."
+          aria-label="Стартовый город. Все золотые точки доступны для взаимодействия."
           onClick={handleMapTap}
         >
           <img
@@ -300,7 +300,7 @@ export default function StartCityLocationView({ onStartTraining }) {
           </>
         ) : (
           <p className="interaction-panel__hint">
-            Нажмите на любую синюю точку города, чтобы выбрать взаимодействие.
+            Нажмите на любую золотую точку города, чтобы выбрать взаимодействие.
           </p>
         )}
 

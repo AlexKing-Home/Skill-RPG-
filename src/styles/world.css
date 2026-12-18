@@ -413,7 +413,7 @@
   position: relative;
   width: 100%;
   min-height: 0;
-  aspect-ratio: 520 / 500;
+  aspect-ratio: 818 / 738;
   overflow: hidden;
   background: #071017;
   -webkit-user-select: none;
@@ -435,7 +435,7 @@
   opacity: 0;
   pointer-events: none;
   user-select: none;
-  transition: opacity 120ms ease;
+  transition: none;
 }
 
 .floor-map-art .map-art-image.is-ready {
@@ -637,7 +637,7 @@
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
-  aspect-ratio: 775 / 695 !important;
+  aspect-ratio: var(--swamp-aspect, 4 / 5) !important;
   overflow: hidden;
   box-sizing: border-box;
   background: #071017;
@@ -699,8 +699,8 @@
 .swamp-point {
   position: absolute !important;
   z-index: 20;
-  width: 92px;
-  height: 92px;
+  width: clamp(42px, 13%, 76px);
+  aspect-ratio: 1;
   padding: 0 !important;
   margin: 0 !important;
   transform: translate(-50%, -50%) !important;
@@ -760,11 +760,11 @@
 .swamp-point.is-selected .swamp-point__pulse {
   width: 48px;
   height: 48px;
-  border-color: rgba(112, 207, 252, 0.96);
+  border-color: rgba(242, 198, 111, 0.95);
   background: rgba(6, 32, 48, 0.12);
   box-shadow:
     0 0 0 5px rgba(60, 180, 240, 0.12),
-    0 0 21px rgba(69, 194, 250, 0.7);
+    0 0 21px rgba(242, 198, 111, 0.7);
 }
 
 .swamp-point:focus-visible {
@@ -785,8 +785,7 @@
 
 @media (max-width: 640px) {
   .swamp-point {
-    width: 108px;
-    height: 108px;
+    width: clamp(42px, 13%, 76px);
   }
 
   .swamp-point__pulse {
@@ -828,4 +827,189 @@ img,
   .screen--welcome {
     background-attachment: scroll;
   }
+}
+
+/* Anchor the centre of the pin (not the combined pin + caption) to the artwork. */
+.travel-hero--floor {
+  transform: translate(-50%, -50%);
+}
+
+.travel-hero--floor .travel-hero__label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 3px;
+}
+
+.travel-hero--floor[data-edge="bottom"] .travel-hero__label {
+  top: auto;
+  bottom: 100%;
+  margin: 0 0 3px;
+}
+
+.game-shell--rpg2 .floor-map-art {
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: 818 / 738 !important;
+}
+
+.game-shell--rpg2 .floor-map-art .map-art-image {
+  object-fit: fill !important;
+}
+
+/* The location already has a painted frame — avoid a dark second frame. */
+.game-shell--rpg2 .map-frame {
+  padding: 2px !important;
+  border: 1px solid #c69b56 !important;
+  border-radius: 7px !important;
+  background: #080d12 !important;
+  box-shadow: 0 0 0 1px #3f2b13 !important;
+}
+.game-shell--rpg2 .map-frame::before,
+.game-shell--rpg2 .map-frame::after {
+  display: none !important;
+}
+.game-shell--rpg2 .floor-map-art .map-art-image {
+  filter: none;
+}
+.game-shell--rpg2 .game-view__eyebrow {
+  color: #e1bb79;
+}
+.game-shell--rpg2 .location-badge {
+  background: linear-gradient(#18212a, #070d12);
+  border: 1px solid #b48b4d !important;
+  border-radius: 6px !important;
+  color: #efd2a0;
+}
+.game-shell--rpg2 .travel-panel,
+.game-shell--rpg2 .interaction-panel {
+  border: 1px solid #9d743d !important;
+  border-radius: 5px !important;
+  background: linear-gradient(135deg, #121718, #06090b) !important;
+  color: #e8d1a6;
+}
+.game-shell--rpg2 .travel-panel__button,
+.game-shell--rpg2 .interaction-panel button {
+  background: radial-gradient(ellipse at center, #68441d, #23160a 75%) !important;
+  border: 1px solid #d0a25d !important;
+  color: #ffe1a5 !important;
+  border-radius: 5px !important;
+}
+
+/* The map is a direct crop of the approved first-floor illustration. */
+.game-shell--rpg2 .floor-map-view .map-frame {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.floor-map__dungeon-entrance {
+  position: absolute;
+  z-index: 6;
+  left: 51.2%;
+  top: 85.4%;
+  transform: translate(-50%, -50%);
+  width: 7.3%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.floor-map__entrance-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #f4cd7d;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff4bf 0 23%, #c78935 27% 37%, #190f09 43% 60%, #422619 80%);
+  box-shadow: 0 0 5px #291b0a;
+}
+.floor-map__entrance-label {
+  position: absolute;
+  left: 50%;
+  top: 94%;
+  transform: translateX(-50%);
+  width: 235%;
+  height: 72%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(0.65rem, 2.7vw, 1rem);
+  line-height: 1;
+  background: #100b05;
+  color: #f6db9d;
+  border: 1px solid #b88d48;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.floor-map__dungeon-entrance[data-current="true"] .floor-map__entrance-label {
+  color: transparent;
+}
+.game-shell--rpg2 .travel-hero--floor {
+  width: 7.3%;
+  aspect-ratio: 1;
+}
+.game-shell--rpg2 .travel-hero--floor .travel-hero__marker {
+  width: 100% !important;
+  height: 100% !important;
+  border: 2px solid #f3cb76;
+  color: #ffdd8d;
+  background: radial-gradient(circle, #347aaa, #10243b 70%);
+  box-shadow: 0 0 8px #259feaaa;
+  font-size: clamp(0.8rem, 4vw, 1.5rem);
+}
+.game-shell--rpg2 .travel-hero--floor .travel-hero__label {
+  min-width: max-content;
+  margin-top: 1px;
+  padding: 3px 6px;
+  color: #ffe5b1;
+  border-color: #c39042;
+  background: #100b05f5;
+}
+.game-shell--rpg2 .floor-map-view .travel-panel {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #d6aa59 !important;
+  box-shadow: inset 0 0 0 2px #4e320f;
+  border-radius: 7px !important;
+}
+.game-shell--rpg2 .floor-map-view .travel-panel__hint {
+  color: #f0dfc2;
+  font-size: clamp(0.85rem, 3.5vw, 1.06rem);
+}
+.game-shell--rpg2 .floor-map-view .travel-panel__button {
+  background:
+    linear-gradient(90deg, #090e14 0%, #271b0e 50%, #18110d33 80%),
+    url("/ui/refresh/rest-camp.webp") right center / auto 100% no-repeat !important;
+  border: 2px solid #d3a15a !important;
+  box-shadow:
+    inset 0 0 0 1px #60411e,
+    0 0 6px #b2772933;
+  min-height: 48px;
+  font-size: 1.1rem;
+}
+
+.game-shell--rpg2 .floor-map-view .map-frame {
+  margin-top: 7px !important;
+  border-radius: 0 !important;
+}
+.game-shell--rpg2 .floor-map-view .game-view__heading {
+  margin-bottom: 5px !important;
+  gap: 7px !important;
+}
+.game-shell--rpg2 .floor-map-view h1 {
+  font-size: clamp(1.7rem, 7vw, 2.5rem) !important;
+}
+.game-shell--rpg2 .floor-map-view .location-badge {
+  padding: 6px 12px !important;
+}
+.game-shell--rpg2 .floor-map-art {
+  touch-action: pan-y;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.game-shell--rpg2 .floor-map-art .map-art-image.is-ready {
+  opacity: 1 !important;
+  transition: none !important;
+}
+.game-shell--rpg2 .floor-map-art .map-hotspot {
+  touch-action: pan-y;
 }

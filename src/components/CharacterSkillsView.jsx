@@ -12,14 +12,14 @@ const directionSymbols = {
   down: "↓",
 };
 
-export default function CharacterSkillsView({ character }) {
+export default function CharacterSkillsView({ character, mode = "skills" }) {
   const skillMastery = normalizeSkillMastery(character.skillMastery);
   const visibleWeapons = getVisibleWeaponMasteryTypes(skillMastery);
 
   return (
     <section className="game-view character-skills-view">
       <span className="game-view__eyebrow">Развитие героя</span>
-      <h1>Навыки</h1>
+      <h1>{mode === "mastery" ? "Мастерство" : "Навыки"}</h1>
 
       <div className="mastery-list">
         {visibleWeapons.map((weapon) => {
@@ -55,7 +55,7 @@ export default function CharacterSkillsView({ character }) {
                 <span className="mastery-bar__fill" style={{ width: `${mastery.percent}%` }} />
               </div>
 
-              {techniques.length ? (
+              {mode !== "mastery" && techniques.length ? (
                 <div className="mastery-techniques">
                   <div className="mastery-techniques__summary">
                     <span>

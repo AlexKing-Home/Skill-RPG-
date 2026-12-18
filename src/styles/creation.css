@@ -1,0 +1,580 @@
+/* Full creation art direction from the approved reference atlases.
+   Reference crops are used as independent textures, not a screen-wide image. */
+.screen.screen--creation-reference {
+  display: grid !important;
+  place-items: start center !important;
+  min-height: 100dvh;
+  padding: 0 !important;
+  background: #03080c !important;
+  overflow-x: clip;
+}
+.creation-reference {
+  --gold: #e5c68f;
+  --edge: #bc955d;
+  --ink: #050d13;
+  --chamfer: polygon(0 5%, 8% 0, 92% 0, 100% 5%, 100% 95%, 92% 100%, 8% 100%, 0 95%);
+  width: min(100%, 967px);
+  min-width: 0;
+  min-height: 100dvh;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  padding: 0 !important;
+  color: #eee0c2;
+  background:
+    radial-gradient(ellipse at 10% 39%, #17314055, transparent 50%),
+    radial-gradient(ellipse at 91% 53%, #17314044, transparent 48%),
+    linear-gradient(135deg, #09141b, #030a0e 62%, #071015);
+  box-shadow:
+    inset 1px 0 #896238,
+    inset -1px 0 #896238;
+  isolation: isolate;
+}
+.creation-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.creation-art-slice {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--slice-ratio);
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+.creation-art-slice__window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.screen.screen--creation-reference .creation-reference .creation-art-slice__window > img {
+  position: absolute !important;
+  display: block !important;
+  width: var(--atlas-width) !important;
+  height: var(--atlas-height) !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: fill !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.creation-art-slice--cover {
+  container-type: size;
+  aspect-ratio: auto;
+}
+.creation-art-slice--cover > .creation-art-slice__window {
+  /* Keep the entire vertical source crop, including the face. Only the
+     sides are trimmed on tall cards, with a bounded aspect adjustment. */
+  width: max(100cqw, calc(100cqh * var(--slice-ratio) * 0.88));
+  height: 100%;
+  aspect-ratio: auto;
+  left: 50%;
+  top: 0;
+  right: auto;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+.creation-reference__header,
+.creation-reference__control-row {
+  position: relative;
+  min-width: 0;
+}
+.creation-reference__header {
+  margin: 0;
+}
+.creation-reference__round-back,
+.creation-reference__dice,
+.creation-reference__gender {
+  position: absolute;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  min-height: 0 !important;
+  z-index: 2;
+}
+.creation-reference__round-back {
+  top: 12%;
+  left: 1.7%;
+  width: 9%;
+  height: 44%;
+  border-radius: 50%;
+}
+.creation-reference__controls {
+  display: grid;
+  gap: 1.45cqw;
+  margin: 0 3.35cqw;
+}
+.creation-reference__control-row {
+  min-height: 42px;
+}
+.creation-reference__control-row > .creation-art-slice {
+  height: 100%;
+  min-height: 42px;
+}
+.creation-reference__nickname {
+  position: absolute;
+  z-index: 1;
+  top: 21%;
+  left: 28%;
+  width: 59%;
+  height: 58%;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #050a0e !important;
+  color: #f3e7cc !important;
+  font-family: Georgia, serif;
+  font-size: clamp(11px, 2.45cqw, 24px);
+  padding: 0 1.2cqw !important;
+  line-height: 1.1;
+  box-shadow: none !important;
+}
+.creation-reference__nickname::placeholder {
+  color: #a7a29a;
+}
+.creation-reference__dice {
+  left: 89.4%;
+  width: 8.1%;
+  top: 12%;
+  height: 73%;
+}
+.creation-reference__gender-row {
+  min-height: 42px;
+}
+.creation-reference__gender--male {
+  left: 21%;
+  width: 36%;
+  top: 7%;
+  height: 80%;
+}
+.creation-reference__gender--female {
+  left: 60%;
+  width: 37.5%;
+  top: 7%;
+  height: 80%;
+}
+.creation-reference__gender--female[aria-pressed="false"] {
+  background: #070d1670 !important;
+  border-radius: 7px;
+}
+.creation-reference__section-heading {
+  position: relative;
+  width: 80%;
+  margin: clamp(6px, 2.15cqw, 20px) auto clamp(6px, 2.2cqw, 21px);
+}
+.creation-reference__classes {
+  flex: 0 0 auto;
+  min-width: 0;
+  margin-inline: 3.4cqw 1.35cqw;
+}
+.creation-reference__class-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.95fr) minmax(99px, 1fr);
+  align-items: start;
+  gap: 1.25cqw;
+}
+.creation-reference__cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* At the reference's aspect ratio the two rows preserve the original card
+     proportions. For taller phones the artwork is cropped, never stretched. */
+  grid-auto-rows: clamp(42.8cqw, calc((100dvh - 74cqw) / 2), 58cqw);
+  gap: 1.5cqw 1.15cqw;
+  min-width: 0;
+}
+.screen.screen--creation-reference .creation-reference .creation-choice {
+  grid-column: span 2;
+  display: block !important;
+  position: relative;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  color: #f2dfad;
+  transform: none !important;
+  filter: drop-shadow(0 2px 3px #000b);
+}
+.screen.screen--creation-reference .creation-reference .creation-choice:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.screen.screen--creation-reference .creation-reference .creation-choice::before,
+.screen.screen--creation-reference .creation-reference .creation-choice::after {
+  content: none !important;
+  display: none !important;
+}
+.screen.screen--creation-reference .creation-reference .creation-choice.skin-card--selected {
+  filter: drop-shadow(0 0 3px #ffac4766);
+  z-index: 2;
+}
+/* Keep the actual ornate border, while masking the reference's interior.
+   Selection does not change the art or the size of a card. */
+.creation-choice__frame,
+.creation-detail__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  mask-image:
+    linear-gradient(#000 0 0), linear-gradient(#000 0 0), linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0);
+  mask-size:
+    100% 5.5%,
+    100% 4%,
+    4.5% 100%,
+    4.5% 100%;
+  mask-position: top, bottom, left, right;
+  mask-repeat: no-repeat;
+}
+.creation-choice.skin-card--selected .creation-choice__frame {
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  mask-size:
+    100% 7%,
+    100% 5.5%,
+    7.5% 100%,
+    7.5% 100%;
+}
+.creation-choice:nth-child(n + 4) .creation-choice__frame {
+  mask-size:
+    100% 4%,
+    100% 4%,
+    3.4% 100%,
+    3.4% 100%;
+}
+.creation-choice:nth-child(n + 4).skin-card--selected .creation-choice__frame {
+  mask-size:
+    100% 6%,
+    100% 5.5%,
+    5.3% 100%,
+    5.3% 100%;
+}
+.creation-choice__surface {
+  z-index: 1;
+  position: absolute;
+  inset: 2px;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: hidden;
+  clip-path: none;
+  background: radial-gradient(ellipse at 50% 48%, #14232b, #070d12 70%);
+  text-shadow:
+    0 1px 3px #000,
+    0 0 4px #000;
+}
+.creation-choice__portrait {
+  position: absolute;
+  inset: 19.5% 0 7.5%;
+  width: 100%;
+  height: auto;
+  background: radial-gradient(ellipse at 50% 78%, #15242b, #080f13 70%);
+}
+.creation-choice:nth-child(n + 4) .creation-choice__portrait {
+  inset: 19% 0 7%;
+}
+.creation-choice__heading {
+  position: absolute;
+  z-index: 2;
+  inset: 3% 2% auto;
+  height: 17%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  background: linear-gradient(#080f16 12%, #080f16cf 55%, #080f1600);
+}
+.creation-choice__sigil {
+  flex: 0 0 auto;
+  width: clamp(15px, 3.9cqw, 43px);
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse, #000 50%, transparent 78%);
+}
+.creation-choice__name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(9px, 1.9cqw, 20px);
+  text-transform: uppercase;
+  color: #f3dfb6;
+  letter-spacing: 0.01em;
+  text-align: center;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.creation-choice:nth-child(n + 4) .creation-choice__heading {
+  display: grid;
+  grid-template-columns: 21% minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  justify-content: center;
+  align-content: center;
+  height: 17%;
+  top: 3%;
+  gap: 1px;
+  padding: 0 3%;
+}
+.creation-choice:nth-child(n + 4) .creation-choice__sigil {
+  grid-row: span 2;
+  width: 100%;
+  max-width: 45px;
+  align-self: center;
+}
+.creation-choice:nth-child(n + 4) .creation-choice__name {
+  font-size: clamp(8px, 1.86cqw, 19px);
+  line-height: 1.07;
+}
+.creation-choice__weapon {
+  justify-self: center;
+  display: block;
+  width: 72%;
+  text-align: center;
+  background: linear-gradient(#271c0d, #090d10 35%, #0b100f);
+  color: #f0dcad;
+  font-size: clamp(8px, 1.7cqw, 17px);
+  border: 1px solid #936b38;
+  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+  line-height: 1.15;
+}
+.creation-choice__footer {
+  position: absolute;
+  z-index: 2;
+  left: 4%;
+  right: 4%;
+  bottom: 2%;
+  height: auto;
+  aspect-ratio: 4.55;
+  display: block;
+}
+.creation-choice__footer .creation-art-slice {
+  height: 100%;
+}
+.creation-choice:nth-child(n + 4) .creation-choice__footer {
+  left: 8%;
+  right: 8%;
+  height: auto;
+  aspect-ratio: 4.75;
+}
+.creation-detail {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(7px, 1.45cqw, 15px);
+  color: #eee2cb;
+  text-align: center;
+  font-family: Georgia, serif;
+  background: linear-gradient(150deg, #14242e, #060d13 46%, #030a10 78%);
+  border: 1px solid #bc9561;
+  clip-path: polygon(0 2%, 6% 0, 94% 0, 100% 2%, 100% 98%, 94% 100%, 6% 100%, 0 98%);
+  box-shadow:
+    inset 0 0 0 2px #291e12,
+    inset 0 0 0 3px #6e5539;
+  text-shadow: 0 1px 3px #000;
+}
+.creation-detail__sigil {
+  width: clamp(26px, 5.6cqw, 62px);
+  margin: 4px auto 4px;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse, #000 50%, transparent 78%);
+}
+.creation-detail__name {
+  font-size: clamp(12px, 2.35cqw, 25px);
+  line-height: 1.12;
+  text-transform: uppercase;
+  color: #eddaa9;
+  font-weight: 500;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+.creation-detail__description,
+.creation-detail__weapon,
+.creation-detail__extras {
+  font-size: clamp(10px, 1.78cqw, 18px);
+  line-height: 1.27;
+  text-align: left;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.creation-detail__description {
+  padding-top: 2px;
+}
+.creation-detail__divider {
+  margin: 6px auto 2px;
+  width: 100%;
+  mix-blend-mode: screen;
+}
+.creation-detail__frame {
+  mask-size:
+    100% 3%,
+    100% 3.5%,
+    4% 100%,
+    4% 100%;
+  z-index: -1;
+}
+.creation-detail__heading {
+  color: #eddaaa;
+  font-size: clamp(9px, 1.77cqw, 18px);
+  line-height: 1.12;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 7px 0;
+  padding-top: 2px;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.creation-detail__stats {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.creation-detail__stats li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px;
+  font-size: clamp(10px, 1.8cqw, 18px);
+  text-align: left;
+  line-height: 1.15;
+}
+.creation-detail__stats strong {
+  color: #ffe4ad;
+  font-variant-numeric: tabular-nums;
+}
+.creation-detail__stat-icon {
+  text-align: center;
+  font-size: 1.35em;
+  text-shadow: 0 0 7px currentColor;
+}
+.creation-detail__stat-icon--attack {
+  color: #ff7b62;
+}
+.creation-detail__stat-icon--defense {
+  color: #74d9ff;
+}
+.creation-detail__stat-icon--health {
+  color: #b8f4aa;
+}
+.creation-detail__equipment {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+}
+.creation-detail__item {
+  position: relative;
+  border: 1px solid #c29b58;
+  background: #070d10;
+  clip-path: polygon(0 12%, 12% 0, 88% 0, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0 88%);
+  overflow: hidden;
+}
+.creation-detail__item .item-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 0;
+}
+.creation-detail__quantity {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  color: #fff2c4;
+  font-size: 9px;
+  text-shadow: 0 1px 2px #000;
+}
+.creation-detail__weapon {
+  color: #eec98b;
+}
+.creation-detail__extras {
+  color: #cfc3ae;
+}
+.creation-reference__actions {
+  display: grid;
+  gap: 1.65cqw;
+  margin: auto 3.5cqw 0;
+  padding-top: 3cqw;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.creation-reference__submit,
+.creation-reference__back {
+  display: block !important;
+  width: 100% !important;
+  min-height: 44px;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.creation-reference__submit > .creation-art-slice,
+.creation-reference__back > .creation-art-slice {
+  min-height: 44px;
+  max-width: 100%;
+}
+.creation-reference__bottom {
+  margin-top: auto;
+  flex: 0 0 auto;
+  opacity: 0.96;
+}
+.creation-reference button:focus-visible,
+.creation-reference input:focus-visible {
+  outline: 2px solid #eec68c !important;
+  outline-offset: -2px !important;
+}
+.creation-reference .form-error {
+  margin: 8px 4cqw 0;
+  color: #ffb3a0;
+  font-size: 14px;
+}
+@media (max-width: 350px) {
+  .creation-reference__class-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .creation-reference__cards {
+    grid-auto-rows: clamp(181px, 60cqw, 215px);
+  }
+  .creation-detail {
+    padding: 12px;
+  }
+  .creation-detail__equipment {
+    grid-template-columns: repeat(3, minmax(0, 54px));
+    justify-content: center;
+  }
+  .creation-detail__stats li {
+    grid-template-columns: 20px 1fr auto;
+    font-size: 12px;
+  }
+  .creation-detail__description,
+  .creation-detail__weapon,
+  .creation-detail__extras {
+    font-size: 12px;
+  }
+}

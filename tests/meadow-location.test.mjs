@@ -16,9 +16,7 @@ test("meadows use the approved meadow scene instead of the generic location map"
   assert.match(screen, /\["field", "meadows"\]/);
   assert.match(view, /meadowLocationArt/);
   assert.match(view, /location-map--meadow/);
-  assert.match(art, /data:image\/webp;base64/);
-  assert.match(art, /meadow-01\.js/);
-  assert.match(art, /meadow-06\.js/);
+  assert.match(art, /ui\/refresh\/meadow\.webp/);
 });
 
 test("NPC and chest interactions remain available", () => {
@@ -39,7 +37,7 @@ test("all blue meadow markers remain interactive", () => {
 
   for (const pointId of pointIds) assert.match(view, new RegExp(pointId));
   assert.match(view, /className={`meadow-hotspot/);
-  assert.match(view, /Нажмите на любую синюю точку/);
+  assert.match(view, /Нажмите на любую золотую точку/);
 });
 
 test("meadow taps use nearest-marker fallback and large mobile hit targets", () => {
@@ -47,7 +45,7 @@ test("meadow taps use nearest-marker fallback and large mobile hit targets", () 
   assert.match(view, /getBoundingClientRect/);
   assert.match(view, /MAP_TAP_RADIUS = 12\.5/);
   assert.match(view, /onClick={handleMapTap}/);
-  assert.match(view, /MEADOW_ASPECT_RATIO = 960 \/ 768/);
+  assert.match(view, /MEADOW_ASPECT_RATIO = 1402 \/ 1122/);
   assert.match(styles, /width: clamp\(64px, 15%, 104px\)/);
   assert.match(styles, /touch-action: manipulation/);
   assert.match(styles, /-webkit-tap-highlight-color: transparent/);

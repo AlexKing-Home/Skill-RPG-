@@ -1386,10 +1386,6 @@ body,
   background: #02080d !important;
 }
 
-.bottom-nav--character {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-}
-
 .bottom-nav__item {
   box-sizing: border-box !important;
   width: 100% !important;
@@ -2069,42 +2065,6 @@ body,
 }
 
 /* Character bottom navigation: exact icon artwork and blue active frame. */
-.bottom-nav--character .bottom-nav__item {
-  min-height: 112px !important;
-  gap: 4px !important;
-}
-.bottom-nav--character .bottom-nav__icon {
-  width: 54px !important;
-  height: 54px !important;
-  flex: 0 0 54px !important;
-  color: transparent !important;
-  font-size: 0 !important;
-  background-image: var(--reference-ui-sprite) !important;
-  background-size: 400% 500% !important;
-  background-repeat: no-repeat !important;
-}
-.bottom-nav--character .bottom-nav__item:nth-child(1) .bottom-nav__icon {
-  background-position: 33.333% 75% !important;
-}
-.bottom-nav--character .bottom-nav__item:nth-child(2) .bottom-nav__icon {
-  background-position: 66.667% 75% !important;
-}
-.bottom-nav--character .bottom-nav__item:nth-child(3) .bottom-nav__icon {
-  background-position: 100% 75% !important;
-}
-.bottom-nav--character .bottom-nav__item:nth-child(4) .bottom-nav__icon {
-  background-position: 0% 100% !important;
-}
-.bottom-nav--character .bottom-nav__item.is-active {
-  color: #b9deff !important;
-  background:
-    radial-gradient(circle at 50% 60%, rgba(20, 102, 171, 0.32), transparent 66%),
-    linear-gradient(180deg, #07182a, #03101a) !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(55, 143, 223, 0.78),
-    inset 0 -3px #2db8ff,
-    0 0 12px rgba(28, 144, 229, 0.3) !important;
-}
 
 @media (max-width: 600px) {
   .player-hud {
@@ -2181,14 +2141,5 @@ body,
   }
   .profile-equipment .equipment-slot__item {
     font-size: clamp(0.78rem, 3.15vw, 0.96rem) !important;
-  }
-  .bottom-nav--character .bottom-nav__item {
-    min-height: 80px !important;
-    font-size: 0.48rem !important;
-  }
-  .bottom-nav--character .bottom-nav__icon {
-    width: 40px !important;
-    height: 40px !important;
-    flex-basis: 40px !important;
   }
 }

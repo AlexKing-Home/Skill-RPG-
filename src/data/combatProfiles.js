@@ -50,6 +50,8 @@ const classWeaponTypes = {
   spearman: "spear",
   assassin: "dagger",
   archer: "bow",
+  katana: "katana",
+  rapier: "rapier",
 };
 
 function getEquippedWeaponType(equipment = {}) {

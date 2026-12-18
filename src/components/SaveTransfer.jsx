@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import { exportProgress, MAX_SAVE_LENGTH } from "../utils/storage.js";
 
-export default function SaveTransfer({ character, onImport, onRestore, busy = false }) {
+export default function SaveTransfer({
+  character,
+  onImport,
+  onRestore,
+  busy = false,
+  open,
+  onOpenChange,
+}) {
   const [text, setText] = useState("");
   const [message, setMessage] = useState("");
   const bridge = typeof window !== "undefined" ? window.skillRpgFiles : null;
@@ -65,7 +72,11 @@ export default function SaveTransfer({ character, onImport, onRestore, busy = fa
   }
 
   return (
-    <details className="save-transfer">
+    <details
+      className="save-transfer"
+      open={open}
+      onToggle={onOpenChange ? (event) => onOpenChange(event.currentTarget.open) : undefined}
+    >
       <summary>Сохранения и перенос прогресса</summary>
       <div className="save-transfer__actions">
         {character ? (

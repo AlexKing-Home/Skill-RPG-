@@ -65,17 +65,19 @@ export default function BattleStatus({ encounter, onFinish }) {
         </div>
       ) : (
         <>
-          <p className={`battle-intent ${warning ? "is-warning" : ""}`}>
-            {warning ? "Кабан готовит удар!" : "Кабан выжидает."} Удар через{" "}
-            {(remaining / 1000).toFixed(1)} сек.
-          </p>
-          <p className="battle-guard" role="status">
-            {guard?.type === "block"
-              ? "Блок готов: −75% урона от следующего удара."
-              : guard?.type === "parry" && now <= guard.expiresAt
-                ? "Окно парирования открыто!"
-                : "Защита не активна."}
-          </p>
+          <div className="battle-status__indicators">
+            <p className={`battle-intent ${warning ? "is-warning" : ""}`}>
+              {warning ? "Противник готовит удар!" : "Противник выжидает."} Удар через{" "}
+              {(remaining / 1000).toFixed(1)} сек.
+            </p>
+            <p className="battle-guard" role="status">
+              {guard?.type === "block"
+                ? "Блок готов: −75% урона от следующего удара."
+                : guard?.type === "parry" && now <= guard.expiresAt
+                  ? "Окно парирования открыто!"
+                  : "Защита не активна."}
+            </p>
+          </div>
         </>
       )}
       <details className="battle-history">
