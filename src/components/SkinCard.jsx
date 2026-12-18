@@ -1,25 +1,29 @@
+import ItemArt from "./ItemArt.jsx";
+import { getCreationClassInfo } from "../data/creationClassInfo.js";
+
 const weaponLabels = { katana: "Катана", rapier: "Рапира" };
 
-export default function SkinCard({ skin, selected, accent, onSelect }) {
+export default function SkinCard({ skin, selected, onSelect }) {
+  const { weapon } = getCreationClassInfo(skin);
   return (
     <button
       type="button"
-      className={`skin-card ${selected ? "skin-card--selected" : ""}`}
-      style={{ "--selection-accent": accent }}
+      className={`skin-card creation-choice ${selected ? "skin-card--selected" : ""}`}
       onClick={onSelect}
       aria-pressed={selected}
       aria-label={`Выбрать класс ${skin.name}`}
+      data-class-id={skin.classId}
     >
-      <span className="skin-card__ornament" aria-hidden="true">
-        ◆
-      </span>
-      <span className="skin-card__name">
-        {skin.name}
+      <span className="creation-choice__heading">
+        <span className="creation-choice__sigil" aria-hidden="true">
+          <ItemArt item={weapon} />
+        </span>
+        <span className="creation-choice__name">{skin.name}</span>
         {weaponLabels[skin.classId] && (
-          <small className="skin-card__weapon">{weaponLabels[skin.classId]}</small>
+          <span className="creation-choice__weapon">{weaponLabels[skin.classId]}</span>
         )}
       </span>
-      <span className="skin-card__portrait-shell">
+      <span className="creation-choice__portrait">
         <img
           className="skin-card__image"
           src={skin.image}
@@ -28,9 +32,7 @@ export default function SkinCard({ skin, selected, accent, onSelect }) {
           loading="eager"
         />
       </span>
-      <span className="skin-card__footer">
-        {selected ? <span className="skin-card__selected">✓ Выбрано</span> : <span>Выбрать</span>}
-      </span>
+      <span className="creation-choice__footer">{selected ? "✓ Выбрано" : "Выбрать"}</span>
     </button>
   );
 }

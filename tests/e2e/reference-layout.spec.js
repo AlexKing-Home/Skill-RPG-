@@ -156,11 +156,17 @@ test("chosen female hero portrait remains identical on the map and every tab", a
   await expect(page.locator(".hud-resource--hp")).toHaveCount(0);
 });
 
-for (const [gender, genderLabel, classId, className, weaponName] of [
-  ["male", "Мужской", "katana", "Мастер катаны", "Учебная катана"],
-  ["female", "Женский", "katana", "Мастерица катаны", "Учебная катана"],
-  ["male", "Мужской", "rapier", "Фехтовальщик", "Учебная рапира"],
-  ["female", "Женский", "rapier", "Фехтовальщица", "Учебная рапира"],
+for (const [gender, genderLabel, classId, className, weaponName, weaponType] of [
+  ["male", "Мужской", "swordsman", "Мечник", "Учебный одноручный меч", "oneHanded"],
+  ["female", "Женский", "swordsman", "Мечница", "Учебный одноручный меч", "oneHanded"],
+  ["male", "Мужской", "spearman", "Копейщик", "Учебное копьё", "spear"],
+  ["female", "Женский", "spearman", "Копейщица", "Учебное копьё", "spear"],
+  ["male", "Мужской", "assassin", "Убийца", "Учебный кинжал", "dagger"],
+  ["female", "Женский", "assassin", "Убийца", "Учебный кинжал", "dagger"],
+  ["male", "Мужской", "katana", "Мастер катаны", "Учебная катана", "katana"],
+  ["female", "Женский", "katana", "Мастерица катаны", "Учебная катана", "katana"],
+  ["male", "Мужской", "rapier", "Фехтовальщик", "Учебная рапира", "rapier"],
+  ["female", "Женский", "rapier", "Фехтовальщица", "Учебная рапира", "rapier"],
 ]) {
   test(`creation restores ${gender}-${classId} with the proper weapon and saved portrait`, async ({
     page,
@@ -200,7 +206,7 @@ for (const [gender, genderLabel, classId, className, weaponName] of [
             JSON.parse(localStorage.getItem("skill-rpg.save.v1"))?.equipment?.weapon1?.weaponType,
         ),
       )
-      .toBe(classId);
+      .toBe(weaponType);
     await page.reload();
     await page.getByRole("button", { name: /Продолжить/ }).click();
     await expect(hudPortrait).toHaveAttribute("src", new RegExp(`portrait-${gender}-${classId}`));

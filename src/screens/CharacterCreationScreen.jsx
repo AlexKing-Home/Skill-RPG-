@@ -1,21 +1,32 @@
 import { useMemo, useState } from "react";
 import SkinCard from "../components/SkinCard.jsx";
-import { creationCrest } from "../data/assets.js";
+import CreationClassDetails from "../components/CreationClassDetails.jsx";
+import { creationCrest, fantasyBackground } from "../data/assets.js";
 import { createCharacter, getSkinsByGender } from "../data/skins.js";
+
+const suggestedNames = {
+  male: ["Грем", "Реймонд", "Альрик", "Каэль", "Эйдан", "Роэн"],
+  female: ["Лира", "Эйра", "Селена", "Ариэль", "Найра", "Мира"],
+};
 
 export default function CharacterCreationScreen({ onBack, onCreate }) {
   const [nickname, setNickname] = useState("");
   const [gender, setGender] = useState("male");
-  const [selectedSkinId, setSelectedSkinId] = useState("male-swordsman");
+  const [selectedClassId, setSelectedClassId] = useState("swordsman");
   const [error, setError] = useState("");
 
   const visibleSkins = useMemo(() => getSkinsByGender(gender), [gender]);
-  const selectedSkin = visibleSkins.find((skin) => skin.id === selectedSkinId) ?? visibleSkins[0];
-  const accent = gender === "male" ? "#52c7ff" : "#ef6aa4";
+  const selectedSkin =
+    visibleSkins.find((skin) => skin.classId === selectedClassId) ?? visibleSkins[0];
 
   function chooseGender(nextGender) {
     setGender(nextGender);
-    setSelectedSkinId(`${nextGender}-swordsman`);
+    setError("");
+  }
+
+  function chooseRandomName() {
+    const names = suggestedNames[gender].filter((name) => name !== nickname);
+    setNickname(names[Math.floor(Math.random() * names.length)]);
     setError("");
   }
 
@@ -30,81 +41,105 @@ export default function CharacterCreationScreen({ onBack, onCreate }) {
   }
 
   return (
-    <main className="screen screen--creation">
+    <main className="screen screen--creation screen--creation-reference">
       <form
-        className={`creation-panel fantasy-panel ornate-panel creation-panel--${gender}`}
-        style={{ "--gender-accent": accent }}
+        className="creation-reference"
+        style={{ "--creation-backdrop": `url("${fantasyBackground}")` }}
         onSubmit={submit}
       >
-        <header className="creation-header creation-header--reference">
-          <button className="round-back-button" type="button" onClick={onBack} aria-label="Назад">
+        <header className="creation-reference__header">
+          <button
+            className="creation-reference__round-back"
+            type="button"
+            onClick={onBack}
+            aria-label="Назад"
+          >
             ←
           </button>
-          <img className="creation-emblem-image" src={creationCrest} alt="" aria-hidden="true" />
-          <h1 className="section-title">Создание персонажа</h1>
+          <img
+            className="creation-reference__crest"
+            src={creationCrest}
+            alt=""
+            aria-hidden="true"
+          />
+          <h1>Создание персонажа</h1>
         </header>
 
-        <section className="creation-section">
-          <label className="field-label" htmlFor="nickname">
-            Никнейм
-          </label>
-          <div className="input-shell">
+        <div className="creation-reference__controls">
+          <div className="creation-reference__control-row">
+            <label className="creation-reference__field-label" htmlFor="nickname">
+              Никнейм
+            </label>
             <input
               id="nickname"
-              className="nickname-input"
+              className="creation-reference__nickname"
               value={nickname}
-              onChange={(event) => setNickname(event.target.value)}
+              onChange={(event) => {
+                setNickname(event.target.value);
+                setError("");
+              }}
               maxLength={20}
               autoComplete="off"
               placeholder="Введите никнейм..."
+              aria-invalid={Boolean(error)}
             />
-            <span aria-hidden="true">◇</span>
+            <button
+              className="creation-reference__dice"
+              type="button"
+              onClick={chooseRandomName}
+              aria-label="Случайный никнейм"
+              title="Случайный никнейм"
+            >
+              ⚄
+            </button>
           </div>
-        </section>
-
-        <section className="creation-section">
-          <span className="field-label">Пол</span>
-          <div className="gender-grid">
+          <div
+            className="creation-reference__control-row creation-reference__gender-row"
+            role="group"
+            aria-label="Пол"
+          >
+            <span className="creation-reference__field-label">Пол</span>
             <button
               type="button"
-              className={`gender-button gender-button--male ${gender === "male" ? "is-active" : ""}`}
+              className={`creation-reference__gender creation-reference__gender--male ${gender === "male" ? "is-active" : ""}`}
               onClick={() => chooseGender("male")}
               aria-pressed={gender === "male"}
             >
-              <span className="gender-button__symbol">♂</span>
-              <strong>Мужской</strong>
+              <span aria-hidden="true">♂</span>
+              Мужской
             </button>
             <button
               type="button"
-              className={`gender-button gender-button--female ${gender === "female" ? "is-active" : ""}`}
+              className={`creation-reference__gender creation-reference__gender--female ${gender === "female" ? "is-active" : ""}`}
               onClick={() => chooseGender("female")}
               aria-pressed={gender === "female"}
             >
-              <span className="gender-button__symbol">♀</span>
-              <strong>Женский</strong>
+              <span aria-hidden="true">♀</span>
+              Женский
             </button>
           </div>
-        </section>
+        </div>
 
-        <section className="creation-section creation-section--classes">
-          <div className="ornate-heading">
+        <section className="creation-reference__classes" aria-labelledby="creation-class-title">
+          <h2 id="creation-class-title" className="creation-reference__section-heading">
+            <span aria-hidden="true">◆</span> Выберите класс / внешность{" "}
             <span aria-hidden="true">◆</span>
-            <h2 className="classes-title">Выберите класс / внешность</h2>
-            <span aria-hidden="true">◆</span>
-          </div>
-          <div className="skins-grid">
-            {visibleSkins.map((skin) => (
-              <SkinCard
-                key={skin.id}
-                skin={skin}
-                selected={selectedSkin.id === skin.id}
-                accent={accent}
-                onSelect={() => {
-                  setSelectedSkinId(skin.id);
-                  setError("");
-                }}
-              />
-            ))}
+          </h2>
+          <div className="creation-reference__class-layout">
+            <div className="creation-reference__cards" role="group" aria-label="Классы персонажа">
+              {visibleSkins.map((skin) => (
+                <SkinCard
+                  key={skin.id}
+                  skin={skin}
+                  selected={selectedSkin.id === skin.id}
+                  onSelect={() => {
+                    setSelectedClassId(skin.classId);
+                    setError("");
+                  }}
+                />
+              ))}
+            </div>
+            <CreationClassDetails skin={selectedSkin} />
           </div>
         </section>
 
@@ -113,13 +148,11 @@ export default function CharacterCreationScreen({ onBack, onCreate }) {
             {error}
           </p>
         ) : null}
-
-        <div className="creation-actions">
-          <button type="submit" className="primary-button primary-button--hero">
-            <span aria-hidden="true">✦</span>
-            Создать персонажа
+        <div className="creation-reference__actions">
+          <button type="submit" className="creation-reference__submit">
+            <span aria-hidden="true">✦</span> Создать персонажа
           </button>
-          <button type="button" className="secondary-button" onClick={onBack}>
+          <button type="button" className="creation-reference__back" onClick={onBack}>
             ← Назад
           </button>
         </div>
