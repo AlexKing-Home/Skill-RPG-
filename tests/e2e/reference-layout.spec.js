@@ -179,6 +179,10 @@ for (const [gender, genderLabel, classId, className, weaponName] of [
     await expect(hudPortrait).toHaveAttribute("src", new RegExp(`portrait-${gender}-${classId}`));
     const tabs = page.getByRole("navigation", { name: "Разделы героя" });
     await expect(tabs.locator(".game-tab__icon svg")).toHaveCount(4);
+    for (const icon of await tabs.locator(".game-tab__icon").all()) {
+      await expect(icon).toBeVisible();
+      await expect(icon).toHaveCSS("opacity", "1");
+    }
     for (const label of ["Карта", "Локация", "Бой"]) {
       await tabs.getByRole("button", { name: label, exact: true }).click();
       await expect(tabs.getByRole("button", { name: label, exact: true })).toHaveAttribute(

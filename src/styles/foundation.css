@@ -941,6 +941,23 @@ input:focus-visible {
 .screen.screen--creation .skins-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 }
+.screen.screen--creation .skin-card {
+  display: grid;
+  grid-template-rows: 56px auto 32px;
+  align-content: start;
+  align-items: stretch;
+}
+.screen.screen--creation .skin-card__footer,
+.screen.screen--creation .skin-card--selected .skin-card__footer {
+  margin: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 32px !important;
+  padding: 2px !important;
+}
+.screen.screen--creation .skin-card__selected {
+  padding: 3px 0;
+}
 .screen--creation .skin-card__name {
   min-height: 56px !important;
   line-height: 1.15;
