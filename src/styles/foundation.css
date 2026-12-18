@@ -936,3 +936,24 @@ input:focus-visible {
   font-size: clamp(0.76rem, 3vw, 1rem);
   text-align: center;
 }
+
+/* Keep long class labels readable and cards aligned in the two-row selector. */
+.screen.screen--creation .skins-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.screen--creation .skin-card__name {
+  min-height: 56px !important;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.screen--creation .skin-card__weapon {
+  display: block;
+  color: #e6cb99;
+  font-size: 0.8em;
+  font-weight: 400;
+}
+@media (max-width: 370px) {
+  .screen.screen--creation .skins-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}

@@ -19,7 +19,9 @@ export default function PlayerHud({
   const staminaPercent =
     maxStamina > 0 ? Math.min(100, Math.max(0, (currentStamina / maxStamina) * 100)) : 0;
   const masteryLabel = `${progression.total} / ${progression.end}`;
-  const knownPortrait = /^(male|female)-(swordsman|spearman|assassin)$/.test(skinId ?? "");
+  const knownPortrait = /^(male|female)-(swordsman|spearman|assassin|katana|rapier)$/.test(
+    skinId ?? "",
+  );
   const hudPortrait = knownPortrait
     ? asset(`ui/refresh/portrait-${skinId}.webp`)
     : (portrait ?? asset("ui/refresh/portrait-male-swordsman.webp"));

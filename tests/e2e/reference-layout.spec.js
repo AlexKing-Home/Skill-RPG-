@@ -23,7 +23,7 @@ test("reference overview and inventory preserve live equipment and navigation", 
   await expect(page.getByLabel("Данные сохранения")).not.toBeVisible();
   await page.screenshot({ path: `${screenshots}/01-welcome.png` });
   await page.getByRole("button", { name: /Создать персонажа/ }).click();
-  await expect(page.locator(".skin-card")).toHaveCount(3);
+  await expect(page.locator(".skin-card")).toHaveCount(5);
   await page.screenshot({ path: `${screenshots}/02-creation.png` });
   await page.getByLabel("Никнейм").fill("Грем");
   await page.getByRole("button", { name: "Создать персонажа", exact: true }).click();
@@ -155,3 +155,48 @@ test("chosen female hero portrait remains identical on the map and every tab", a
   await expect(portrait).toHaveAttribute("src", /portrait-female-swordsman/);
   await expect(page.locator(".hud-resource--hp")).toHaveCount(0);
 });
+
+for (const [gender, genderLabel, classId, className, weaponName] of [
+  ["male", "Мужской", "katana", "Мастер катаны", "Учебная катана"],
+  ["female", "Женский", "katana", "Мастерица катаны", "Учебная катана"],
+  ["male", "Мужской", "rapier", "Фехтовальщик", "Учебная рапира"],
+  ["female", "Женский", "rapier", "Фехтовальщица", "Учебная рапира"],
+]) {
+  test(`creation restores ${gender}-${classId} with the proper weapon and saved portrait`, async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /Создать персонажа/ }).click();
+    await page.getByRole("button", { name: new RegExp(genderLabel) }).click();
+    await expect(page.locator(".skin-card")).toHaveCount(5);
+    await page.getByLabel("Никнейм").fill("Новый герой");
+    await page.getByRole("button", { name: `Выбрать класс ${className}`, exact: true }).click();
+    await expect(
+      page.getByRole("button", { name: `Выбрать класс ${className}`, exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Создать персонажа", exact: true }).click();
+    const hudPortrait = page.locator(".player-hud__crest img");
+    await expect(hudPortrait).toHaveAttribute("src", new RegExp(`portrait-${gender}-${classId}`));
+    const tabs = page.getByRole("navigation", { name: "Разделы героя" });
+    await expect(tabs.locator(".game-tab__icon svg")).toHaveCount(4);
+    for (const label of ["Карта", "Локация", "Бой", "Персонаж"]) {
+      await tabs.getByRole("button", { name: label, exact: true }).click();
+      await expect(tabs.getByRole("button", { name: label, exact: true })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    }
+    await expect(page.getByRole("button", { name: new RegExp(weaponName) })).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            JSON.parse(localStorage.getItem("skill-rpg.save.v1"))?.equipment?.weapon1?.weaponType,
+        ),
+      )
+      .toBe(classId);
+    await page.reload();
+    await page.getByRole("button", { name: /Продолжить/ }).click();
+    await expect(hudPortrait).toHaveAttribute("src", new RegExp(`portrait-${gender}-${classId}`));
+  });
+}

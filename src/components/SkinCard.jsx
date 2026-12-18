@@ -1,3 +1,5 @@
+const weaponLabels = { katana: "Катана", rapier: "Рапира" };
+
 export default function SkinCard({ skin, selected, accent, onSelect }) {
   return (
     <button
@@ -11,7 +13,12 @@ export default function SkinCard({ skin, selected, accent, onSelect }) {
       <span className="skin-card__ornament" aria-hidden="true">
         ◆
       </span>
-      <span className="skin-card__name">{skin.name}</span>
+      <span className="skin-card__name">
+        {skin.name}
+        {weaponLabels[skin.classId] && (
+          <small className="skin-card__weapon">{weaponLabels[skin.classId]}</small>
+        )}
+      </span>
       <span className="skin-card__portrait-shell">
         <img
           className="skin-card__image"
