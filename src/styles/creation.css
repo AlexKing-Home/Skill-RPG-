@@ -79,11 +79,13 @@
   aspect-ratio: auto;
 }
 .creation-art-slice--cover > .creation-art-slice__window {
-  width: min(max(100cqw, calc(100cqh * var(--slice-ratio))), 117cqw);
-  height: auto;
-  aspect-ratio: var(--slice-ratio);
+  /* Keep the entire vertical source crop, including the face. Only the
+     sides are trimmed on tall cards, with a bounded aspect adjustment. */
+  width: max(100cqw, calc(100cqh * var(--slice-ratio) * 0.88));
+  height: 100%;
+  aspect-ratio: auto;
   left: 50%;
-  top: auto;
+  top: 0;
   right: auto;
   bottom: 0;
   transform: translateX(-50%);
@@ -194,7 +196,7 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   /* At the reference's aspect ratio the two rows preserve the original card
      proportions. For taller phones the artwork is cropped, never stretched. */
-  grid-auto-rows: clamp(42.8cqw, calc((100dvh - 77cqw) / 2), 59cqw);
+  grid-auto-rows: clamp(42.8cqw, calc((100dvh - 74cqw) / 2), 58cqw);
   gap: 1.5cqw 1.15cqw;
   min-width: 0;
 }
@@ -289,19 +291,19 @@
 }
 .creation-choice__portrait {
   position: absolute;
-  inset: 21% 0 8%;
+  inset: 19.5% 0 7.5%;
   width: 100%;
   height: auto;
   background: radial-gradient(ellipse at 50% 78%, #15242b, #080f13 70%);
 }
 .creation-choice:nth-child(n + 4) .creation-choice__portrait {
-  inset: 18% 0 8%;
+  inset: 19% 0 7%;
 }
 .creation-choice__heading {
   position: absolute;
   z-index: 2;
-  inset: 1% 1% auto;
-  height: 21%;
+  inset: 3% 2% auto;
+  height: 17%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -331,8 +333,8 @@
   grid-template-rows: auto auto;
   justify-content: center;
   align-content: center;
-  height: 19%;
-  top: 0;
+  height: 17%;
+  top: 3%;
   gap: 1px;
   padding: 0 3%;
 }
@@ -344,6 +346,7 @@
 }
 .creation-choice:nth-child(n + 4) .creation-choice__name {
   font-size: clamp(8px, 1.86cqw, 19px);
+  line-height: 1.07;
 }
 .creation-choice__weapon {
   justify-self: center;
@@ -374,7 +377,7 @@
   left: 8%;
   right: 8%;
   height: auto;
-  aspect-ratio: 5.8;
+  aspect-ratio: 4.75;
 }
 .creation-detail {
   position: relative;
