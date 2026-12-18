@@ -106,7 +106,7 @@ test("remaining approved locations load their own images and retain hotspots aft
   await page.goto("/");
   await page.getByRole("button", { name: /Создать персонажа/ }).click();
   const skinImages = page.locator(".skin-card__image");
-  await expect(skinImages).toHaveCount(3);
+  await expect(skinImages).toHaveCount(5);
   await expect
     .poll(() =>
       skinImages.evaluateAll((images) =>

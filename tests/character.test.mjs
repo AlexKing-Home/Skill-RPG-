@@ -29,19 +29,19 @@ import { normalizeCharacter } from "../src/utils/storage.js";
 
 const externalUrlPattern = /^https?:\/\//;
 
-test("there are exactly eight unique skins", () => {
-  assert.equal(skins.length, 8);
-  assert.equal(new Set(skins.map((skin) => skin.id)).size, 8);
+test("there are exactly twelve unique skins", () => {
+  assert.equal(skins.length, 12);
+  assert.equal(new Set(skins.map((skin) => skin.id)).size, 12);
 });
 
-test("character creation offers three classes and hides archer", () => {
+test("character creation offers five classes and hides archer", () => {
   assert.deepEqual(
     getSkinsByGender("male").map((skin) => skin.classId),
-    ["swordsman", "spearman", "assassin"],
+    ["swordsman", "spearman", "assassin", "katana", "rapier"],
   );
   assert.deepEqual(
     getSkinsByGender("female").map((skin) => skin.classId),
-    ["swordsman", "spearman", "assassin"],
+    ["swordsman", "spearman", "assassin", "katana", "rapier"],
   );
 });
 
@@ -214,4 +214,13 @@ test("all current and legacy character artwork resolves to existing local files"
   const css = readFileSync(new URL("../src/styles/navigation.css", import.meta.url), "utf8");
   assert.match(css, /reference-nav-frame\.webp/);
   assert.doesNotMatch(css, /ui\/navigation\//);
+});
+
+test("new katana and rapier heroes keep their starter weapons after save normalization", () => {
+  for (const skin of skins.filter(({ classId }) => ["katana", "rapier"].includes(classId))) {
+    const character = normalizeCharacter(createCharacter("New Hero", skin));
+    assert.equal(character.skinId, skin.id);
+    assert.equal(character.classId, skin.classId);
+    assert.equal(character.equipment.weapon1.weaponType, skin.classId);
+  }
 });

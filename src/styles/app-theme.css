@@ -2001,3 +2001,22 @@ button:active {
     height: 44px;
   }
 }
+
+.screen--creation .skin-card__name {
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.screen--creation .skin-card__weapon {
+  display: block;
+  margin-top: 3px;
+  color: #e6cb99;
+  font-size: 0.8em;
+  font-weight: normal;
+}
+
+@media (max-width: 370px) {
+  .screen.screen--creation .skins-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}

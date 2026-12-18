@@ -1,9 +1,13 @@
 import {
   femaleArcher,
+  femaleKatana,
+  femaleRapier,
   femaleAssassin,
   femaleSpearman,
   femaleSwordsman,
   maleArcher,
+  maleKatana,
+  maleRapier,
   maleAssassin,
   maleSpearman,
   maleSwordsman,
@@ -44,6 +48,16 @@ const classDefinitions = {
       ...createEmptyCharacteristics(),
     },
   },
+  katana: {
+    maleName: "Мастер катаны",
+    femaleName: "Мастерица катаны",
+    stats: { health: 120, attack: 14, defense: 12, ...createEmptyCharacteristics() },
+  },
+  rapier: {
+    maleName: "Фехтовальщик",
+    femaleName: "Фехтовальщица",
+    stats: { health: 120, attack: 14, defense: 12, ...createEmptyCharacteristics() },
+  },
   archer: {
     maleName: "Лучник",
     femaleName: "Лучница",
@@ -60,6 +74,10 @@ const images = {
   "male-swordsman": maleSwordsman,
   "male-spearman": maleSpearman,
   "male-assassin": maleAssassin,
+  "male-katana": maleKatana,
+  "male-rapier": maleRapier,
+  "female-katana": femaleKatana,
+  "female-rapier": femaleRapier,
   "male-archer": maleArcher,
   "female-swordsman": femaleSwordsman,
   "female-spearman": femaleSpearman,
@@ -67,8 +85,8 @@ const images = {
   "female-archer": femaleArcher,
 };
 
-const classOrder = ["swordsman", "spearman", "assassin", "archer"];
-const creationClassOrder = ["swordsman", "spearman", "assassin"];
+const creationClassOrder = ["swordsman", "spearman", "assassin", "katana", "rapier"];
+const classOrder = [...creationClassOrder, "archer"];
 
 export const skins = ["male", "female"].flatMap((gender) =>
   classOrder.map((classId) => {

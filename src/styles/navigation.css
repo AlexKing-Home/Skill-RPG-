@@ -1098,3 +1098,35 @@
     height: 12px;
   }
 }
+
+/* Compact, touch-friendly top navigation for the portrait layout. */
+.game-shell--rpg2 .game-tabs .game-tab {
+  display: grid !important;
+  grid-template-rows: 17px auto;
+  place-content: center;
+  justify-items: center;
+  gap: 2px !important;
+  min-height: 48px !important;
+  padding: 3px 1px !important;
+  line-height: 1;
+  text-transform: none;
+}
+.game-shell--rpg2 .game-tabs .game-tab .game-tab__icon {
+  display: grid !important;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  color: #c6a575;
+}
+.game-shell--rpg2 .game-tabs .game-tab__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.game-shell--rpg2 .game-tabs .game-tab.is-active .game-tab__icon {
+  color: #ffe2a1;
+}
+.game-shell--rpg2 .game-tabs .game-tab > span:last-child {
+  font-size: clamp(0.65rem, 2.85vw, 0.88rem);
+  white-space: nowrap;
+}

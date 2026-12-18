@@ -1,8 +1,10 @@
+import GameTabIcon from "./GameTabIcon.jsx";
+
 const tabs = [
-  { id: "map", label: "Карта", icon: "◇" },
-  { id: "location", label: "Локация", icon: "⌖" },
-  { id: "battle", label: "Бой", icon: "⚔" },
-  { id: "character", label: "Персонаж", icon: "♜" },
+  { id: "map", label: "Карта" },
+  { id: "location", label: "Локация" },
+  { id: "battle", label: "Бой" },
+  { id: "character", label: "Персонаж" },
 ];
 
 export default function GameTabs({ activeTab, onChange, locked = false }) {
@@ -26,7 +28,7 @@ export default function GameTabs({ activeTab, onChange, locked = false }) {
             disabled={disabled}
           >
             <span className="game-tab__icon" aria-hidden="true">
-              {tab.icon}
+              <GameTabIcon id={tab.id} />
             </span>
             <span>{tab.label}</span>
           </button>

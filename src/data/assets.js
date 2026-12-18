@@ -20,3 +20,7 @@ export const femaleArcher = asset("/skins/female-archer.avif");
 export const locationMapArt = asset("/ui/location-map-reference-v2.webp");
 export const uiCrest = asset("/ui/crest.webp");
 export const creationCrest = uiCrest;
+export const maleKatana = asset("/ui/refresh/male-katana.webp");
+export const maleRapier = asset("/ui/refresh/male-rapier.webp");
+export const femaleKatana = asset("/ui/refresh/female-katana.webp");
+export const femaleRapier = asset("/ui/refresh/female-rapier.webp");

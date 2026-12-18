@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 const publicRoot = new URL("../public/", import.meta.url);
 
 const skinIds = ["male", "female"].flatMap((gender) =>
-  ["swordsman", "spearman", "assassin"].map((kind) => `${gender}-${kind}`),
+  ["swordsman", "spearman", "assassin", "katana", "rapier"].map((kind) => `${gender}-${kind}`),
 );
 const categories = ["all", "weapon", "armor", "consumable", "material", "valuable"];
 

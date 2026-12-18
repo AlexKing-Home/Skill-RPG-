@@ -12,7 +12,7 @@ test("all registered artwork is present, complete and unique", async () => {
   assert.equal(await validateArtwork(), artworkPaths.length);
 });
 
-test("all eight saved skin identities and six visible creation classes retain their art", () => {
+test("all twelve saved skin identities and ten visible portraits retain their art", () => {
   for (const skin of skins) {
     assert.ok(registry.has(localPath(skin.image)), skin.id);
     const normalized = normalizeCharacter(createCharacter("Legacy Hero", skin));
